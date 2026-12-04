@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Modul Pembelajaran Siswa Bab 3: Dinamika Gerak & Hukum Newton | Fase F</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        pastel: { 50: '#fff5f7', 100: '#ffe4ea', 200: '#fecdd8', 300: '#fda4b8', 400: '#fb7192', 500: '#f43f6e', 600: '#e11d54', 700: '#be1244', 800: '#9f123e', 900: '#88133a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #fff8fa; color: #33292c; scroll-behavior: smooth; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border: 1px solid #fecdd8; box-shadow: 0 10px 25px -5px rgba(244, 63, 110, 0.08), 0 8px 10px -6px rgba(244, 63, 110, 0.04); }
+        .tab-active { background: linear-gradient(135deg, #f43f6e 0%, #fb7192 100%); color: white; box-shadow: 0 4px 14px rgba(244, 63, 110, 0.35); }
+        .tab-inactive { background-color: white; color: #6b4c55; border: 1px solid #fecdd8; }
+        .tab-inactive:hover { background-color: #fff5f7; color: #e11d54; }
+        input[type=range] { -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #e11d54; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.25); cursor: pointer; margin-top: -7px; }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #fecdd8; border-radius: 999px; }
+        @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+        .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+        @media print {
+            body * { visibility: hidden; }
+            #printable-lkpd, #printable-lkpd * { visibility: visible; }
+            #printable-lkpd { position: absolute; left: 0; top: 0; width: 100%; background: white; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-pastel-200 selection:text-pastel-900">
+    
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    
+    <div id="student-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-pastel-200 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-pastel-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-pastel-100 text-pastel-600 flex items-center justify-center"><i data-lucide="user-check" class="w-5 h-5"></i></div>
+                    <div>
+                        <h3 class="font-heading font-bold text-base text-gray-900">Identitas Peserta Didik</h3>
+                        <p class="text-[11px] text-gray-500">Wajib diisi untuk perekaman nilai E-LKPD & Kuis</p>
+                    </div>
+                </div>
+                <button onclick="closeStudentModal()" class="text-gray-400 hover:text-gray-700 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="submitStudentModal(event)" class="space-y-3 text-xs sm:text-sm">
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Nama Lengkap Siswa <span class="text-rose-500">*</span></label>
+                    <input type="text" id="modal-st-nama" required placeholder="Contoh: Aulia Rahma" class="w-full px-3.5 py-2 rounded-xl border border-pastel-200 focus:outline-none focus:border-pastel-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">Kelas <span class="text-rose-500">*</span></label>
+                        <input type="text" id="modal-st-kelas" required placeholder="XI IPA 1" class="w-full px-3.5 py-2 rounded-xl border border-pastel-200 focus:outline-none focus:border-pastel-500">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">No. Absen / NISN</label>
+                        <input type="text" id="modal-st-absen" placeholder="05" class="w-full px-3.5 py-2 rounded-xl border border-pastel-200 focus:outline-none focus:border-pastel-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">Nama Kelompok (Opsional)</label>
+                    <input type="text" id="modal-st-kelompok" placeholder="Contoh: Kelompok 2" class="w-full px-3.5 py-2 rounded-xl border border-pastel-200 focus:outline-none focus:border-pastel-500">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeStudentModal()" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-xs cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-xs shadow cursor-pointer">Simpan Identitas</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="bg-pastel-900 text-white text-xs py-1.5 px-4 no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="inline-flex items-center gap-1 font-bold text-pink-200 hover:text-white transition">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Portal Siswa
+                </a>
+                
+                
+            </div>
+            <div class="flex items-center gap-2.5">
+                <button onclick="openStudentModal()" id="active-student-badge" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg font-semibold text-white transition cursor-pointer">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5 text-amber-300"></i> <span>Isi Identitas Siswa</span>
+                </button>
+                <select id="chapter-jump" onchange="if(this.value) window.location.href=this.value" class="bg-pastel-800 text-white border border-pastel-600 rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none cursor-pointer">
+                    <option value="index.html">🏠 Portal Masuk (Siswa / Guru)</option>
+                    <option value="siswa.html" selected>🧑‍🎓 Portal Siswa: E-Modul Pembelajaran Bab 3</option>
+                    <option value="guru.html">📊 Dashboard Rekap Guru</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <header class="bg-gradient-to-r from-pastel-100 via-pastel-50 to-pink-100 border-b border-pastel-200 sticky top-0 z-40 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pastel-500 to-pastel-600 text-white flex items-center justify-center shadow-md shrink-0">
+                        <i data-lucide="atom" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pastel-200 text-pastel-800">Bab 3 • Kelas XI Fase F</span>
+                            <span class="text-[11px] font-medium text-pastel-700 hidden sm:inline">Problem Based Learning (PBL) • STEM</span>
+                        </div>
+                        <h1 class="font-heading font-extrabold text-lg sm:text-xl text-gray-900 leading-tight">
+                            E-Modul Pembelajaran Siswa: <span class="text-pastel-600">Dinamika Gerak &amp; Hukum Newton</span>
+                        </h1>
+                    </div>
+                </div>
+                <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+                    <a href="#cp-atp-anchor" class="px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-200 text-xs font-bold whitespace-nowrap transition">🎯 CP &amp; ATP</a>
+                    <a href="#materi-belajar-anchor" class="px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-200 text-xs font-bold whitespace-nowrap transition">📚 Materi Fisika</a>
+                    <a href="#sintaks-1-anchor" class="px-3.5 py-2 rounded-xl tab-active text-xs font-bold whitespace-nowrap transition">🚀 Petualangan PBL (Sintaks 1–5)</a>
+                    <a href="#asesmen-hots-anchor" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap transition">🏆 Asesmen HOTS</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <section id="tab-beranda" class="tab-content space-y-8">
+            <!-- HERO BANNER KOMUNIKATIF & SERU UNTUK SISWA -->
+            <div class="rounded-3xl bg-gradient-to-br from-pastel-500 via-rose-500 to-amber-500 text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-amber-200"></i>
+                            <span>HAI SOBAT FISIKA! • E-MODUL PEMBELAJARAN INTERAKTIF BAB 3 (FASE F)</span>
+                        </div>
+                        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold leading-tight">Ayo Taklukkan Rahasia Gerak &amp; Gaya Bersama Hukum Newton! 🚀</h2>
+                        <p class="text-pink-50 text-sm sm:text-base leading-relaxed max-w-2xl">
+                            Pernah penasaran kenapa tubuhmu terdorong ke depan saat naik bus yang direm mendadak, atau kenapa perahu melaju maju padahal dayungnya ditarik ke belakang? Yuk, pelajari dulu <strong>Materi Inti Hukum Newton</strong> di bawah ini, lalu jadilah <strong>Detektif Fisika</strong> lewat petualangan seru <strong>Sintaks 1 sampai 5 PBL</strong>, eksperimen <strong>Virtual Lab</strong>, hingga tantangan <strong>Asesmen HOTS</strong>!
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <button onclick="openStudentModal()" class="px-5 py-2.5 rounded-xl bg-white text-pastel-700 font-extrabold text-sm shadow-md hover:bg-pastel-50 transition flex items-center gap-2 cursor-pointer">
+                                <i data-lucide="user-check" class="w-4 h-4"></i> 1. Kenalan Dulu (Isi Identitas)
+                            </button>
+                            <a href="#materi-belajar-anchor" class="px-5 py-2.5 rounded-xl bg-pastel-900/40 hover:bg-pastel-900/60 border border-white/40 text-white font-bold text-sm transition flex items-center gap-2">
+                                <i data-lucide="book-open" class="w-4 h-4"></i> 2. Pelajari Materi Hukum Newton
+                            </a>
+                            <a href="#sintaks-1-anchor" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 border border-white/40 text-white font-bold text-sm transition flex items-center gap-2">
+                                <i data-lucide="rocket" class="w-4 h-4"></i> 3. Mulai Misi Sintaks 1 PBL!
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4 flex justify-center">
+                        <div class="bg-white/95 text-gray-800 rounded-2xl p-5 shadow-lg border border-pastel-200 max-w-xs w-full animate-float space-y-2.5">
+                            <p class="text-xs font-extrabold text-pastel-600 uppercase">🗺️ Rute Petualangan Belajarmu</p>
+                            <ol class="text-xs space-y-1.5 text-gray-700 list-decimal pl-4 font-medium">
+                                <li><strong>Cek CP &amp; ATP:</strong> Ketahui target keterampilan yang akan kamu kuasai.</li>
+                                <li><strong>Bekal Materi &amp; Glosarium:</strong> Pahami Hukum I, II, &amp; III Newton sebelum beraksi.</li>
+                                <li><strong>Misi 1 (Sintaks 1 PBL):</strong> Selidiki 3 kasus nyata &amp; buat hipotesis!</li>
+                                <li><strong>Misi 2 (Sintaks 2 PBL):</strong> Atur tim &amp; variabel percobaanmu.</li>
+                                <li><strong>Misi 3 (Sintaks 3 PBL):</strong> Eksperimen seru di <strong>Virtual Lab</strong> &amp; isi E-LKPD.</li>
+                                <li><strong>Misi 4–5 &amp; Asesmen HOTS:</strong> Presentasi, evaluasi, dan taklukkan kuis HOTS!</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BILAH NAVIGASI CEPAT -->
+            <div class="glass-card rounded-2xl p-3.5 border-2 border-pastel-300 bg-white/95 space-y-2 sticky top-[68px] z-30 shadow-sm no-print">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-pastel-800 uppercase tracking-wider">🧭 Peta Jalan Belajarmu (Materi → Sintaks 1–5 PBL → Asesmen HOTS)</span>
+                    <span class="text-[11px] font-semibold text-gray-500">Klik tahapan mana saja untuk melompat cepat!</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+                    <a href="#cp-atp-anchor" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition">🎯 CP &amp; ATP</a>
+                    <a href="#materi-belajar-anchor" class="px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 transition">📚 Materi &amp; Glosarium</a>
+                    <a href="#sintaks-1-anchor" class="px-2.5 py-1.5 rounded-xl bg-pastel-600 text-white hover:bg-pastel-700 transition">Misi 1 (Sintaks 1)</a>
+                    <a href="#sintaks-2-anchor" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 transition">Misi 2 (Sintaks 2)</a>
+                    <a href="#sintaks-3-anchor" class="px-2.5 py-1.5 rounded-xl bg-sky-600 text-white hover:bg-sky-700 transition">Misi 3 (Virtual Lab &amp; LKPD)</a>
+                    <a href="#sintaks-4-anchor" class="px-2.5 py-1.5 rounded-xl bg-amber-600 text-white hover:bg-amber-700 transition">Misi 4 (Presentasi)</a>
+                    <a href="#sintaks-5-anchor" class="px-2.5 py-1.5 rounded-xl bg-purple-600 text-white hover:bg-purple-700 transition">Misi 5 (Evaluasi)</a>
+                    <a href="#asesmen-hots-anchor" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition">🏆 Asesmen HOTS</a>
+                </div>
+            </div>
+
+            
+            <!-- CAPAIAN PEMBELAJARAN (CP), ALUR TUJUAN PEMBELAJARAN (ATP), TP & IPTP -->
+            <div id="cp-atp-anchor" class="scroll-mt-28 glass-card rounded-3xl p-6 sm:p-8 space-y-5 border-2 border-pastel-200">
+                <div class="border-b border-pastel-100 pb-4">
+                    <span class="px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-extrabold">Kurikulum Merdeka Fase F • Kep. BSKAP No. 046/H/KR/2025</span>
+                    <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-gray-900 mt-2">Capaian Pembelajaran (CP), Alur Tujuan Pembelajaran (ATP), TP &amp; IPTP — Bab 3</h3>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-pastel-50/80 border border-pastel-200 space-y-1.5">
+                    <p class="font-heading font-extrabold text-xs sm:text-sm text-pastel-900 uppercase">Capaian Pembelajaran (CP) Fase F — Elemen Pemahaman Fisika &amp; Keterampilan Proses</p>
+                    <p class="text-xs sm:text-sm text-gray-800 leading-relaxed">
+                        Peserta didik mampu menerapkan konsep dan prinsip vektor ke dalam kinematika dan <strong>dinamika gerak partikel (Hukum I, II, dan III Newton)</strong> dalam menyelesaikan masalah kehidupan sehari-hari dan teknologi, serta melakukan penyelidikan ilmiah (mengamati, mempertanyakan &amp; memprediksi, merencanakan &amp; melakukan penyelidikan, memproses &amp; menganalisis data, mengevaluasi &amp; merefleksi, serta mengomunikasikan hasil) dengan sikap bernalar kritis, kreatif, dan bergotong royong.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-white border-2 border-pastel-200 space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-pastel-700 text-white text-[11px] font-extrabold">ATP 3.1 • TP 1</span>
+                            <span class="px-2 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-[11px] font-bold">Fondasi Konseptual</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-gray-900">Menjelaskan konsep dasar Hukum I, II, dan III Newton serta mengidentifikasi jenis gaya ($w, N, f_s, f_k, T$) dalam diagram benda bebas.</p>
+                        <p class="text-xs text-gray-600"><strong>IPTP 1.1–1.5:</strong> Syarat Hukum I Newton ($\Sigma F = 0$), massa inersia, Hukum II Newton ($\Sigma F = m \cdot a$), pasangan aksi-reaksi ($F_{12} = -F_{21}$), dan diagram benda bebas.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border-2 border-sky-200 space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-extrabold">ATP 3.2 • TP 2</span>
+                            <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">Analisis Hubungan Variabel</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-gray-900">Menganalisis hubungan antara resultan gaya, massa benda, dan percepatan berdasarkan Hukum II Newton serta penerapannya.</p>
+                        <p class="text-xs text-gray-600"><strong>IPTP 2.1–2.4:</strong> Identifikasi $\Sigma F, m, a$; analisis $a \propto \Sigma F$ ($m$ tetap); analisis $a \propto 1/m$ ($\Sigma F$ tetap); serta evaluasi keselamatan transportasi.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border-2 border-emerald-200 space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-extrabold">ATP 3.3 • TP 3</span>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Pemecahan Masalah Kuantitatif</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-gray-900">Menghitung besaran gaya, massa, percepatan, gaya normal, gaya gesek, atau tegangan tali pada sistem satu maupun banyak benda.</p>
+                        <p class="text-xs text-gray-600"><strong>IPTP 3.1–3.4:</strong> Menguraikan komponen gaya bidang datar/miring/katrol, menyusun persamaan dinamika, menghitung secara sistematis, dan menuliskan satuan SI.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border-2 border-amber-200 space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-700 text-white text-[11px] font-extrabold">ATP 3.4 • TP 4</span>
+                            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">Penyelidikan &amp; Rekayasa Ilmiah</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-gray-900">Merancang, melakukan penyelidikan eksperimental/simulasi virtual, menganalisis data, mengevaluasi, dan mengomunikasikan pembuktian Hukum Newton.</p>
+                        <p class="text-xs text-gray-600"><strong>IPTP 4.1–4.4:</strong> Merumuskan hipotesis, mengendalikan variabel di Virtual Lab, mengolah tabel/grafik $F-a$ dan $m-a$, serta mengomunikasikan &amp; mengevaluasi hasil.</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ===================================================================== -->
+            <!-- MATERI PEMBELAJARAN LENGKAP (TAMPIL LANGSUNG SEBELUM KEGIATAN PBL!)   -->
+            <!-- ===================================================================== -->
+            <div id="materi-belajar-anchor" class="scroll-mt-28 glass-card rounded-3xl p-6 sm:p-8 space-y-6 border-2 border-rose-200">
+                <div class="border-b border-pastel-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">BEKAL KONSEP FISIKA • ATP 3.1 &amp; ATP 3.2 (TP 1–TP 2)</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">Baca Dulu Sebelum Bereksperimen!</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-gray-900 mt-2">Yuk, Pahami Dulu Konsep Hukum I, II, &amp; III Newton! 📖</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Kuasai konsep dasar, persamaan matematis, jenis-jenis gaya, dan glosarium di bawah ini agar kamu makin percaya diri saat menjalankan misi penyelidikan!</p>
+                    </div>
+                    <a href="#sintaks-1-anchor" class="px-4 py-2.5 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-xs shadow shrink-0 text-center">
+                        Sudah Paham? Lanjut ke Misi 1 →
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-[11px] font-extrabold">1. Hukum Newton I</span>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">Hukum Kelembaman (Inersia)</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2">
+                            <p><strong>Bunyi Hukum I Newton:</strong> <em>"Benda yang diam akan tetap diam, dan benda yang bergerak akan tetap bergerak dengan kecepatan konstan dalam garis lurus, kecuali ada gaya eksternal yang bekerja padanya."</em></p>
+                            <p><strong>Persamaan Matematis:</strong> $$\Sigma F = 0 \implies a = 0$$</p>
+                            <p><strong>Contoh Kontekstual:</strong> Perahu nelayan yang mengapung diam di atas air tenang Teluk Palu tanpa angin/arus akan tetap diam. Sebaliknya, saat kamu duduk di dalam angkot/bus yang melaju konstan lalu tiba-tiba mengerem, tubuhmu cenderung terdorong ke depan karena mempertahankan keadaan geraknya (inersia).</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-extrabold">2. Hukum Newton II</span>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">Hukum Percepatan ($F = m 	imes a$)</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2">
+                            <p><strong>Bunyi Hukum II Newton:</strong> <em>"Percepatan suatu benda berbanding lurus dengan resultan gaya yang bekerja padanya dan berbanding terbalik dengan massanya."</em></p>
+                            <p><strong>Persamaan Matematis:</strong> $$F = m 	imes a \iff a = rac{\Sigma F}{m}$$</p>
+                            <p>Dengan $F$ = gaya ($	ext{Newton, N}$), $m$ = massa ($	ext{kg}$), dan $a$ = percepatan ($	ext{m/s}^2$).<br>
+                            <strong>Contoh Kontekstual:</strong> Nelayan yang mendorong perahu dari pantai dengan gaya lebih besar menghasilkan percepatan lebih besar. Jika perahu penuh muatan ikan (massa $m$ bertambah), diperlukan gaya dorong lebih besar untuk mencapai percepatan yang sama.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">3. Hukum Newton III</span>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">Hukum Aksi-Reaksi ($F_{12} = -F_{21}$)</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2">
+                            <p><strong>Bunyi Hukum III Newton:</strong> <em>"Untuk setiap aksi, selalu ada reaksi yang sama besar tetapi berlawanan arah. Kedua gaya ini bekerja pada benda yang berbeda."</em></p>
+                            <p><strong>Persamaan Matematis:</strong> $$F_{12} = -F_{21}$$</p>
+                            <p><strong>Contoh Kontekstual:</strong> Saat nelayan mengayuh dayung ke belakang (aksi), air memberikan gaya dorong ke depan pada perahu (reaksi). Saat berjalan, kaki mendorong tanah ke belakang (aksi) dan tanah mendorong kaki ke depan (reaksi). Pada roket peluncur satelit, semburan gas panas ke bawah (aksi) menghasilkan gaya dorong ke atas pada roket (reaksi).</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[11px] font-extrabold">4. Jenis Gaya &amp; Diagram Benda Bebas</span>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">Gaya Berat, Normal, Gesek Statis/Kinetis &amp; Tegangan Tali</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2">
+                            <p>• <strong>Gaya Berat ($w = m \cdot g$):</strong> Gaya gravitasi bumi pada benda bermassa $m$, berarah vertikal ke bawah menuju pusat bumi.</p>
+                            <p>• <strong>Gaya Normal ($N$):</strong> Gaya kontak permukaan bidang terhadap benda yang arahnya selalu tegak lurus bidang sentuh (pada bidang datar $N = w = mg$).</p>
+                            <p>• <strong>Gaya Gesek Statis ($f_s \le \mu_s N$) &amp; Kinetis ($f_k = \mu_k N$):</strong> Gaya hambatan sentuh dua permukaan dengan $\mu_s > \mu_k$. Jika gaya dorong $F \le f_{s,	ext{maks}}$, benda tetap diam ($a = 0$).</p>
+                            <p>• <strong>Gaya Tegangan Tali ($T$):</strong> Gaya tarik yang diteruskan melalui tali/kabel menegang.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GLOSARIUM LENGKAP SESUAI MODUL -->
+                <div class="p-5 sm:p-6 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+                    <h3 class="font-heading font-extrabold text-base sm:text-lg text-amber-950">📖 Glosarium Operasional Hukum Newton</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-gray-800">
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Dinamika:</strong> Cabang mekanika klasik yang mempelajari gerak benda dengan meninjau penyebab timbulnya gerak, yakni gaya.</div>
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Gaya (Force):</strong> Besaran vektor berupa tarikan atau dorongan yang menyebabkan perubahan kecepatan, arah, atau bentuk benda (satuan SI: Newton, $	ext{N}$).</div>
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Inersia (Kelembaman):</strong> Kecenderungan alami benda mempertahankan keadaan diam atau gerak lurus beraturannya sampai ada gaya luar yang mengubahnya.</div>
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Massa Inersia ($m$):</strong> Besaran skalar yang menyatakan ukuran kuantitatif kelembaman benda terhadap perubahan gerak (satuan SI: $	ext{kg}$).</div>
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Kesetimbangan Translasi:</strong> Kondisi ketika resultan seluruh gaya pada benda sama dengan nol ($\Sigma F = 0$), sehingga benda diam atau GLB.</div>
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Koefisien Gesekan ($\mu$):</strong> Konstanta tak berdimensi tingkat kekasaran relatif dua permukaan ($\mu_s$ statis dan $\mu_k$ kinetis, dengan $\mu_s > \mu_k$).</div>
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Gaya Aksi-Reaksi:</strong> Pasangan gaya sama besar, berlawanan arah, dan bekerja pada dua benda berbeda sesuai Hukum III Newton.</div>
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Gaya Sentripetal:</strong> Resultan gaya berarah menuju pusat lintasan melingkar yang membuat benda tetap bergerak melingkar beraturan.</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- IDENTITAS PESERTA DIDIK & KELOMPOK -->
+            <div id="printable-lkpd" class="space-y-8">
+                <div class="glass-card rounded-2xl p-5 border-2 border-pastel-200 bg-pastel-50/50 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-pastel-800 uppercase">🪪 Kartu Identitas Detektif Fisika (Peserta Didik &amp; Kelompok)</span>
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button onclick="submitLKPDToTeacher(false)" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">Kirim Hasil Misi ke Guru</button>
+                            <button onclick="submitLKPDToTeacher(true)" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow cursor-pointer">Unduh (.JSON)</button>
+                            <button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-xs shadow cursor-pointer">Cetak PDF</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <div><label class="block text-[11px] font-bold text-gray-700 mb-1">Nama Lengkapmu *</label><input type="text" id="lkpd-nama" placeholder="Tulis nama lengkapmu..." class="w-full px-3 py-1.5 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"></div>
+                        <div><label class="block text-[11px] font-bold text-gray-700 mb-1">Kelas *</label><input type="text" id="lkpd-kelas" placeholder="XI IPA 1" class="w-full px-3 py-1.5 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"></div>
+                        <div><label class="block text-[11px] font-bold text-gray-700 mb-1">No. Absen</label><input type="text" id="lkpd-absen" placeholder="01" class="w-full px-3 py-1.5 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"></div>
+                        <div><label class="block text-[11px] font-bold text-gray-700 mb-1">Nama Kelompok</label><input type="text" id="lkpd-kelompok" placeholder="Kelompok 1..." class="w-full px-3 py-1.5 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"></div>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- MISI 1: SINTAKS 1 PBL — ORIENTASI MASALAH                 -->
+                <!-- ========================================================= -->
+                <div id="sintaks-1-anchor" class="scroll-mt-28 glass-card rounded-3xl p-6 border-2 border-pastel-300 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pastel-100 pb-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-extrabold">MISI 1 • SINTAKS 1 PBL: ORIENTASI MASALAH</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold border border-amber-300">🎯 ATP 3.2 &amp; ATP 3.4 • TP 2 &amp; TP 4 (IPTP 2.1, 2.4, 4.1)</span>
+                            </div>
+                            <h4 class="font-heading font-extrabold text-lg sm:text-xl text-gray-900">Ayo Amati 3 Kasus Seru di Sekitar Kita &amp; Buat Prediksimu! 🔍</h4>
+                            <p class="text-xs sm:text-sm text-gray-600">Tonton video pendek di bawah ini, diskusikan bersama temanmu, lalu tuliskan rumusan masalah dan hipotesis awalmu!</p>
+                        </div>
+                        <a href="https://youtu.be/gttS2OijOKg?si=gG34pIbBGLVgy4Sm" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow flex items-center gap-1.5 shrink-0">
+                            <i data-lucide="youtube" class="w-4 h-4"></i> Tonton Video Utama
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-200 space-y-2 flex flex-col justify-between">
+                            <div class="space-y-1">
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[11px] font-extrabold">KASUS 1 • ATP 3.1 (Hukum I Newton)</span>
+                                <h5 class="font-heading font-bold text-sm text-gray-900">Bus Direm Mendadak, Tubuh Terdorong ke Depan!</h5>
+                                <p class="text-xs text-gray-700 leading-relaxed">Bayangkan kamu sedang berdiri santai di dalam bus yang melaju kencang, tiba-tiba sopir menginjak rem mendadak! Kenapa tubuhmu langsung terhuyung ke depan seolah ada yang mendorong?</p>
+                            </div>
+                            <a href="https://youtu.be/yXE9Uu0bYwo?si=EC5K7kCM_wz6PF-B" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs text-center">▶ Putar Video Kasus 1</a>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-sky-50/90 border border-sky-200 space-y-2 flex flex-col justify-between">
+                            <div class="space-y-1">
+                                <span class="px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-[11px] font-extrabold">KASUS 2 • ATP 3.2 (Hukum II Newton)</span>
+                                <h5 class="font-heading font-bold text-sm text-gray-900">Mendorong Peti 30 kg vs Peti 10 kg</h5>
+                                <p class="text-xs text-gray-700 leading-relaxed">Coba bayangkan kamu harus memindahkan dua peti: satu bermassa $10\text{ kg}$ dan satu lagi $30\text{ kg}$. Kenapa peti $30\text{ kg}$ butuh dorongan jauh lebih kuat agar melaju sama cepat?</p>
+                            </div>
+                            <a href="https://youtu.be/yTWfYvqrVZO?si=MWdVAOIFKLeNTcvO" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs text-center">▶ Putar Video Kasus 2</a>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/90 border border-emerald-200 space-y-2 flex flex-col justify-between">
+                            <div class="space-y-1">
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold">KASUS 3 • ATP 3.1 (Hukum III Newton)</span>
+                                <h5 class="font-heading font-bold text-sm text-gray-900">Mendayung ke Belakang, Perahu Melaju ke Depan!</h5>
+                                <p class="text-xs text-gray-700 leading-relaxed">Unik ya! Nelayan menarik dayung mendorong air ke arah belakang, tapi perahunya justru melesat maju ke depan. Gaya rahasia apa yang mendorong perahu itu?</p>
+                            </div>
+                            <a href="https://youtu.be/3s8xZrRZ8oU?si=v4B_kwbbJxSY8nLf" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs text-center">▶ Putar Video Kasus 3</a>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-200 space-y-3">
+                        <p class="text-xs font-extrabold text-pastel-800 uppercase">✍️ Catatan Detektifmu — Misi 1 (ATP 3.2 &amp; ATP 3.4):</p>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-800 mb-1">1. Identifikasi Masalah [ATP 3.2 &amp; 3.4 • IPTP 2.1, 2.4, 4.1]: Yuk tuliskan 2 permasalahan fisika yang kamu temukan dari cerita/video di atas!</label>
+                            <textarea rows="2" data-sheet="pbl" data-step="Sintaks 1 - Identifikasi Masalah (ATP 3.2 & 3.4)" class="lkpd-syntax-input w-full p-2.5 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm" placeholder="a. ...&#10;b. ..."></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-800 mb-1">2. Rumusan Pertanyaan Ilmiah [ATP 3.4 • IPTP 4.1]:</label>
+                                <textarea rows="2" data-sheet="pbl" data-step="Sintaks 1 - Rumusan Pertanyaan Ilmiah (ATP 3.4)" class="lkpd-syntax-input w-full p-2.5 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm" placeholder="Bagaimana pengaruh resultan gaya (ΣF) dan massa benda (m) terhadap percepatan (a)?..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-800 mb-1">3. Hipotesis / Tebakan Ilmiahmu [ATP 3.4 • IPTP 4.1]:</label>
+                                <textarea rows="2" data-sheet="pbl" data-step="Sintaks 1 - Hipotesis Sementara (ATP 3.4)" class="lkpd-syntax-input w-full p-2.5 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm" placeholder="Jika massa m tetap dan gaya F diperbesar, maka percepatan a akan ..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- MISI 2: SINTAKS 2 PBL — MENGORGANISASIKAN BELAJAR         -->
+                <!-- ========================================================= -->
+                <div id="sintaks-2-anchor" class="scroll-mt-28 glass-card rounded-3xl p-6 border-2 border-indigo-300 space-y-4">
+                    <div class="border-b border-indigo-100 pb-3 space-y-1">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-extrabold">MISI 2 • SINTAKS 2 PBL: MENGORGANISASIKAN BELAJAR</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-xs font-extrabold border border-indigo-300">🎯 ATP 3.2 &amp; ATP 3.4 • TP 2 &amp; TP 4 (IPTP 2.2, 2.3, 4.2)</span>
+                        </div>
+                        <h4 class="font-heading font-extrabold text-lg sm:text-xl text-gray-900">Atur Strategi Tim &amp; Tentukan Variabel Eksperimenmu! 🧩</h4>
+                        <p class="text-xs sm:text-sm text-gray-600">Bagi peran di kelompokmu (Operator Lab, Pencatat Data, Analis Grafik, dan Presenter), lalu tentukan variabel apa yang diamati/diukur pada tabel berikut!</p>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead><tr class="bg-indigo-100 text-indigo-950"><th class="p-2.5 border border-indigo-200">Percobaan &amp; Kode ATP</th><th class="p-2.5 border border-indigo-200">Variabel Bebas (Diubah-ubah)</th><th class="p-2.5 border border-indigo-200">Variabel Terikat (Diukur/Diamati)</th><th class="p-2.5 border border-indigo-200">Variabel Kontrol (Dibuat Tetap)</th></tr></thead>
+                            <tbody class="bg-white">
+                                <tr><td class="p-2.5 border border-indigo-200 font-bold">Kegiatan 2A [ATP 3.2 &amp; 3.4 • IPTP 2.2, 4.2]: Pengaruh Gaya Dorong ($F$) terhadap Percepatan ($a$)</td><td class="p-2.5 border border-indigo-200">Gaya Dorong ($F$): $20\text{ N}, 40\text{ N}, 60\text{ N}, 80\text{ N}$</td><td class="p-2.5 border border-indigo-200"><input type="text" data-sheet="pbl" data-step="Sintaks 2 - Variabel Terikat 2A (ATP 3.2 & 3.4)" class="lkpd-syntax-input w-full px-2 py-1 rounded border border-indigo-200" placeholder="Tulis variabel yang diukur..."></td><td class="p-2.5 border border-indigo-200">Massa $m = 10\text{ kg}$; Bidang Datar Licin ($\mu_s = 0; \mu_k = 0$)</td></tr>
+                                <tr><td class="p-2.5 border border-indigo-200 font-bold">Kegiatan 2B [ATP 3.2 &amp; 3.4 • IPTP 2.3, 4.2]: Pengaruh Massa Benda ($m$) terhadap Percepatan ($a$)</td><td class="p-2.5 border border-indigo-200">Massa Benda ($m$): $5\text{ kg}, 10\text{ kg}, 15\text{ kg}, 20\text{ kg}$</td><td class="p-2.5 border border-indigo-200"><input type="text" data-sheet="pbl" data-step="Sintaks 2 - Variabel Terikat 2B (ATP 3.2 & 3.4)" class="lkpd-syntax-input w-full px-2 py-1 rounded border border-indigo-200" placeholder="Tulis variabel yang diukur..."></td><td class="p-2.5 border border-indigo-200">Gaya Dorong $F = 60\text{ N}$; Bidang Datar Licin ($\mu_s = 0; \mu_k = 0$)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- MISI 3: SINTAKS 3 PBL — PENYELIDIKAN (VIRTUAL LAB+E-LKPD) -->
+                <!-- ========================================================= -->
+                <div id="sintaks-3-anchor" class="scroll-mt-28 space-y-5">
+                    <div class="rounded-3xl bg-gradient-to-r from-sky-700 via-sky-600 to-cyan-600 text-white p-5 sm:p-6 shadow-md space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase">MISI 3 • SINTAKS 3 PBL: PENYELIDIKAN VIRTUAL LAB &amp; E-LKPD</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-xs font-extrabold">🎯 ATP 3.1, 3.2, 3.3, 3.4 • TP 1–TP 4 (IPTP 1.1–1.5, 2.2–2.3, 3.1–3.4, 4.3)</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-xl sm:text-2xl">Saatnya Bereksperimen di Virtual Lab &amp; Pecahkan Tantangan! 🧪</h3>
+                        <p class="text-xs sm:text-sm text-sky-100">Geser slider gaya, massa, sudut tali, dan gesekan pada Virtual Lab di bawah ini! Klik <strong>+ Catat ke Tabel LKPD</strong> supaya hasil percobaanmu otomatis masuk ke Tabel 3.1, 3.2, dan 3.3, lalu kerjakan analisisnya!</p>
+                    </div>
+
+                    <div id="tab-virtuallab" class="space-y-6 scroll-mt-24">
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-pastel-500 text-white text-xs font-bold">Laboratorium Fisika Virtual • Bab 3: Dinamika Gerak &amp; Rotasi</span>
+                        <h2 class="font-heading font-bold text-xl sm:text-2xl text-gray-900 mt-1">Simulasi Virtual Lab Hukum I, II, &amp; III Newton (Selaras LKPD Sintaks 3)</h2>
+                        <p class="text-xs sm:text-sm text-gray-600">Pilih menu praktikum <strong>A1, A2, atau A3</strong> di bawah ini (atau buka versi penuh di GitHub) lalu klik tombol <strong>+ Catat ke Tabel LKPD</strong>.</p>
+                    </div>
+                    <a href="https://akunana263-cpu.github.io/Simulasi-BAB-III-Dinamika-Gerak-dan-Rotasi/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 font-bold text-xs shadow flex items-center gap-1.5 shrink-0 transition">
+                        <i data-lucide="external-link" class="w-4 h-4"></i> Buka Lab GitHub Eksternal
+                    </a>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-pastel-100">
+                    <button type="button" onclick="switchSubLab('a1_tali')" id="sublab-btn-a1_tali" class="px-3 py-2 rounded-xl bg-pastel-600 text-white shadow font-bold text-xs cursor-pointer transition">A1.1 Kesetimbangan 3 Tali (ΣF = 0)</button>
+                    <button type="button" onclick="switchSubLab('a1_inersia')" id="sublab-btn-a1_inersia" class="px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">A1.2 Kelembaman (Tarik Kertas &amp; Gelas)</button>
+                    <button type="button" onclick="switchSubLab('a2_newton2')" id="sublab-btn-a2_newton2" class="px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">A2. Hukum II Newton (F = m·a &amp; Gesekan)</button>
+                    <button type="button" onclick="switchSubLab('a3_newton3')" id="sublab-btn-a3_newton3" class="px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition">A3. Hukum III Newton (Aksi-Reaksi)</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8">
+                    <div class="relative rounded-3xl overflow-hidden border-2 border-pastel-300 shadow-lg bg-white">
+                        <div class="p-3 bg-pastel-50 border-b border-pastel-200 flex flex-wrap gap-3 justify-around">
+                            <div class="text-center"><span id="hud-lbl-1" class="text-[10px] font-bold text-gray-500 uppercase block">Variabel 1</span><span id="hud-1" class="font-heading font-extrabold text-sm sm:text-base text-sky-700">-</span></div>
+                            <div class="text-center"><span id="hud-lbl-2" class="text-[10px] font-bold text-gray-500 uppercase block">Variabel 2</span><span id="hud-2" class="font-heading font-extrabold text-sm sm:text-base text-pastel-600">-</span></div>
+                            <div class="text-center"><span id="hud-lbl-3" class="text-[10px] font-bold text-gray-500 uppercase block">Variabel 3</span><span id="hud-3" class="font-heading font-extrabold text-sm sm:text-base text-emerald-700">-</span></div>
+                            <div class="text-center"><span id="hud-lbl-4" class="text-[10px] font-bold text-gray-500 uppercase block">Variabel 4</span><span id="hud-4" class="font-heading font-extrabold text-sm sm:text-base text-purple-700">-</span></div>
+                        </div>
+                        <canvas id="sim-canvas" class="w-full h-[380px] block"></canvas>
+                    </div>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="glass-card rounded-2xl p-5 space-y-3">
+                        <h3 class="font-heading font-bold text-base text-gray-900 border-b border-pastel-100 pb-2">Panel Kontrol Eksperimen</h3>
+
+                        <!-- Panel A1.1 Kesetimbangan 3 Tali -->
+                        <div id="sublab-panel-a1_tali" class="space-y-3">
+                            <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 space-y-1">
+                                <p class="font-extrabold">Menu A1 (Mode 1): Kesetimbangan 3 Tali (ΣF = 0)</p>
+                                <p>Uji m = 10 kg (θ1 = 45°, θ2 = 30°) dan m = 15 kg (θ1 = 60°, θ2 = 60°), amati T1, T2, dan ΣF.</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-pastel-50 border border-pastel-200 space-y-2">
+                                <div class="flex justify-between text-xs font-bold text-pastel-800"><span>Massa Beban (m)</span><span><span id="tali-m-lbl">10</span> kg</span></div>
+                                <input type="range" id="tali-m" min="5" max="25" step="5" value="10" oninput="updateSubLabUI()" class="w-full">
+                                <div class="flex justify-between text-xs font-bold text-sky-800"><span>Sudut Tali Kiri (θ1)</span><span><span id="tali-t1-lbl">45</span>°</span></div>
+                                <input type="range" id="tali-t1" min="15" max="75" step="15" value="45" oninput="updateSubLabUI()" class="w-full">
+                                <div class="flex justify-between text-xs font-bold text-rose-800"><span>Sudut Tali Kanan (θ2)</span><span><span id="tali-t2-lbl">30</span>°</span></div>
+                                <input type="range" id="tali-t2" min="15" max="75" step="15" value="30" oninput="updateSubLabUI()" class="w-full">
+                            </div>
+                            <button type="button" onclick="recordSubLabData('a1_tali')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">+ Catat ke Tabel 3.1 (LKPD)</button>
+                        </div>
+
+                        <!-- Panel A1.2 Kelembaman -->
+                        <div id="sublab-panel-a1_inersia" class="hidden space-y-3">
+                            <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 space-y-1">
+                                <p class="font-extrabold">Menu A1 (Mode 2): Kelembaman / Inersia (Gelas &amp; Kertas)</p>
+                                <p>Atur massa gelas m = 0,8 kg, lalu uji tarik pelan (4 m/s) vs sentakan cepat (22 m/s).</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-pastel-50 border border-pastel-200 space-y-2">
+                                <div class="flex justify-between text-xs font-bold text-pastel-800"><span>Massa Gelas (m)</span><span><span id="iner-m-lbl">0.8</span> kg</span></div>
+                                <input type="range" id="iner-m" min="0.4" max="2.0" step="0.2" value="0.8" oninput="updateSubLabUI()" class="w-full">
+                                <div class="flex justify-between text-xs font-bold text-sky-800"><span>Kecepatan Tarik Kertas (v)</span><span><span id="iner-v-lbl">4</span> m/s</span></div>
+                                <input type="range" id="iner-v" min="2" max="24" step="2" value="4" oninput="updateSubLabUI()" class="w-full">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="pullPaperSim()" class="py-2 rounded-xl bg-pastel-600 text-white font-bold text-xs cursor-pointer">▶ Tarik Kertas!</button>
+                                <button type="button" onclick="resetPaperSim()" class="py-2 rounded-xl bg-gray-200 text-gray-800 font-bold text-xs cursor-pointer">↺ Reset</button>
+                            </div>
+                            <button type="button" onclick="recordSubLabData('a1_inersia')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">+ Catat ke Tabel 3.1 (LKPD)</button>
+                        </div>
+
+                        <!-- Panel A2 Hukum II Newton -->
+                        <div id="sublab-panel-a2_newton2" class="hidden space-y-3">
+                            <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 space-y-1">
+                                <p class="font-extrabold">Menu A2: Hukum II Newton (F = m·a) &amp; Gaya Gesek</p>
+                                <p>Uji Kegiatan 2A (m = 10 kg, F = 20–80 N), Kegiatan 2B (F = 60 N, m = 5–20 kg), dan Kegiatan 2C (μs = 0,40; μk = 0,25).</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-pastel-50 border border-pastel-200 space-y-2">
+                                <div class="flex justify-between text-xs font-bold text-sky-800"><span>Massa Benda (m)</span><span><span id="a2-m-lbl">10</span> kg</span></div>
+                                <input type="range" id="a2-m" min="5" max="25" step="5" value="10" oninput="updateSubLabUI()" class="w-full">
+                                <div class="flex justify-between text-xs font-bold text-pastel-800"><span>Gaya Dorong (F)</span><span><span id="a2-f-lbl">20</span> N</span></div>
+                                <input type="range" id="a2-f" min="0" max="120" step="10" value="20" oninput="updateSubLabUI()" class="w-full">
+                                <div class="flex justify-between text-xs font-bold text-amber-800"><span>Koef. Gesek Statis (μs)</span><span><span id="a2-mus-lbl">0.00</span></span></div>
+                                <input type="range" id="a2-mus" min="0" max="0.6" step="0.05" value="0" oninput="updateSubLabUI()" class="w-full">
+                                <div class="flex justify-between text-xs font-bold text-amber-800"><span>Koef. Gesek Kinetis (μk)</span><span><span id="a2-muk-lbl">0.00</span></span></div>
+                                <input type="range" id="a2-muk" min="0" max="0.5" step="0.05" value="0" oninput="updateSubLabUI()" class="w-full">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="startA2Sim()" class="py-2 rounded-xl bg-pastel-600 text-white font-bold text-xs cursor-pointer">▶ Mulai</button>
+                                <button type="button" onclick="resetA2Sim()" class="py-2 rounded-xl bg-gray-200 text-gray-800 font-bold text-xs cursor-pointer">↺ Reset</button>
+                            </div>
+                            <button type="button" onclick="recordSubLabData('a2_newton2')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">+ Catat ke Tabel 3.2 (LKPD)</button>
+                        </div>
+
+                        <!-- Panel A3 Hukum III Newton -->
+                        <div id="sublab-panel-a3_newton3" class="hidden space-y-3">
+                            <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 space-y-1">
+                                <p class="font-extrabold">Menu A3: Pasangan Gaya Aksi-Reaksi (F₁₂ = -F₂₁)</p>
+                                <p>Uji F = 150 N (m1 = 50 kg, m2 = 100 kg) dan F = 180 N (m1 = 60 kg, m2 = 60 kg).</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-pastel-50 border border-pastel-200 space-y-2">
+                                <div class="flex justify-between text-xs font-bold text-pastel-800"><span>Besar Gaya Dorong (F)</span><span><span id="a3-f-lbl">150</span> N</span></div>
+                                <input type="range" id="a3-f" min="30" max="300" step="30" value="150" oninput="updateSubLabUI()" class="w-full">
+                                <div class="flex justify-between text-xs font-bold text-sky-800"><span>Massa Benda 1 - Biru (m1)</span><span><span id="a3-m1-lbl">50</span> kg</span></div>
+                                <input type="range" id="a3-m1" min="20" max="120" step="10" value="50" oninput="updateSubLabUI()" class="w-full">
+                                <div class="flex justify-between text-xs font-bold text-rose-800"><span>Massa Benda 2 - Merah (m2)</span><span><span id="a3-m2-lbl">100</span> kg</span></div>
+                                <input type="range" id="a3-m2" min="20" max="120" step="10" value="100" oninput="updateSubLabUI()" class="w-full">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="pushA3Sim()" class="py-2 rounded-xl bg-pastel-600 text-white font-bold text-xs cursor-pointer">▶ Dorong!</button>
+                                <button type="button" onclick="resetA3Sim()" class="py-2 rounded-xl bg-gray-200 text-gray-800 font-bold text-xs cursor-pointer">↺ Reset</button>
+                            </div>
+                            <button type="button" onclick="recordSubLabData('a3_newton3')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">+ Catat ke Tabel 3.3 (LKPD)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+                    
+                        
+
+                    
+                    <!-- SINTAKS 3 PBL -->
+                <div class="glass-card rounded-2xl p-6 border-2 border-pastel-200 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-pastel-100 pb-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-bold">SINTAKS 3 PBL: PENYELIDIKAN &amp; PENGOLAHAN DATA (IPTP 1.1–1.5, 2.2–2.3, 3.1–3.4, 4.3)</span>
+                        
+                    </div>
+
+                    <!-- Tabel 3.1 -->
+                    <div class="space-y-2 overflow-x-auto">
+                        <p class="text-xs font-extrabold text-pastel-900">Tabel 3.1. Investigasi Hukum I Newton (Menu A1: Kesetimbangan 3 Tali &amp; Kelembaman)</p>
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead><tr class="bg-pastel-100 text-pastel-900"><th class="p-2 border border-pastel-200">Mode &amp; Indikator</th><th class="p-2 border border-pastel-200">Variabel Input</th><th class="p-2 border border-pastel-200">Tegangan / Geseran</th><th class="p-2 border border-pastel-200">Resultan Gaya ($\Sigma F$) / Kondisi</th><th class="p-2 border border-pastel-200">Status Gerak Benda</th></tr></thead>
+                            <tbody id="lkpd-tbody-t31" class="bg-white divide-y divide-pastel-100">
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">Kesetimbangan 3 Tali (1) [IPTP 1.1 &amp; 3.1]</td><td class="p-2 border border-pastel-200">$m=10	ext{ kg}; 	heta_1=45^\circ; 	heta_2=30^\circ$</td><td class="p-2 border border-pastel-200"><input type="text" id="t31-r1-c1" class="w-full px-2 py-1 border rounded" placeholder="T1=... N, T2=... N"></td><td class="p-2 border border-pastel-200"><input type="text" id="t31-r1-c2" class="w-full px-2 py-1 border rounded" placeholder="... N"></td><td class="p-2 border border-pastel-200"><input type="text" id="t31-r1-c3" class="w-full px-2 py-1 border rounded" placeholder="Diam / Setimbang"></td></tr>
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">Kesetimbangan 3 Tali (2) [IPTP 1.1]</td><td class="p-2 border border-pastel-200">$m=15	ext{ kg}; 	heta_1=60^\circ; 	heta_2=60^\circ$</td><td class="p-2 border border-pastel-200"><input type="text" id="t31-r2-c1" class="w-full px-2 py-1 border rounded" placeholder="T1=... N, T2=... N"></td><td class="p-2 border border-pastel-200"><input type="text" id="t31-r2-c2" class="w-full px-2 py-1 border rounded" placeholder="... N"></td><td class="p-2 border border-pastel-200"><input type="text" id="t31-r2-c3" class="w-full px-2 py-1 border rounded" placeholder="Diam / Setimbang"></td></tr>
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">Kelembaman (Tarik Pelan) [IPTP 1.2]</td><td class="p-2 border border-pastel-200">$m=0,8	ext{ kg}; v_{	ext{tarik}}=4	ext{ m/s}$</td><td class="p-2 border border-pastel-200"><input type="text" id="t31-r3-c1" class="w-full px-2 py-1 border rounded" placeholder="Δx = ... cm"></td><td class="p-2 border border-pastel-200">Gesekan bekerja lama</td><td class="p-2 border border-pastel-200"><input type="text" id="t31-r3-c3" class="w-full px-2 py-1 border rounded" placeholder="Gelas ikut tertarik"></td></tr>
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">Kelembaman (Sentakan) [IPTP 1.2]</td><td class="p-2 border border-pastel-200">$m=0,8	ext{ kg}; v_{	ext{tarik}}=22	ext{ m/s}$</td><td class="p-2 border border-pastel-200"><input type="text" id="t31-r4-c1" class="w-full px-2 py-1 border rounded" placeholder="Δx = ... cm"></td><td class="p-2 border border-pastel-200">$\Delta t$ sangat singkat</td><td class="p-2 border border-pastel-200"><input type="text" id="t31-r4-c3" class="w-full px-2 py-1 border rounded" placeholder="Gelas tetap diam"></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Tabel 3.2 -->
+                    <div class="space-y-2 overflow-x-auto">
+                        <p class="text-xs font-extrabold text-pastel-900">Tabel 3.2. Investigasi Hukum II Newton dan Gesekan (Menu A2)</p>
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead><tr class="bg-pastel-100 text-pastel-900"><th class="p-2 border border-pastel-200">Kegiatan &amp; IPTP</th><th class="p-2 border border-pastel-200">Massa $m$ (kg)</th><th class="p-2 border border-pastel-200">Gaya $F$ (N)</th><th class="p-2 border border-pastel-200">Koef. Gesek ($\mu_s/\mu_k$)</th><th class="p-2 border border-pastel-200">Gaya Gesek $f$ (N)</th><th class="p-2 border border-pastel-200">Percepatan Simulasi $a$ ($	ext{m/s}^2$)</th><th class="p-2 border border-pastel-200">Perhitungan $\Sigma F / m$ ($	ext{m/s}^2$)</th></tr></thead>
+                            <tbody id="lkpd-tbody-t32" class="bg-white divide-y divide-pastel-100">
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">2A [IPTP 2.2] (m tetap)</td><td class="p-2 border border-pastel-200">10</td><td class="p-2 border border-pastel-200">20</td><td class="p-2 border border-pastel-200">0 / 0</td><td class="p-2 border border-pastel-200">0</td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2a-20-a" class="w-20 px-2 py-1 border rounded"></td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2a-20-c" class="w-20 px-2 py-1 border rounded"></td></tr>
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">2A [IPTP 2.2] (m tetap)</td><td class="p-2 border border-pastel-200">10</td><td class="p-2 border border-pastel-200">40</td><td class="p-2 border border-pastel-200">0 / 0</td><td class="p-2 border border-pastel-200">0</td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2a-40-a" class="w-20 px-2 py-1 border rounded"></td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2a-40-c" class="w-20 px-2 py-1 border rounded"></td></tr>
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">2A [IPTP 2.2] (m tetap)</td><td class="p-2 border border-pastel-200">10</td><td class="p-2 border border-pastel-200">60</td><td class="p-2 border border-pastel-200">0 / 0</td><td class="p-2 border border-pastel-200">0</td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2a-60-a" class="w-20 px-2 py-1 border rounded"></td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2a-60-c" class="w-20 px-2 py-1 border rounded"></td></tr>
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">2A [IPTP 2.2] (m tetap)</td><td class="p-2 border border-pastel-200">10</td><td class="p-2 border border-pastel-200">80</td><td class="p-2 border border-pastel-200">0 / 0</td><td class="p-2 border border-pastel-200">0</td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2a-80-a" class="w-20 px-2 py-1 border rounded"></td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2a-80-c" class="w-20 px-2 py-1 border rounded"></td></tr>
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">2B [IPTP 2.3] (F tetap)</td><td class="p-2 border border-pastel-200">5</td><td class="p-2 border border-pastel-200">60</td><td class="p-2 border border-pastel-200">0 / 0</td><td class="p-2 border border-pastel-200">0</td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2b-5-a" class="w-20 px-2 py-1 border rounded"></td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2b-5-c" class="w-20 px-2 py-1 border rounded"></td></tr>
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">2B [IPTP 2.3] (F tetap)</td><td class="p-2 border border-pastel-200">10</td><td class="p-2 border border-pastel-200">60</td><td class="p-2 border border-pastel-200">0 / 0</td><td class="p-2 border border-pastel-200">0</td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2b-10-a" class="w-20 px-2 py-1 border rounded"></td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2b-10-c" class="w-20 px-2 py-1 border rounded"></td></tr>
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">2B [IPTP 2.3] (F tetap)</td><td class="p-2 border border-pastel-200">15</td><td class="p-2 border border-pastel-200">60</td><td class="p-2 border border-pastel-200">0 / 0</td><td class="p-2 border border-pastel-200">0</td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2b-15-a" class="w-20 px-2 py-1 border rounded"></td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2b-15-c" class="w-20 px-2 py-1 border rounded"></td></tr>
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">2B [IPTP 2.3] (F tetap)</td><td class="p-2 border border-pastel-200">20</td><td class="p-2 border border-pastel-200">60</td><td class="p-2 border border-pastel-200">0 / 0</td><td class="p-2 border border-pastel-200">0</td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2b-20-a" class="w-20 px-2 py-1 border rounded"></td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2b-20-c" class="w-20 px-2 py-1 border rounded"></td></tr>
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">2C [IPTP 1.3 &amp; 3.2] Kasar</td><td class="p-2 border border-pastel-200">10</td><td class="p-2 border border-pastel-200">30</td><td class="p-2 border border-pastel-200">0,40 / 0,25</td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2c-30-f" class="w-20 px-2 py-1 border rounded"></td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2c-30-a" class="w-20 px-2 py-1 border rounded"></td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2c-30-c" class="w-20 px-2 py-1 border rounded"></td></tr>
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">2C [IPTP 1.3 &amp; 3.2] Kasar</td><td class="p-2 border border-pastel-200">10</td><td class="p-2 border border-pastel-200">60</td><td class="p-2 border border-pastel-200">0,40 / 0,25</td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2c-60-f" class="w-20 px-2 py-1 border rounded"></td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2c-60-a" class="w-20 px-2 py-1 border rounded"></td><td class="p-2 border border-pastel-200"><input type="text" id="t32-2c-60-c" class="w-20 px-2 py-1 border rounded"></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Tabel 3.3 -->
+                    <div class="space-y-2 overflow-x-auto">
+                        <p class="text-xs font-extrabold text-pastel-900">Tabel 3.3. Investigasi Hukum III Newton (Menu A3: Pasangan Gaya Aksi-Reaksi)</p>
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead><tr class="bg-pastel-100 text-pastel-900"><th class="p-2 border border-pastel-200">Pengaturan Massa [IPTP 1.4]</th><th class="p-2 border border-pastel-200">Gaya Aksi ($F_{12}$) pada Benda 2</th><th class="p-2 border border-pastel-200">Gaya Reaksi ($F_{21}$) pada Benda 1</th><th class="p-2 border border-pastel-200">Percepatan ($a_1$ vs $a_2$) $	ext{m/s}^2$</th><th class="p-2 border border-pastel-200">Kecepatan Akhir ($v_1$ vs $v_2$) $	ext{m/s}$</th></tr></thead>
+                            <tbody class="bg-white divide-y divide-pastel-100">
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">$m_1 = 50	ext{ kg}; m_2 = 100	ext{ kg}$ ($F = 150	ext{ N}$)</td><td class="p-2 border border-pastel-200"><input type="text" id="t33-r1-f12" class="w-full px-2 py-1 border rounded" placeholder="... N (ke kanan)"></td><td class="p-2 border border-pastel-200"><input type="text" id="t33-r1-f21" class="w-full px-2 py-1 border rounded" placeholder="... N (ke kiri)"></td><td class="p-2 border border-pastel-200"><input type="text" id="t33-r1-a" class="w-full px-2 py-1 border rounded" placeholder="a1=..., a2=..."></td><td class="p-2 border border-pastel-200"><input type="text" id="t33-r1-v" class="w-full px-2 py-1 border rounded" placeholder="v1=..., v2=..."></td></tr>
+                                <tr><td class="p-2 border border-pastel-200 font-semibold">$m_1 = 60	ext{ kg}; m_2 = 60	ext{ kg}$ ($F = 180	ext{ N}$)</td><td class="p-2 border border-pastel-200"><input type="text" id="t33-r2-f12" class="w-full px-2 py-1 border rounded" placeholder="... N (ke kanan)"></td><td class="p-2 border border-pastel-200"><input type="text" id="t33-r2-f21" class="w-full px-2 py-1 border rounded" placeholder="... N (ke kiri)"></td><td class="p-2 border border-pastel-200"><input type="text" id="t33-r2-a" class="w-full px-2 py-1 border rounded" placeholder="a1=..., a2=..."></td><td class="p-2 border border-pastel-200"><input type="text" id="t33-r2-v" class="w-full px-2 py-1 border rounded" placeholder="v1=..., v2=..."></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Analisis Data & Pemecahan Masalah Kuantitatif -->
+                    <div class="space-y-3 pt-2 border-t border-pastel-100">
+                        <h4 class="font-heading font-bold text-sm text-pastel-900">Analisis Data &amp; Pemecahan Masalah Kuantitatif (IPTP 1.1–1.5, 2.2–2.3, 3.1–3.4, 4.3)</h4>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-semibold text-gray-800 mb-1">1. Analisis Hukum I Newton [IPTP 1.1 &amp; 1.2]: Berdasarkan Tabel 3.1, mengapa pada mode Kesetimbangan 3 Tali beban tetap diam meskipun ditarik dua tali bersudut [IPTP 1.1], dan mengapa pada eksperimen Kelembaman gelas tetap diam saat kertas ditarik dengan sentakan cepat ($22	ext{ m/s}$) [IPTP 1.2]?</label>
+                            <textarea rows="2" data-sheet="pbl" data-step="Sintaks 3 - Analisis Hukum I Newton" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm" placeholder="Jawaban analisis Hukum I Newton..."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-semibold text-gray-800 mb-1">2. Analisis Hukum II Newton &amp; Grafik [IPTP 1.3, 2.2, 2.3 &amp; 4.3]: Berdasarkan Tabel 3.2 (Kegiatan 2A dan 2B), jelaskan bentuk grafik hubungan percepatan ($a$) terhadap gaya dorong ($F$) pada massa tetap [IPTP 2.2], serta grafik percepatan ($a$) terhadap massa ($m$) pada gaya tetap [IPTP 2.3]! Bandingkan nilai $a$ simulasi dengan perhitungan $\Sigma F / m$ [IPTP 4.3]!</label>
+                            <textarea rows="2" data-sheet="pbl" data-step="Sintaks 3 - Analisis Hukum II Newton & Grafik" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm" placeholder="Jawaban analisis Hukum II Newton & grafik..."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-semibold text-gray-800 mb-1">3. Analisis Hukum III Newton [IPTP 1.4]: Berdasarkan Tabel 3.3, meskipun besar gaya aksi dan reaksi sama ($|F_{12}| = |F_{21}| = 150	ext{ N}$), mengapa benda 1 ($50	ext{ kg}$) terlempar lebih cepat dibandingkan benda 2 ($100	ext{ kg}$), dan mengapa kedua gaya tersebut tidak saling meniadakan [IPTP 1.4]?</label>
+                            <textarea rows="2" data-sheet="pbl" data-step="Sintaks 3 - Analisis Hukum III Newton" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm" placeholder="Jawaban analisis Hukum III Newton..."></textarea>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-pastel-50/70 border border-pastel-200 space-y-2">
+                            <label class="block text-xs sm:text-sm font-semibold text-gray-800">4. Pemecahan Masalah Kuantitatif [IPTP 1.5, 3.1, 3.2, 3.3 &amp; 3.4]: Sebuah peti logistik bermassa $20	ext{ kg}$ ditarik di atas lantai gudang kasar ($\mu_s = 0,4$; $\mu_k = 0,25$; $g = 10	ext{ m/s}^2$) dengan gaya mendatar $F = 110	ext{ N}$. Tuliskan Diketahui, Ditanya, komponen gaya diagram benda bebas, serta hitung secara sistematis beserta satuan SI: (a) gaya normal $N$, (b) gaya gesek kinetis $f_k$, dan (c) percepatan gerak peti $a$!</label>
+                            <textarea rows="3" data-sheet="pbl" data-step="Sintaks 3 - Pemecahan Masalah Kuantitatif (Peti 20 kg)" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm" placeholder="Diketahui: m = 20 kg, μs = 0,4, μk = 0,25, g = 10 m/s², F = 110 N&#10;Ditanya: (a) N, (b) fk, (c) a&#10;Jawab: ..."></textarea>
+                        </div>
+                    </div>
+                
+
+
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- MISI 4: SINTAKS 4 PBL — MENGEMBANGKAN & MENYAJIKAN HASIL  -->
+                <!-- ========================================================= -->
+                <div id="sintaks-4-anchor" class="scroll-mt-28 space-y-5">
+                    <div class="glass-card rounded-3xl p-6 border-2 border-amber-300 space-y-4">
+                        <div class="border-b border-amber-100 pb-3 space-y-1">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-extrabold">MISI 4 • SINTAKS 4 PBL: MENGEMBANGKAN &amp; MENYAJIKAN HASIL</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold border border-amber-300">🎯 ATP 3.4 • TP 4 (IPTP 4.4 — Mengomunikasikan Hasil)</span>
+                            </div>
+                            <h4 class="font-heading font-extrabold text-lg sm:text-xl text-gray-900">Tunjukkan Temuan Terbaik Kelompokmu di Depan Kelas! 🎤</h4>
+                            <p class="text-xs sm:text-sm text-gray-600">Susun kesimpulan ilmiah berdasarkan bukti data Tabel 3.1–3.3, unggah foto sketsa diagram benda bebasmu, dan presentasikan dengan percaya diri!</p>
+                        </div>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs sm:text-sm font-semibold text-gray-800 mb-1">1. Kesimpulan Ilmiah &amp; Bahan Presentasi Kelompok [ATP 3.4 • IPTP 4.4]:</label>
+                                <textarea rows="3" data-sheet="pbl" data-step="Sintaks 4 - Kesimpulan Ilmiah Presentasi (ATP 3.4)" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm" placeholder="Tuliskan kesimpulan pembuktian Hukum I, II, dan III Newton dari data percobaanmu..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs sm:text-sm font-semibold text-gray-800 mb-1">2. Catatan Tanya Jawab Seru Saat Diskusi Kelas [ATP 3.4 • IPTP 4.4]:</label>
+                                <textarea rows="2" data-sheet="pbl" data-step="Sintaks 4 - Catatan Diskusi Presentasi (ATP 3.4)" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm" placeholder="Tuliskan pertanyaan menarik dari teman/guru dan jawaban kelompokmu..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Unggah Lampiran Bukti Penyelidikan PBL -->
+                <div class="glass-card rounded-2xl p-6 space-y-4 border-2 border-sky-200 bg-sky-50/30">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-200 pb-3">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">Lampiran Bukti Penyelidikan / Diagram Benda Bebas</span>
+                            <h3 class="font-heading font-bold text-lg text-gray-900 mt-1">Unggah Foto Diagram Benda Bebas, Grafik $F-a$ / $m-a$, atau File Laporan PBL</h3>
+                            <p class="text-xs text-gray-600">Model PBL berfokus pada penyelidikan dan pemecahan masalah (tanpa pembuatan prototipe). Unggah foto sketsa diagram benda bebas atau laporan analisis (PNG, JPG, PDF, DOCX).</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                        <label class="flex flex-col items-center justify-center p-5 border-2 border-dashed border-sky-300 rounded-2xl bg-white hover:bg-sky-50 cursor-pointer transition text-center space-y-2">
+                            <i data-lucide="image-plus" class="w-8 h-8 text-sky-600"></i>
+                            <span class="text-xs sm:text-sm font-bold text-sky-900">Klik untuk Memilih Gambar / File</span>
+                            <span class="text-[11px] text-gray-500">Format: JPG, PNG, WEBP, PDF, DOCX (Maks. 5 MB)</span>
+                            <input type="file" id="lkpd-file-upload" accept="image/*,.pdf,.doc,.docx" onchange="handleLKPDFileUpload(event)" class="hidden">
+                        </label>
+                        <div id="lkpd-upload-preview-box" class="p-4 rounded-2xl bg-white border border-sky-200 min-h-[130px] flex flex-col items-center justify-center text-center">
+                            <p class="text-xs text-gray-400">Belum ada gambar atau file yang diunggah.</p>
+                        </div>
+                    </div>
+                </div>
+            
+
+
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- MISI 5: SINTAKS 5 PBL — ANALISIS & EVALUASI               -->
+                <!-- ========================================================= -->
+                <div id="sintaks-5-anchor" class="scroll-mt-28 glass-card rounded-3xl p-6 border-2 border-purple-300 space-y-4">
+                    <div class="border-b border-purple-100 pb-3 space-y-1">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-3 py-1 rounded-full bg-purple-600 text-white text-xs font-extrabold">MISI 5 • SINTAKS 5 PBL: ANALISIS &amp; EVALUASI PEMECAHAN MASALAH</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-900 text-xs font-extrabold border border-purple-300">🎯 ATP 3.2 &amp; ATP 3.4 • TP 2 &amp; TP 4 (IPTP 2.4, 4.4)</span>
+                        </div>
+                        <h4 class="font-heading font-extrabold text-lg sm:text-xl text-gray-900">Cek Keakuratan Eksperimen &amp; Refleksikan Manfaatnya! 💡</h4>
+                        <p class="text-xs sm:text-sm text-gray-600">Bandingkan hasil simulasi dengan rumus fisika, lalu hubungkan konsep Hukum Newton dengan teknologi keselamatan berkendara!</p>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-semibold text-gray-800 mb-1">1. Evaluasi &amp; Validasi Data Simulasi vs Teori [ATP 3.4 • IPTP 4.4]:</label>
+                            <textarea rows="2" data-sheet="pbl" data-step="Sintaks 5 - Evaluasi & Validasi Eksperimen (ATP 3.4)" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm" placeholder="Apakah nilai percepatan a di simulasi cocok dengan rumus a = ΣF/m? Jelaskan pengaruh gaya gesek μs dan μk..."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-semibold text-gray-800 mb-1">2. Refleksi Deep Learning [ATP 3.2 &amp; 3.4 • IPTP 2.4, 4.4]: Mengapa mobil modern wajib punya sabuk pengaman (<em>seatbelt</em>) dan sandaran kepala (<em>headrest</em>)?</label>
+                            <textarea rows="2" data-sheet="pbl" data-step="Sintaks 5 - Refleksi Deep Learning (ATP 3.2 & 3.4)" class="lkpd-syntax-input w-full p-3 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm" placeholder="Jelaskan kaitan seatbelt & headrest dengan Hukum I dan II Newton..."></textarea>
+                        </div>
+                        <div class="pt-2 flex flex-wrap gap-3 no-print">
+                            <button onclick="submitLKPDToTeacher(false)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow flex items-center gap-1.5 cursor-pointer">
+                                <i data-lucide="send" class="w-4 h-4"></i> Kirim Seluruh Hasil Misi 1–5 ke Guru
+                            </button>
+                            <a href="#asesmen-hots-anchor" class="px-5 py-2.5 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-xs shadow flex items-center gap-1.5">
+                                <span>Lanjut ke Tantangan Akhir: Asesmen HOTS →</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- TANTANGAN AKHIR: ASESMEN HOTS (PG -> PENGAYAAN)           -->
+            <!-- ========================================================= -->
+            <div id="asesmen-hots-anchor" class="scroll-mt-28 space-y-6">
+                <div class="rounded-3xl bg-gradient-to-r from-pastel-700 via-rose-600 to-amber-600 text-white p-6 shadow-lg space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase">TANTANGAN AKHIR • EVALUASI KOMPETENSI HOTS</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-xs font-extrabold">🎯 Mengukur ATP 3.1, 3.2, 3.3, &amp; 3.4 (Level C4–C6)</span>
+                    </div>
+                    <h2 class="font-heading font-extrabold text-xl sm:text-2xl">Uji Kemampuan HOTS Hukum Newton! 🏆</h2>
+                    <p class="text-xs sm:text-sm text-pink-100">Tunjukkan penguasaanmu mulai dari <strong>Pilihan Ganda HOTS</strong>, <strong>Isian Singkat HOTS</strong>, hingga <strong>Uraian Analisis HOTS</strong>! Jika nilaimu sudah melampaui KKM, <strong>Tantangan Pengayaan HOTS</strong> siap menantimu!</p>
+                </div>
+
+                <div id="tab-asesmen" class="space-y-8 scroll-mt-24">
+            <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold text-pastel-600 uppercase tracking-wider">Asesmen Sumatif, Remedial &amp; Pengayaan • Modul Bab 3</span>
+                    <h2 class="font-heading font-bold text-2xl text-gray-900">Asesmen Mandiri: Hukum Newton</h2>
+                    <p class="text-xs sm:text-sm text-gray-600">Kerjakan soal Pilihan Ganda, Isian Singkat, dan Uraian sesuai E-Modul Hukum Newton, lalu klik <strong>"Periksa &amp; Kirim Nilai ke Rekap Guru"</strong>.</p>
+                </div>
+                <div id="total-score-card" class="hidden px-5 py-3 rounded-2xl bg-gradient-to-r from-pastel-500 to-rose-500 text-white shadow-md text-center">
+                    <span class="text-[11px] uppercase font-bold tracking-wider block">Skor Objektif (PG + Isian)</span>
+                    <span id="total-score-text" class="font-heading font-extrabold text-2xl">0 / 100</span>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 space-y-5">
+                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian A: Pilihan Ganda HOTS — C4, C5, C6 (15 Soal Analisis &amp; Evaluasi)</h3>
+                <div id="mcq-container" class="space-y-4"></div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 space-y-5">
+                <h3 class="font-heading font-bold text-lg text-gray-900 border-b border-pastel-100 pb-3">Bagian B: Isian Singkat HOTS — C4 &amp; C5 (10 Soal Penalaran Kuantitatif)</h3>
+                <div id="short-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                <div class="pt-2 flex flex-wrap gap-3">
+                    <button onclick="gradeAndSubmitQuiz(false)" class="px-6 py-3 rounded-xl bg-pastel-600 hover:bg-pastel-700 text-white font-bold text-sm shadow-md flex items-center gap-2 cursor-pointer">
+                        <i data-lucide="check-square" class="w-4 h-4"></i> Periksa &amp; Kirim Nilai ke Rekap Guru
+                    </button>
+                    <button onclick="gradeAndSubmitQuiz(true)" class="px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md flex items-center gap-2 cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i> Periksa &amp; Unduh File Nilai (.JSON)
+                    </button>
+                    <button onclick="resetObjectiveQuiz()" class="px-4 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-sm cursor-pointer">Ulangi Kuis</button>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-pastel-100 pb-3"><h3 class="font-heading font-bold text-lg text-gray-900">Bagian C: Uraian Analisis HOTS — C4, C5, C6 (3 Soal Pemecahan Masalah Kompleks)</h3><span class="text-xs font-semibold text-pastel-700">Pembahasan otomatis muncul setelah klik "Periksa &amp; Kirim Nilai ke Rekap Guru"</span></div>
+                <div id="essay-container" class="space-y-4"></div>
+            </div>
+
+            <!-- PANEL ADAPTIF REMEDIAL & PENGAYAAN SESUAI E-MODUL -->
+            <div id="adaptive-kkm-panel" class="hidden space-y-6">
+                <div id="remedial-box" class="hidden rounded-3xl bg-rose-50/90 border-2 border-rose-300 p-6 space-y-4 shadow-md">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">🔁 MODUL REMEDIAL HOTS HUKUM NEWTON (Skor di bawah KKM <span class="kkm-val-lbl">75</span>)</span>
+                        <span class="text-xs font-bold text-rose-800">3 Soal Analisis HOTS (C4–C5)</span>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-xl text-rose-950">Latihan Remedial HOTS Hukum I, II, dan III Newton</h3>
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-2xl bg-white border border-rose-200 space-y-2">
+                            <p class="text-xs sm:text-sm font-bold text-gray-900">1. [C4 - Menganalisis] Sebuah balok bermassa $4\text{ kg}$ ditekan mendatar pada dinding vertikal kasar ($\mu_s = 0,5; g = 10\text{ m/s}^2$) dengan gaya dorong mendatar $F = 100\text{ N}$.<br>• (a) Analisislah pasangan gaya aksi-reaksi pada arah horizontal dan tentukan besar gaya normal dinding terhadap balok!<br>• (b) Hitung gaya gesek statis maksimum $f_{s,\text{maks}}$ dan evaluasi apakah balok tetap diam menempel di dinding atau meluncur jatuh!</p>
+                            <textarea rows="2" id="rem-q1" placeholder="Tulis analisis HOTS soal remedial 1..." class="w-full p-2.5 rounded-xl border border-rose-300 text-xs sm:text-sm"></textarea>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-rose-200 space-y-2">
+                            <p class="text-xs sm:text-sm font-bold text-gray-900">2. [C4 - Menganalisis] Dua benda $m_1 = 3\text{ kg}$ dan $m_2 = 7\text{ kg}$ dihubungkan seutas tali ringan melalui katrol licin (pesawat Atwood) dengan $g = 10\text{ m/s}^2$.<br>• (a) Tentukan besar percepatan sistem benda!<br>• (b) Hitung besar tegangan tali penghubung dan bandingkan nilainya terhadap berat $m_1$ serta berat $m_2$!</p>
+                            <textarea rows="2" id="rem-q2" placeholder="Tulis analisis HOTS soal remedial 2..." class="w-full p-2.5 rounded-xl border border-rose-300 text-xs sm:text-sm"></textarea>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-rose-200 space-y-2">
+                            <p class="text-xs sm:text-sm font-bold text-gray-900">3. [C5 - Mengevaluasi] Seorang penumpang bermassa $50\text{ kg}$ berdiri di atas timbangan di dalam lift ($g = 10\text{ m/s}^2$). Evaluasilah perbandingan angka yang ditunjukkan timbangan saat lift bergerak naik dipercepat $2\text{ m/s}^2$ dibandingkan saat lift bergerak turun dipercepat $2\text{ m/s}^2$!</p>
+                            <textarea rows="2" id="rem-q3" placeholder="Tulis analisis HOTS soal remedial 3..." class="w-full p-2.5 rounded-xl border border-rose-300 text-xs sm:text-sm"></textarea>
+                        </div>
+                        <button onclick="submitRemedialWork()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow cursor-pointer">
+                            Periksa &amp; Kirim Jawaban Remedial HOTS ke Guru
+                        </button>
+                        <div id="remedial-fb" class="hidden p-3.5 rounded-xl bg-white border border-rose-300 text-xs text-gray-800 space-y-1"></div>
+                    </div>
+                </div>
+                </div>
+
+                <div id="pengayaan-box" class="hidden rounded-3xl bg-emerald-50/90 border-2 border-emerald-300 p-6 space-y-4 shadow-md">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">🚀 MODUL PENGAYAAN HOTS HUKUM NEWTON (Skor &ge; KKM <span class="kkm-val-lbl">75</span>)</span>
+                        <span class="text-xs font-bold text-emerald-800">Level Kognitif C5–C6 (Mengevaluasi &amp; Merancang Solusi Dinamika)</span>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-xl text-emerald-950">Tantangan Pengayaan HOTS: Analisis Gaya Tarik Bersudut &amp; Batas Gerak Sistem</h3>
+                    <div class="p-4 rounded-2xl bg-white border border-emerald-200 space-y-2.5">
+                        <p class="text-xs sm:text-sm font-bold text-gray-900">1. [C5–C6 - Mengevaluasi &amp; Merancang] Sebuah peti bermassa $10\text{ kg}$ diam di atas lantai datar kasar ($\mu_s = 0,5$; $\mu_k = 0,25$; $g = 10\text{ m/s}^2$). Peti tersebut ditarik dengan gaya $F = 50\text{ N}$ dalam dua skenario arah gaya yang berbeda ($\sin 37^\circ = 0,6$; $\cos 37^\circ = 0,8$):<br>• <strong>Skenario A:</strong> Gaya $F = 50\text{ N}$ diarahkan <em>mendorong miring ke bawah</em> membentuk sudut $37^\circ$ terhadap bidang mendatar.<br>• <strong>Skenario B:</strong> Gaya $F = 50\text{ N}$ diarahkan <em>menarik miring ke atas</em> membentuk sudut $37^\circ$ terhadap bidang mendatar.<br>Evaluasilah gaya normal $N$, gaya gesek statis maksimum $f_{s,\text{maks}}$, keadaan gerak peti (diam atau bergerak), serta percepatan peti pada Skenario A dibandingkan Skenario B! Manakah cara memindahkan peti yang jauh lebih efektif secara fisika?</p>
+                        <textarea rows="4" id="pengayaan-ans-inp" placeholder="Tuliskan evaluasi lengkap Skenario A vs Skenario B (nilai N, fs_maks, dan percepatan a)..." class="w-full p-3 rounded-xl border border-emerald-300 text-xs sm:text-sm"></textarea>
+                        <button onclick="submitPengayaanWork()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow cursor-pointer">
+                            Periksa &amp; Kirim Jawaban Pengayaan HOTS ke Guru
+                        </button>
+                        <div id="pengayaan-fb" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs text-emerald-950 space-y-1"></div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        
+            
+
+
+            </div>
+        </section>
+    </main>
+
+            <footer class="bg-white border-t border-pastel-200 py-6 mt-12 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+            <div>
+                <p class="font-semibold text-gray-700">Portal Siswa • E-Modul Pembelajaran Fisika Kelas XI Bab 3: Dinamika Gerak & Hukum Newton</p>
+                <p class="text-[11px] text-gray-400">Referensi Resmi: Buku Fisika SMA/MA Kelas XI Kemendikbudristek (Marianna Magdalena Radjawane dkk., 2022) & Halliday-Resnick</p>
+            </div>
+            <div class="text-left sm:text-right"><p class="font-bold text-pastel-800 mt-1">Dikembangkan oleh: Erna Wahyu Septianna • © 2026</p><p class="font-semibold text-pastel-700 mt-0.5">Program Studi Pendidikan Fisika • Universitas Lampung</p></div>
+        </div>
+    </footer>
+
+        <script>
+        lucide.createIcons();
+        const CURRENT_BAB_LABEL = "Bab 3: Hukum Newton";
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = { success: 'bg-emerald-600 text-white', error: 'bg-rose-600 text-white', info: 'bg-pastel-700 text-white' };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3200);
+        }
+
+        const STORAGE_KEY_STUDENT = 'emodul_fisika_xi_active_student';
+        const STORAGE_KEY_SUBMISSIONS = 'emodul_fisika_xi_submissions';
+        const STORAGE_KEY_WEBHOOK = 'emodul_fisika_xi_webhook_url';
+        const STORAGE_KEY_KKM = 'emodul_fisika_xi_kkm';
+
+        function getKKM() {
+            const v = parseInt(localStorage.getItem(STORAGE_KEY_KKM), 10);
+            return (!isNaN(v) && v >= 0 && v <= 100) ? v : 75;
+        }
+        function getActiveStudent() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY_STUDENT)) || { nama: '', kelas: '', kelompok: '', absen: '' }; }
+            catch (e) { return { nama: '', kelas: '', kelompok: '', absen: '' }; }
+        }
+        function saveActiveStudent(studentObj) {
+            localStorage.setItem(STORAGE_KEY_STUDENT, JSON.stringify(studentObj));
+            syncStudentBadges();
+        }
+        function syncStudentBadges() {
+            const st = getActiveStudent();
+            const badgeEl = document.getElementById('active-student-badge');
+            if (badgeEl) {
+                if (st.nama) {
+                    badgeEl.innerHTML = `<i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-300"></i> <span>${st.nama} (${st.kelas || 'XI'})</span>`;
+                } else {
+                    badgeEl.innerHTML = `<i data-lucide="user-plus" class="w-3.5 h-3.5 text-amber-300"></i> <span>Isi Identitas Siswa</span>`;
+                }
+                if (window.lucide) lucide.createIcons();
+            }
+            const inpNama = document.getElementById('lkpd-nama');
+            const inpKelas = document.getElementById('lkpd-kelas');
+            const inpAbsen = document.getElementById('lkpd-absen');
+            const inpKelompok = document.getElementById('lkpd-kelompok');
+            if (inpNama && !inpNama.value && st.nama) inpNama.value = st.nama;
+            if (inpKelas && !inpKelas.value && st.kelas) inpKelas.value = st.kelas;
+            if (inpAbsen && !inpAbsen.value && st.absen) inpAbsen.value = st.absen;
+            if (inpKelompok && !inpKelompok.value && st.kelompok) inpKelompok.value = st.kelompok;
+        }
+        function openStudentModal() {
+            const st = getActiveStudent();
+            document.getElementById('modal-st-nama').value = st.nama || '';
+            document.getElementById('modal-st-kelas').value = st.kelas || 'XI IPA 1';
+            document.getElementById('modal-st-absen').value = st.absen || '';
+            document.getElementById('modal-st-kelompok').value = st.kelompok || '';
+            document.getElementById('student-modal').classList.remove('hidden');
+        }
+        function closeStudentModal() { document.getElementById('student-modal').classList.add('hidden'); }
+        function submitStudentModal(e) {
+            e.preventDefault();
+            const nama = document.getElementById('modal-st-nama').value.trim();
+            const kelas = document.getElementById('modal-st-kelas').value.trim();
+            const absen = document.getElementById('modal-st-absen').value.trim();
+            const kelompok = document.getElementById('modal-st-kelompok').value.trim();
+            if (!nama) { showToast('Nama lengkap siswa wajib diisi!', 'error'); return; }
+            saveActiveStudent({ nama, kelas, absen, kelompok });
+            closeStudentModal();
+            showToast(`Identitas tersimpan: ${nama} (${kelas})`, 'success');
+        }
+        function ensureStudentIdentity() {
+            const st = getActiveStudent();
+            const lkpdNama = document.getElementById('lkpd-nama')?.value.trim();
+            const lkpdKelas = document.getElementById('lkpd-kelas')?.value.trim();
+            const lkpdAbsen = document.getElementById('lkpd-absen')?.value.trim();
+            const lkpdKelompok = document.getElementById('lkpd-kelompok')?.value.trim();
+            const merged = {
+                nama: lkpdNama || st.nama,
+                kelas: lkpdKelas || st.kelas || 'XI Fase F',
+                absen: lkpdAbsen || st.absen,
+                kelompok: lkpdKelompok || st.kelompok
+            };
+            if (!merged.nama) {
+                openStudentModal();
+                showToast('Silakan isi Nama & Kelas terlebih dahulu sebelum mengirim rekapan!', 'error');
+                return null;
+            }
+            saveActiveStudent(merged);
+            return merged;
+        }
+        function getAllSubmissions() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY_SUBMISSIONS)) || []; }
+            catch (e) { return []; }
+        }
+        async function saveSubmissionRecord(record) {
+            const list = getAllSubmissions();
+            record.id = 'SUB-' + Date.now();
+            record.timestamp = new Date().toLocaleString('id-ID');
+            list.unshift(record);
+            localStorage.setItem(STORAGE_KEY_SUBMISSIONS, JSON.stringify(list));
+
+            const webhookUrl = localStorage.getItem(STORAGE_KEY_WEBHOOK) || '';
+            if (webhookUrl) {
+                try {
+                    await fetch(webhookUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(record)
+                    });
+                } catch (err) {}
+            }
+            return record;
+        }
+        function exportSubmissionJSON(record) {
+            const blob = new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const safeName = (record.nama || 'Siswa').replace(/[^a-zA-Z0-9_-]/g, '_');
+            const safeBab = (record.bab || 'FisikaXI').replace(/[^a-zA-Z0-9_-]/g, '_');
+            a.href = url;
+            a.download = `Rekap_${safeBab}_${safeName}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function switchTab(tabName) {
+            if (tabName === 'materi') {
+                document.getElementById('tab-beranda').classList.add('hidden');
+                document.getElementById('tab-materi').classList.remove('hidden');
+                document.querySelectorAll('.tab-btn').forEach(btn => { btn.classList.remove('tab-active'); btn.classList.add('tab-inactive'); });
+                const activeBtn = document.getElementById('nav-materi');
+                if (activeBtn) { activeBtn.classList.remove('tab-inactive'); activeBtn.classList.add('tab-active'); }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                document.getElementById('tab-materi').classList.add('hidden');
+                document.getElementById('tab-beranda').classList.remove('hidden');
+                document.querySelectorAll('.tab-btn').forEach(btn => { btn.classList.remove('tab-active'); btn.classList.add('tab-inactive'); });
+                const activeBtn = document.getElementById('nav-beranda');
+                if (activeBtn) { activeBtn.classList.remove('tab-inactive'); activeBtn.classList.add('tab-active'); }
+                initSim();
+                if (tabName && tabName !== 'beranda') {
+                    const targetEl = document.getElementById(`tab-${tabName}`);
+                    if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+            syncStudentBadges();
+            document.querySelectorAll('.kkm-val-lbl').forEach(el => el.textContent = getKKM());
+            if (window.renderMathInElement) {
+                renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
+            }
+        }
+        function togglePemantik(id) { document.getElementById(`pemantik-ans-${id}`).classList.toggle('hidden'); }
+
+        // ==========================================================
+        // VIRTUAL LAB BAB 3 SESUAI MENU A1, A2, A3 PADA E-MODUL
+        // ==========================================================
+        let currentLab = 'a1_tali';
+        let paperS = { m: 0.8, v: 4, pulling: false, paperX: 0, glassDx: 0 };
+        let a2S = { m: 10, f: 20, mus: 0, muk: 0, running: false, x: 0, v: 0, a: 0, fFric: 0, nForce: 100 };
+        let a3S = { f: 150, m1: 50, m2: 100, pushing: false, t: 0 };
+
+        function switchSubLab(lid) {
+            currentLab = lid;
+            ['a1_tali', 'a1_inersia', 'a2_newton2', 'a3_newton3'].forEach(k => {
+                const p = document.getElementById('sublab-panel-' + k);
+                if (p) p.classList.toggle('hidden', k !== lid);
+                const b = document.getElementById('sublab-btn-' + k);
+                if (b) b.className = (k === lid)
+                    ? 'px-3 py-2 rounded-xl bg-pastel-600 text-white font-bold text-xs shadow cursor-pointer transition'
+                    : 'px-3 py-2 rounded-xl bg-white hover:bg-pastel-50 text-pastel-800 border border-pastel-300 font-bold text-xs cursor-pointer transition';
+            });
+            updateSubLabUI();
+        }
+
+        function calcTali() {
+            const m = parseFloat(document.getElementById('tali-m').value);
+            const t1 = parseFloat(document.getElementById('tali-t1').value);
+            const t2 = parseFloat(document.getElementById('tali-t2').value);
+            document.getElementById('tali-m-lbl').textContent = m;
+            document.getElementById('tali-t1-lbl').textContent = t1;
+            document.getElementById('tali-t2-lbl').textContent = t2;
+            const g = 9.8;
+            const W = m * g;
+            const r1 = t1 * Math.PI / 180, r2 = t2 * Math.PI / 180;
+            const denom = Math.sin(r1 + r2);
+            const T1 = (W * Math.cos(r2)) / denom;
+            const T2 = (W * Math.cos(r1)) / denom;
+            return { m, t1, t2, W, T1, T2 };
+        }
+
+        function pullPaperSim() { paperS.pulling = true; paperS.paperX = 0; paperS.glassDx = 0; }
+        function resetPaperSim() { paperS.pulling = false; paperS.paperX = 0; paperS.glassDx = 0; updateSubLabUI(); }
+
+        function calcA2() {
+            a2S.m = parseFloat(document.getElementById('a2-m').value);
+            a2S.f = parseFloat(document.getElementById('a2-f').value);
+            a2S.mus = parseFloat(document.getElementById('a2-mus').value);
+            a2S.muk = parseFloat(document.getElementById('a2-muk').value);
+            document.getElementById('a2-m-lbl').textContent = a2S.m;
+            document.getElementById('a2-f-lbl').textContent = a2S.f;
+            document.getElementById('a2-mus-lbl').textContent = a2S.mus.toFixed(2);
+            document.getElementById('a2-muk-lbl').textContent = a2S.muk.toFixed(2);
+            const g = 10;
+            a2S.nForce = a2S.m * g;
+            const fsMax = a2S.mus * a2S.nForce;
+            const fk = a2S.muk * a2S.nForce;
+            if (a2S.f <= fsMax && a2S.v <= 0.01) {
+                a2S.fFric = a2S.f;
+                a2S.a = 0;
+            } else {
+                a2S.fFric = fk;
+                a2S.a = Math.max(0, (a2S.f - fk) / a2S.m);
+            }
+            return a2S;
+        }
+        function startA2Sim() { calcA2(); a2S.running = true; }
+        function resetA2Sim() { a2S.running = false; a2S.x = 0; a2S.v = 0; calcA2(); updateSubLabUI(); }
+
+        function pushA3Sim() { a3S.pushing = true; a3S.t = 0; }
+        function resetA3Sim() { a3S.pushing = false; a3S.t = 0; updateSubLabUI(); }
+
+        function updateSubLabUI() {
+            if (currentLab === 'a1_tali') {
+                const v = calcTali();
+                document.getElementById('hud-lbl-1').textContent = 'Berat Beban (W)';
+                document.getElementById('hud-lbl-2').textContent = 'Tegangan Kiri (T1)';
+                document.getElementById('hud-lbl-3').textContent = 'Tegangan Kanan (T2)';
+                document.getElementById('hud-lbl-4').textContent = 'Resultan Gaya (ΣF)';
+                document.getElementById('hud-1').textContent = `${v.W.toFixed(1)} N`;
+                document.getElementById('hud-2').textContent = `${v.T1.toFixed(1)} N`;
+                document.getElementById('hud-3').textContent = `${v.T2.toFixed(1)} N`;
+                document.getElementById('hud-4').textContent = `0.0 N (Setimbang)`;
+            } else if (currentLab === 'a1_inersia') {
+                paperS.m = parseFloat(document.getElementById('iner-m').value);
+                paperS.v = parseFloat(document.getElementById('iner-v').value);
+                document.getElementById('iner-m-lbl').textContent = paperS.m.toFixed(1);
+                document.getElementById('iner-v-lbl').textContent = paperS.v;
+                const dxCm = paperS.v <= 8 ? (14.5 / paperS.m).toFixed(1) : (0.4 / paperS.m).toFixed(1);
+                document.getElementById('hud-lbl-1').textContent = 'Massa Gelas (m)';
+                document.getElementById('hud-lbl-2').textContent = 'Kecepatan Tarik';
+                document.getElementById('hud-lbl-3').textContent = 'Pergeseran Δx';
+                document.getElementById('hud-lbl-4').textContent = 'Status Gerak';
+                document.getElementById('hud-1').textContent = `${paperS.m.toFixed(1)} kg`;
+                document.getElementById('hud-2').textContent = `${paperS.v} m/s`;
+                document.getElementById('hud-3').textContent = `${dxCm} cm`;
+                document.getElementById('hud-4').textContent = paperS.v <= 8 ? 'Ikut Tertarik' : 'Tetap Diam (Inersia)';
+            } else if (currentLab === 'a2_newton2') {
+                const v = calcA2();
+                document.getElementById('hud-lbl-1').textContent = 'Gaya Normal (N)';
+                document.getElementById('hud-lbl-2').textContent = 'Gaya Gesek (f)';
+                document.getElementById('hud-lbl-3').textContent = 'Percepatan (a)';
+                document.getElementById('hud-lbl-4').textContent = 'Teori ΣF/m';
+                document.getElementById('hud-1').textContent = `${v.nForce.toFixed(0)} N`;
+                document.getElementById('hud-2').textContent = `${v.fFric.toFixed(1)} N`;
+                document.getElementById('hud-3').textContent = `${v.a.toFixed(2)} m/s²`;
+                document.getElementById('hud-4').textContent = `${v.a.toFixed(2)} m/s²`;
+            } else {
+                a3S.f = parseFloat(document.getElementById('a3-f').value);
+                a3S.m1 = parseFloat(document.getElementById('a3-m1').value);
+                a3S.m2 = parseFloat(document.getElementById('a3-m2').value);
+                document.getElementById('a3-f-lbl').textContent = a3S.f;
+                document.getElementById('a3-m1-lbl').textContent = a3S.m1;
+                document.getElementById('a3-m2-lbl').textContent = a3S.m2;
+                const a1 = a3S.f / a3S.m1, a2 = a3S.f / a3S.m2;
+                document.getElementById('hud-lbl-1').textContent = 'Aksi F12 & Reaksi F21';
+                document.getElementById('hud-lbl-2').textContent = 'Percepatan a1 (Biru)';
+                document.getElementById('hud-lbl-3').textContent = 'Percepatan a2 (Merah)';
+                document.getElementById('hud-lbl-4').textContent = 'Kecepatan (t=1s)';
+                document.getElementById('hud-1').textContent = `+${a3S.f} N / -${a3S.f} N`;
+                document.getElementById('hud-2').textContent = `${a1.toFixed(2)} m/s²`;
+                document.getElementById('hud-3').textContent = `${a2.toFixed(2)} m/s²`;
+                document.getElementById('hud-4').textContent = `v1=${a1.toFixed(1)}, v2=${a2.toFixed(1)} m/s`;
+            }
+        }
+
+        function drawVecArrow(ctx, x1, y1, x2, y2, color, lbl) {
+            const ang = Math.atan2(y2 - y1, x2 - x1);
+            ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - 10 * Math.cos(ang - 0.35), y2 - 10 * Math.sin(ang - 0.35));
+            ctx.lineTo(x2 - 10 * Math.cos(ang + 0.35), y2 - 10 * Math.sin(ang + 0.35));
+            ctx.closePath(); ctx.fill();
+            ctx.font = 'bold 11px Inter'; ctx.fillText(lbl, x2 + 6, y2 - 4);
+        }
+
+        function animateBab3Loop() {
+            const canvas = document.getElementById('sim-canvas');
+            if (canvas && !document.getElementById('tab-virtuallab').classList.contains('hidden')) {
+                canvas.width = canvas.parentElement.clientWidth; canvas.height = 380;
+                const ctx = canvas.getContext('2d'), cx = canvas.width / 2;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                if (currentLab === 'a1_tali') {
+                    const v = calcTali();
+                    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    const ceilY = 48, knotX = cx, knotY = 185;
+                    ctx.fillStyle = '#475569'; ctx.fillRect(80, ceilY - 8, canvas.width - 160, 8);
+                    const r1 = v.t1 * Math.PI / 180, r2 = v.t2 * Math.PI / 180;
+                    const leftX = knotX - (knotY - ceilY) / Math.tan(r1);
+                    const rightX = knotX + (knotY - ceilY) / Math.tan(r2);
+                    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(leftX, ceilY); ctx.lineTo(knotX, knotY); ctx.lineTo(rightX, ceilY); ctx.stroke();
+                    // Dashed horizontal reference
+                    ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(knotX - 120, knotY); ctx.lineTo(knotX + 120, knotY); ctx.stroke(); ctx.setLineDash([]);
+                    // Vectors T1, T2, W
+                    drawVecArrow(ctx, knotX, knotY, knotX - 85 * Math.cos(r1), knotY - 85 * Math.sin(r1), '#38bdf8', `T1=${v.T1.toFixed(1)}N`);
+                    drawVecArrow(ctx, knotX, knotY, knotX + 85 * Math.cos(r2), knotY - 85 * Math.sin(r2), '#fb7185', `T2=${v.T2.toFixed(1)}N`);
+                    drawVecArrow(ctx, knotX, knotY, knotX, knotY + 72, '#facc15', `W=${v.W.toFixed(1)}N`);
+                    // Hanging mass
+                    ctx.fillStyle = '#d97706'; ctx.fillRect(knotX - 24, knotY + 72, 48, 42);
+                    ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
+                    ctx.fillText(`${v.m} kg`, knotX, knotY + 97);
+                    ctx.textAlign = 'left'; ctx.fillStyle = '#34d399';
+                    ctx.fillText(`SETIMBANG (ΣF = 0) | θ1 = ${v.t1}°, θ2 = ${v.t2}°`, 20, 28);
+                } else if (currentLab === 'a1_inersia') {
+                    ctx.fillStyle = '#fff8fa'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    const tableY = 265;
+                    ctx.fillStyle = '#78350f'; ctx.fillRect(60, tableY, canvas.width - 120, 18);
+                    if (paperS.pulling) {
+                        paperS.paperX += paperS.v * 0.9;
+                        if (paperS.v <= 8 && paperS.paperX < 130) paperS.glassDx = paperS.paperX * 0.75;
+                        else if (paperS.v > 8 && paperS.paperX < 130) paperS.glassDx = 4;
+                    }
+                    // Paper
+                    ctx.fillStyle = '#38bdf8'; ctx.fillRect(cx - 80 + paperS.paperX, tableY - 6, 160, 6);
+                    // Glass
+                    const gx = cx - 22 + paperS.glassDx;
+                    ctx.fillStyle = 'rgba(225, 29, 84, 0.25)'; ctx.strokeStyle = '#be123c'; ctx.lineWidth = 2.5;
+                    ctx.fillRect(gx, tableY - 64, 44, 58); ctx.strokeRect(gx, tableY - 64, 44, 58);
+                    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'center';
+                    ctx.fillText(`${paperS.m}kg`, gx + 22, tableY - 30);
+                    ctx.textAlign = 'left'; ctx.fillText(`Eksperimen Kelembaman: v_tarik = ${paperS.v} m/s → Δx = ${paperS.v <= 8 ? (14.5/paperS.m).toFixed(1) : (0.4/paperS.m).toFixed(1)} cm`, 20, 30);
+                } else if (currentLab === 'a2_newton2') {
+                    const v = calcA2();
+                    if (v.running && v.a > 0) {
+                        v.v = Math.min(25, v.v + v.a * 0.04);
+                        v.x = (v.x + v.v * 0.4) % (canvas.width - 180);
+                    }
+                    const gy = 265;
+                    ctx.fillStyle = '#f0f9ff'; ctx.fillRect(0, 0, canvas.width, gy);
+                    ctx.fillStyle = v.mus === 0 ? '#bae6fd' : '#64748b'; ctx.fillRect(0, gy, canvas.width, 115);
+                    const bx = 90 + v.x;
+                    ctx.fillStyle = '#e11d54'; ctx.fillRect(bx, gy - 66, 84, 66);
+                    ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
+                    ctx.fillText(`${v.m} kg`, bx + 42, gy - 30);
+                    if (v.f > 0) drawVecArrow(ctx, bx + 84, gy - 33, bx + 84 + Math.min(110, v.f), gy - 33, '#0284c7', `F=${v.f}N`);
+                    if (v.fFric > 0) drawVecArrow(ctx, bx, gy - 16, bx - Math.min(80, v.fFric * 1.5), gy - 16, '#d97706', `f=${v.fFric.toFixed(1)}N`);
+                    ctx.textAlign = 'left'; ctx.fillStyle = '#0f172a';
+                    ctx.fillText(`Hukum II Newton: m=${v.m}kg, F=${v.f}N, f=${v.fFric.toFixed(1)}N → a = ${v.a.toFixed(2)} m/s²`, 20, 30);
+                } else {
+                    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    const gy = 275;
+                    ctx.fillStyle = '#bae6fd'; ctx.fillRect(0, gy, canvas.width, 105);
+                    const a1 = a3S.f / a3S.m1, a2 = a3S.f / a3S.m2;
+                    if (a3S.pushing) {
+                        a3S.t += 0.02;
+                        if (a3S.t > 1.4) a3S.t = 1.4;
+                    }
+                    const d1 = 0.5 * a1 * a3S.t * a3S.t * 35;
+                    const d2 = 0.5 * a2 * a3S.t * a3S.t * 35;
+                    const x1 = cx - 45 - d1, x2 = cx + 45 + d2;
+                    // Dashed center line
+                    ctx.strokeStyle = '#64748b'; ctx.setLineDash([4, 4]);
+                    ctx.beginPath(); ctx.moveTo(cx, 70); ctx.lineTo(cx, gy); ctx.stroke(); ctx.setLineDash([]);
+                    // Benda 1 Biru
+                    ctx.fillStyle = '#2563eb'; ctx.fillRect(x1 - 28, gy - 65, 56, 65);
+                    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'center';
+                    ctx.fillText(`m1=${a3S.m1}kg`, x1, gy - 72);
+                    // Benda 2 Merah
+                    ctx.fillStyle = '#e11d48'; ctx.fillRect(x2 - 34, gy - 80, 68, 80);
+                    ctx.fillText(`m2=${a3S.m2}kg`, x2, gy - 87);
+                    drawVecArrow(ctx, x1 - 28, gy - 32, x1 - 28 - Math.min(85, a3S.f * 0.35), gy - 32, '#38bdf8', `F21=-${a3S.f}N`);
+                    drawVecArrow(ctx, x2 + 34, gy - 40, x2 + 34 + Math.min(85, a3S.f * 0.35), gy - 40, '#fb7185', `F12=+${a3S.f}N`);
+                    ctx.textAlign = 'left'; ctx.fillStyle = '#34d399';
+                    ctx.fillText(`AKSI = -REAKSI | a1=${a1.toFixed(2)} m/s², a2=${a2.toFixed(2)} m/s²`, 20, 28);
+                }
+            }
+            requestAnimationFrame(animateBab3Loop);
+        }
+
+        function recordSubLabData(lid) {
+            if (lid === 'a1_tali') {
+                const v = calcTali();
+                if (v.m === 10) {
+                    document.getElementById('t31-r1-c1').value = `T1=${v.T1.toFixed(1)} N, T2=${v.T2.toFixed(1)} N`;
+                    document.getElementById('t31-r1-c2').value = `0.0 N`;
+                    document.getElementById('t31-r1-c3').value = `Diam / Setimbang`;
+                } else {
+                    document.getElementById('t31-r2-c1').value = `T1=${v.T1.toFixed(1)} N, T2=${v.T2.toFixed(1)} N`;
+                    document.getElementById('t31-r2-c2').value = `0.0 N`;
+                    document.getElementById('t31-r2-c3').value = `Diam / Setimbang`;
+                }
+                showToast('Data Kesetimbangan 3 Tali dicatat ke Tabel 3.1 LKPD!', 'success');
+            } else if (lid === 'a1_inersia') {
+                const dxCm = paperS.v <= 8 ? (14.5 / paperS.m).toFixed(1) : (0.4 / paperS.m).toFixed(1);
+                if (paperS.v <= 8) {
+                    document.getElementById('t31-r3-c1').value = `Δx = ${dxCm} cm`;
+                    document.getElementById('t31-r3-c3').value = `Gelas ikut tertarik`;
+                } else {
+                    document.getElementById('t31-r4-c1').value = `Δx = ${dxCm} cm`;
+                    document.getElementById('t31-r4-c3').value = `Gelas tetap diam (inersia)`;
+                }
+                showToast('Data Eksperimen Kelembaman dicatat ke Tabel 3.1 LKPD!', 'success');
+            } else if (lid === 'a2_newton2') {
+                const v = calcA2();
+                const aStr = `${v.a.toFixed(2)}`;
+                if (v.mus === 0 && v.m === 10 && [20, 40, 60, 80].includes(v.f)) {
+                    document.getElementById(`t32-2a-${v.f}-a`).value = aStr;
+                    document.getElementById(`t32-2a-${v.f}-c`).value = aStr;
+                }
+                if (v.mus === 0 && v.f === 60 && [5, 10, 15, 20].includes(v.m)) {
+                    document.getElementById(`t32-2b-${v.m}-a`).value = aStr;
+                    document.getElementById(`t32-2b-${v.m}-c`).value = aStr;
+                }
+                if (v.mus > 0 && v.m === 10 && [30, 60].includes(v.f)) {
+                    document.getElementById(`t32-2c-${v.f}-f`).value = `${v.fFric.toFixed(1)}`;
+                    document.getElementById(`t32-2c-${v.f}-a`).value = aStr;
+                    document.getElementById(`t32-2c-${v.f}-c`).value = aStr;
+                }
+                showToast(`Data Hukum II Newton (m=${v.m}kg, F=${v.f}N, a=${aStr} m/s²) dicatat ke Tabel 3.2!`, 'success');
+            } else {
+                const a1 = (a3S.f / a3S.m1).toFixed(2), a2 = (a3S.f / a3S.m2).toFixed(2);
+                const rowPrefix = (a3S.m1 === 50 && a3S.m2 === 100) ? 't33-r1' : 't33-r2';
+                document.getElementById(`${rowPrefix}-f12`).value = `+${a3S.f} N (ke kanan)`;
+                document.getElementById(`${rowPrefix}-f21`).value = `-${a3S.f} N (ke kiri)`;
+                document.getElementById(`${rowPrefix}-a`).value = `a1=${a1}, a2=${a2}`;
+                document.getElementById(`${rowPrefix}-v`).value = `v1=${a1}, v2=${a2} (t=1s)`;
+                showToast('Data Hukum III Newton dicatat ke Tabel 3.3 LKPD!', 'success');
+            }
+        }
+        function initSim() { switchSubLab(currentLab); requestAnimationFrame(animateBab3Loop); }
+
+        // ==========================================================
+        // PENGIRIMAN E-LKPD & LAMPIRAN KE REKAP GURU
+        // ==========================================================
+        let uploadedLKPDAttachment = null;
+        function handleLKPDFileUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const box = document.getElementById('lkpd-upload-preview-box');
+            const isImg = file.type.startsWith('image/');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedLKPDAttachment = {
+                    name: file.name,
+                    type: file.type || 'document',
+                    sizeKB: Math.round(file.size / 1024),
+                    dataUrl: isImg ? e.target.result : ''
+                };
+                if (isImg) {
+                    box.innerHTML = `
+                        <img src="${e.target.result}" alt="Pratinjau Unggahan" class="max-h-40 rounded-xl border border-sky-200 shadow-sm object-contain mb-2">
+                        <p class="text-xs font-bold text-emerald-700">✅ ${file.name} (${uploadedLKPDAttachment.sizeKB} KB)</p>
+                        <button type="button" onclick="clearLKPDAttachment()" class="mt-1 text-[11px] text-rose-600 font-bold underline cursor-pointer">Hapus Lampiran</button>
+                    `;
+                } else {
+                    box.innerHTML = `
+                        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 font-bold text-xs">📄 ${file.name} (${uploadedLKPDAttachment.sizeKB} KB)</div>
+                        <p class="text-[11px] text-emerald-700 font-semibold mt-1.5">✅ File siap dikirim bersama E-LKPD!</p>
+                        <button type="button" onclick="clearLKPDAttachment()" class="mt-1 text-[11px] text-rose-600 font-bold underline cursor-pointer">Hapus Lampiran</button>
+                    `;
+                }
+                showToast(`Lampiran "${file.name}" berhasil dimuat!`, 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+        function clearLKPDAttachment() {
+            uploadedLKPDAttachment = null;
+            const inp = document.getElementById('lkpd-file-upload');
+            if (inp) inp.value = '';
+            document.getElementById('lkpd-upload-preview-box').innerHTML = '<p class="text-xs text-gray-400">Belum ada gambar atau file yang diunggah.</p>';
+        }
+
+        async function submitLKPDToTeacher(downloadFile = false) {
+            const st = ensureStudentIdentity();
+            if (!st) return;
+            const syntaxResponses = Array.from(document.querySelectorAll('.lkpd-syntax-input')).map((el) => `${el.dataset.step}: ${el.value.trim() || '(kosong)'}`).join('\n');
+            const t31Summary = `Tali 1: ${document.getElementById('t31-r1-c1').value || '-'} | Tali 2: ${document.getElementById('t31-r2-c1').value || '-'} | Inersia Pelan: ${document.getElementById('t31-r3-c1').value || '-'} | Inersia Cepat: ${document.getElementById('t31-r4-c1').value || '-'}`;
+            const t33Summary = `Uji 1 (50kg vs 100kg): ${document.getElementById('t33-r1-a').value || '-'} | Uji 2 (60kg vs 60kg): ${document.getElementById('t33-r2-a').value || '-'}`;
+            const attachNote = uploadedLKPDAttachment
+                ? `\n\n[Lampiran Gambar/File]: ${uploadedLKPDAttachment.name} (${uploadedLKPDAttachment.sizeKB} KB)`
+                : '\n\n[Lampiran Gambar/File]: Tidak ada';
+            const ringkasan = `[Tabel 3.1 Hukum I]: ${t31Summary}\n[Tabel 3.3 Hukum III]: ${t33Summary}\n\n[Jawaban Sintaks 1-5 PBL]:\n${syntaxResponses}${attachNote}`;
+            const rec = await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: 'E-LKPD PBL Hukum Newton', skor: '',
+                ringkasan, lampiran: uploadedLKPDAttachment
+            });
+            if (downloadFile) exportSubmissionJSON(rec);
+            showToast(`E-LKPD Hukum Newton milik ${st.nama} berhasil dikirim ke Rekap Guru!`, 'success');
+        }
+
+        // ==========================================================
+        // ASESMEN SUMATIF, REMEDIAL & PENGAYAAN SESUAI E-MODUL BAB 3
+        // ==========================================================
+        const mcqData = [{"q": "1. [C4 - Menganalisis] Sebuah balok bermassa $10\\text{ kg}$ diam di atas lantai datar kasar dengan koefisien gesek statis $\\mu_s = 0,4$ dan kinetis $\\mu_k = 0,25$ ($g = 10\\text{ m/s}^2$). Balok ditarik gaya $F = 50\\text{ N}$ membentuk sudut $37^\\circ$ ke atas terhadap horizontal ($\\cos 37^\\circ = 0,8; \\sin 37^\\circ = 0,6$). Besar gaya gesek yang bekerja dan percepatan balok berturut-turut adalah ....", "options": ["$17,5\\text{ N}$ dan $2,25\\text{ m/s}^2$", "$25,0\\text{ N}$ dan $1,50\\text{ m/s}^2$", "$28,0\\text{ N}$ dan $1,20\\text{ m/s}^2$", "$17,5\\text{ N}$ dan $0\\text{ m/s}^2$ (balok tetap diam)", "$40,0\\text{ N}$ dan $1,00\\text{ m/s}^2$"], "answer": 0}, {"q": "2. [C4 - Menganalisis] Dua balok $m_1 = 4\\text{ kg}$ dan $m_2 = 6\\text{ kg}$ dihubungkan tali ringan melalui katrol licin (pesawat Atwood) dengan $g = 10\\text{ m/s}^2$. Besar percepatan sistem dan tegangan tali penghubung berturut-turut adalah ....", "options": ["$2\\text{ m/s}^2$ dan $48\\text{ N}$", "$2\\text{ m/s}^2$ dan $40\\text{ N}$", "$4\\text{ m/s}^2$ dan $48\\text{ N}$", "$2\\text{ m/s}^2$ dan $60\\text{ N}$", "$5\\text{ m/s}^2$ dan $30\\text{ N}$"], "answer": 0}, {"q": "3. [C5 - Mengevaluasi] Seorang penumpang bermassa $60\\text{ kg}$ berdiri di atas timbangan badan di dalam lift ($g = 10\\text{ m/s}^2$). Ketika lift bergerak ke bawah dengan perlambatan $2\\text{ m/s}^2$, evaluasi pembacaan skala timbangan dan keadaan gaya normal penumpang adalah ....", "options": ["$720\\text{ N}$ (gaya normal lebih besar dari berat karena arah percepatan ke atas)", "$480\\text{ N}$ (gaya normal lebih kecil dari berat karena lift turun)", "$600\\text{ N}$ (gaya normal sama dengan berat karena bergerak lurus)", "$120\\text{ N}$ (penumpang hampir melayang di dalam lift)", "$840\\text{ N}$ (gaya normal bertambah $40\\%$)"], "answer": 0}, {"q": "4. [C4 - Menganalisis] Tiga balok masing-masing bermassa $m_A = 2\\text{ kg}$, $m_B = 3\\text{ kg}$, dan $m_C = 5\\text{ kg}$ bersentuhan berurutan di atas lantai datar licin. Jika balok A didorong ke kanan dengan gaya mendatar $F = 40\\text{ N}$, maka besar gaya kontak antara balok B dan balok C adalah ....", "options": ["$20\\text{ N}$", "$12\\text{ N}$", "$32\\text{ N}$", "$8\\text{ N}$", "$40\\text{ N}$"], "answer": 0}, {"q": "5. [C5 - Mengevaluasi] Sebuah truk bermuatan penuh (over dimension over loading / ODOL) memiliki massa total $3\\times$ massa truk kosong dan melaju dengan kelajuan yang sama di jalan menurun. Evaluasi yang paling tepat mengenai gaya pengereman yang dibutuhkan untuk menghentikan truk ODOL pada jarak henti yang sama adalah ....", "options": ["Gaya pengereman harus $3\\times$ lebih besar karena inersia massa dan energi kinetik meningkat $3\\times$ lipat", "Gaya pengereman tetap sama asalkan koefisien gesek ban tidak berubah", "Gaya pengereman harus $9\\times$ lebih besar karena energi kinetik berbanding lurus dengan kuadrat massa", "Gaya pengereman lebih kecil karena gaya normal yang lebih besar membantu memperlambat truk", "Truk berhenti dalam jarak sama tanpa tambahan gaya rem akibat Hukum I Newton"], "answer": 0}, {"q": "6. [C4 - Menganalisis] Balok bermassa $5\\text{ kg}$ meluncur turun pada bidang miring kasar dengan sudut kemiringan $37^\\circ$ ($\\sin 37^\\circ = 0,6; \\cos 37^\\circ = 0,8; g = 10\\text{ m/s}^2$). Jika koefisien gesek kinetis bidang $\\mu_k = 0,25$, percepatan balok menuruni bidang miring adalah ....", "options": ["$4\\text{ m/s}^2$", "$6\\text{ m/s}^2$", "$2\\text{ m/s}^2$", "$5\\text{ m/s}^2$", "$8\\text{ m/s}^2$"], "answer": 0}, {"q": "7. [C5 - Mengevaluasi] Sebuah buku terletak diam di atas meja. Pasangan gaya aksi-reaksi menurut Hukum III Newton yang benar untuk gaya berat bumi pada buku ($\\vec{w}$) adalah ....", "options": ["Gaya tarik gravitasi buku terhadap pusat bumi yang arahnya ke atas", "Gaya normal meja yang mendorong buku ke atas", "Gaya tekan buku pada permukaan meja ke bawah", "Gaya gesek statis antara permukaan buku dan meja", "Gaya normal lantai yang menahan kaki meja"], "answer": 0}, {"q": "8. [C4 - Menganalisis] Sebuah mobil bermassa $1.200\\text{ kg}$ menikung pada tikungan datar berjari-jari $40\\text{ m}$ dengan koefisien gesek statis maksimum antara ban dan aspal $\\mu_s = 0,4$ ($g = 10\\text{ m/s}^2$). Kelajuan maksimum aman agar mobil tidak tergelincir keluar tikungan adalah ....", "options": ["$4\\sqrt{10}\\text{ m/s}$ ($\\approx 12,65\\text{ m/s}$)", "$16\\text{ m/s}$", "$20\\text{ m/s}$", "$8\\text{ m/s}$", "$40\\text{ m/s}$"], "answer": 0}, {"q": "9. [C4 - Menganalisis] Benda bermassa $8\\text{ kg}$ diam di atas lantai kasar ($\\mu_s = 0,5; \\mu_k = 0,3; g = 10\\text{ m/s}^2$). Jika benda ditarik gaya mendatar $F = 35\\text{ N}$, keadaan gerak dan besar gaya gesek yang bekerja pada benda adalah ....", "options": ["Benda tetap diam dengan gaya gesek statis $35\\text{ N}$", "Benda tetap diam dengan gaya gesek statis $40\\text{ N}$", "Benda bergerak dipercepat dengan gaya gesek kinetis $24\\text{ N}$", "Benda tepat akan bergerak dengan percepatan $0,625\\text{ m/s}^2$", "Benda bergerak lurus beraturan dengan gaya gesek $35\\text{ N}$"], "answer": 0}, {"q": "10. [C4 - Menganalisis] Balok A ($4\\text{ kg}$) terletak di atas meja datar licin dihubungkan tali melalui katrol licin ke beban B ($1\\text{ kg}$) yang menggantung vertikal ($g = 10\\text{ m/s}^2$). Besar percepatan sistem dan tegangan tali adalah ....", "options": ["$2\\text{ m/s}^2$ dan $8\\text{ N}$", "$2,5\\text{ m/s}^2$ dan $10\\text{ N}$", "$2\\text{ m/s}^2$ dan $10\\text{ N}$", "$5\\text{ m/s}^2$ dan $20\\text{ N}$", "$1\\text{ m/s}^2$ dan $4\\text{ N}$"], "answer": 0}, {"q": "11. [C5 - Mengevaluasi] Pada eksperimen kelembaman gelas di atas selembar kertas, kertas yang disentak cepat ($22\\text{ m/s}$) membuat gelas tetap diam, sedangkan tarikan pelan ($4\\text{ m/s}$) membuat gelas ikut bergeser. Analisis impuls-dinamika yang paling tepat menjelaskan fenomena ini adalah ....", "options": ["Sentakan cepat membuat selang waktu kerja gaya gesek kinetis ($\\Delta t$) sangat singkat sehingga perubahan momentum $\\Delta p = f_k \\Delta t$ hampir nol", "Pada sentakan cepat, koefisien gesek kinetis berubah menjadi nol", "Pada tarikan pelan, berlaku Hukum III Newton sedangkan pada sentakan cepat berlaku Hukum II Newton", "Massa inersia gelas membesar ketika kertas ditarik dengan kelajuan tinggi", "Gaya normal gelas menghilang sesaat ketika kertas ditarik cepat"], "answer": 0}, {"q": "12. [C4 - Menganalisis] Sebuah benda bermassa $2\\text{ kg}$ digantung menggunakan dua utas tali simetris yang masing-masing membentuk sudut $30^\\circ$ terhadap langit-langit horizontal ($g = 10\\text{ m/s}^2$). Besar tegangan pada masing-masing tali adalah ....", "options": ["$20\\text{ N}$", "$10\\text{ N}$", "$10\\sqrt{3}\\text{ N}$", "$20\\sqrt{3}\\text{ N}$", "$40\\text{ N}$"], "answer": 0}, {"q": "13. [C4 - Menganalisis] Grafik gaya terhadap percepatan ($F-a$) dari dua benda P dan Q menunjukkan garis lurus melalui titik asal dengan kemiringan garis P lebih curam daripada Q. Kesimpulan yang benar mengenai kedua benda tersebut adalah ....", "options": ["Massa inersia benda P lebih besar daripada massa inersia benda Q", "Massa inersia benda Q lebih besar daripada massa inersia benda P", "Percepatan benda P selalu lebih besar daripada Q untuk gaya yang sama", "Benda P bergerak di atas permukaan yang lebih licin daripada Q", "Kedua benda memiliki massa sama tetapi gaya geseknya berbeda"], "answer": 0}, {"q": "14. [C6 - Mencipta] Seorang insinyur keselamatan kendaraan merancang sistem sandaran kepala (headrest) dan sabuk pengaman (seatbelt). Kombinasi analisis Hukum Newton yang menjadi dasar perancangan kedua komponen tersebut secara berurutan adalah ....", "options": ["Headrest mencegah cedera leher akibat inersia kepala saat ditabrak dari belakang; seatbelt memberi gaya hambat luar saat tabrakan depan", "Headrest menerapkan Hukum III Newton; seatbelt menerapkan Hukum Gravitasi", "Keduanya berfungsi memperbesar massa inersia penumpang agar tidak terpental", "Headrest mengurangi gaya gesek kursi; seatbelt menghilangkan gaya normal", "Keduanya bekerja berdasarkan prinsip kesetimbangan torsi rotasi"], "answer": 0}, {"q": "15. [C4 - Menganalisis] Sebuah peti bermassa $20\\text{ kg}$ ditarik mendatar di atas lantai kasar ($\\mu_s = 0,4; \\mu_k = 0,25; g = 10\\text{ m/s}^2$) dengan gaya $F = 110\\text{ N}$. Jika di tengah jalan diletakkan beban tambahan $10\\text{ kg}$ di atas peti tanpa mengubah gaya tarik $110\\text{ N}$, perubahan percepatan peti adalah ....", "options": ["Berkurang dari $3,0\\text{ m/s}^2$ menjadi $1,17\\text{ m/s}^2$", "Berkurang dari $3,0\\text{ m/s}^2$ menjadi $0\\text{ m/s}^2$ (langsung berhenti)", "Tetap sebesar $3,0\\text{ m/s}^2$ karena gaya tarik tidak berubah", "Bertambah dari $2,5\\text{ m/s}^2$ menjadi $3,5\\text{ m/s}^2$", "Berkurang dari $5,5\\text{ m/s}^2$ menjadi $3,67\\text{ m/s}^2$"], "answer": 0}];
+
+        const shortAnswerData = [{"q": "1. [C4] Balok $10\\text{ kg}$ di lantai datar ($\\mu_s = 0,5; g = 10\\text{ m/s}^2$) ditarik gaya mendatar $42\\text{ N}$. Besar gaya gesek yang bekerja adalah .... N.", "keys": ["42", "empat puluh dua"], "hint": "42"}, {"q": "2. [C4] Pada grafik $F-a$, jika gaya $30\\text{ N}$ menghasilkan percepatan $2,5\\text{ m/s}^2$ pada bidang licin, maka massa inersia benda adalah .... kg.", "keys": ["12", "dua belas"], "hint": "12"}, {"q": "3. [C5] Penumpang $50\\text{ kg}$ berada dalam lift yang turun dipercepat $2\\text{ m/s}^2$ ($g = 10\\text{ m/s}^2$). Gaya normal lantai lift pada penumpang adalah .... N.", "keys": ["400", "empat ratus"], "hint": "400"}, {"q": "4. [C4] Dua benda $m_1 = 40\\text{ kg}$ dan $m_2 = 80\\text{ kg}$ saling bertolak dengan gaya aksi-reaksi $160\\text{ N}$. Perbandingan percepatan $a_1 : a_2$ adalah ....", "keys": ["2:1", "2 : 1", "2"], "hint": "2 : 1"}, {"q": "5. [C4] Balok $4\\text{ kg}$ ditarik gaya $25\\text{ N}$ membentuk sudut $37^\\circ$ ke atas ($\\sin 37^\\circ = 0,6; g = 10\\text{ m/s}^2$). Besar gaya normal lantai adalah .... N.", "keys": ["25", "dua puluh lima"], "hint": "25"}, {"q": "6. [C4] Pesawat Atwood memiliki beban $3\\text{ kg}$ dan $7\\text{ kg}$ ($g = 10\\text{ m/s}^2$). Percepatan sistemnya adalah .... m/s².", "keys": ["4", "empat"], "hint": "4"}, {"q": "7. [C5] Jika koefisien gesek statis $\\mu_s = 0,4$ dan kinetis $\\mu_k = 0,25$ pada benda $10\\text{ kg}$ ($g = 10\\text{ m/s}^2$), gaya gesek saat benda bergerak adalah .... N.", "keys": ["25", "dua puluh lima"], "hint": "25"}, {"q": "8. [C4] Tiga balok $1\\text{ kg}, 2\\text{ kg}, 3\\text{ kg}$ ditarik tali mendatar $24\\text{ N}$ di lantai licin. Percepatan sistem adalah .... m/s².", "keys": ["4", "empat"], "hint": "4"}, {"q": "9. [C5] Syarat pasangan gaya aksi-reaksi Hukum III Newton bekerja pada .... benda yang berbeda (jumlah).", "keys": ["2", "dua"], "hint": "2"}, {"q": "10. [C4] Mobil $1000\\text{ kg}$ melambat dari $20\\text{ m/s}$ menjadi diam dalam $5\\text{ s}$. Besar resultan gaya pengeremannya adalah .... N.", "keys": ["4000", "4.000"], "hint": "4000"}];
+
+        const essayData = [{"title": "Soal Uraian HOTS 1 [C4 - Menganalisis Diagram Benda Bebas Gaya Miring]", "prompt": "Sebuah peti bermassa $10\\text{ kg}$ ditarik di atas lantai datar kasar ($\\mu_s = 0,4; \\mu_k = 0,25; g = 10\\text{ m/s}^2$) dengan gaya $F = 50\\text{ N}$ yang membentuk sudut $37^\\circ$ ke atas terhadap bidang mendatar ($\\cos 37^\\circ = 0,8; \\sin 37^\\circ = 0,6$). Uraikan seluruh gaya pada diagram benda bebas, lalu hitung: (a) gaya normal $N$, (b) gaya gesek statis maksimum $f_{s,\\text{maks}}$ dan gaya gesek kinetis $f_k$, serta (c) percepatan gerak peti $a$!", "solution": "(a) $\\Sigma F_y = 0 \\implies N + F\\sin 37^\\circ - w = 0 \\implies N = 100 - 50(0,6) = \\mathbf{70\\text{ N}}$.<br>(b) $f_{s,\\text{maks}} = 0,4 \\times 70 = \\mathbf{28\\text{ N}}$; karena $F_x = 50(0,8) = 40\\text{ N} > 28\\text{ N}$, peti bergerak dengan $f_k = 0,25 \\times 70 = \\mathbf{17,5\\text{ N}}$.<br>(c) $a = \\frac{F_x - f_k}{m} = \\frac{40 - 17,5}{10} = \\mathbf{2,25\\text{ m/s}^2}$."}, {"title": "Soal Uraian HOTS 2 [C5 - Mengevaluasi Sistem Katrol & Bidang Miring]", "prompt": "Balok A bermassa $6\\text{ kg}$ berada di atas bidang miring kasar ($\\theta = 37^\\circ, \\mu_k = 0,25$) dihubungkan tali ringan melalui katrol licin ke beban B bermassa $4\\text{ kg}$ yang menggantung vertikal ($\\sin 37^\\circ = 0,6; \\cos 37^\\circ = 0,8; g = 10\\text{ m/s}^2$). Tentukan arah gerak sistem, hitung percepatan sistem, dan tentukan besar tegangan tali penghubung!", "solution": "Komponen berat A sejajar bidang miring: $w_A\\sin 37^\\circ = 60(0,6) = 36\\text{ N}$; berat B: $w_B = 40\\text{ N}$.<br>Gaya normal $N_A = 60(0,8) = 48\\text{ N} \\implies f_k = 0,25(48) = 12\\text{ N}$.<br>Karena $w_B = 40\\text{ N} < (36 + 12) = 48\\text{ N}$ dan $w_A\\sin 37^\\circ = 36\\text{ N} < (40 + 12) = 52\\text{ N}$, maka sistem <strong>diam setimbang ($a = 0\\text{ m/s}^2$)</strong> dan tegangan tali $T = w_B = \\mathbf{40\\text{ N}}$."}, {"title": "Soal Uraian HOTS 3 [C6 - Merancang & Mengevaluasi Keselamatan Dinamika]", "prompt": "Sebuah mobil bermassa $1.500\\text{ kg}$ melaju dengan kelajuan $20\\text{ m/s}$ pada jalan basah dengan koefisien gesek kinetis pengereman $\\mu_k = 0,4$ ($g = 10\\text{ m/s}^2$). Jika di depan terdapat rintangan berjarak $55\\text{ m}$ dan waktu reaksi pengemudi $0,5\\text{ s}$, evaluasilah apakah mobil dapat berhenti sebelum menabrak, dan hitung gaya pengereman minimum yang diperlukan jika waktu reaksi meningkat menjadi $1,0\\text{ s}$!", "solution": "Jarak reaksi ($0,5\\text{ s}$): $s_1 = 20 \\times 0,5 = 10\\text{ m}$.<br>Perlambatan rem: $a = \\mu_k g = 0,4 \\times 10 = 4\\text{ m/s}^2 \\implies s_2 = \\frac{20^2}{2(4)} = 50\\text{ m}$.<br>Total jarak henti $= 10 + 50 = 60\\text{ m} > 55\\text{ m}$ (mobil menabrak jika reaksi $0,5\\text{ s}$).<br>Jika reaksi $1,0\\text{ s}$ ($s_1 = 20\\text{ m}$), sisa jarak rem $s_2 = 35\\text{ m} \\implies a = \\frac{400}{70} \\approx 5,71\\text{ m/s}^2 \\implies F_{\\text{rem}} = 1500 \\times 5,71 = \\mathbf{8.571,4\\text{ N}}$."}];
+
+        function initQuizUI() {
+            const mcqBox = document.getElementById('mcq-container');
+            mcqData.forEach((item, i) => {
+                const optsHtml = item.options.map((opt, optIdx) => `
+                    <label id="mcq-lbl-${i}-${optIdx}" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-pastel-100 bg-white hover:bg-pastel-50 cursor-pointer text-xs sm:text-sm transition">
+                        <input type="radio" name="mcq-${i}" value="${optIdx}" class="w-4 h-4 accent-pastel-600">
+                        <span>${String.fromCharCode(97 + optIdx)}. ${opt}</span>
+                    </label>
+                `).join('');
+                mcqBox.innerHTML += `<div id="mcq-card-${i}" class="p-4 rounded-2xl bg-pastel-50/50 border border-pastel-100 space-y-2.5"><p class="font-semibold text-sm text-gray-900">${item.q}</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${optsHtml}</div><p id="mcq-fb-${i}" class="text-xs font-bold hidden"></p></div>`;
+            });
+            const shortBox = document.getElementById('short-container');
+            shortAnswerData.forEach((item, i) => {
+                shortBox.innerHTML += `<div id="short-card-${i}" class="p-3.5 rounded-xl bg-pastel-50/50 border border-pastel-100 space-y-1.5"><label class="block text-xs sm:text-sm font-semibold text-gray-800">${item.q}</label><input type="text" id="short-inp-${i}" placeholder="Ketik jawaban..." class="w-full px-3 py-2 rounded-xl border border-pastel-200 bg-white text-xs sm:text-sm"><p id="short-fb-${i}" class="text-[11px] font-bold hidden"></p></div>`;
+            });
+            const essayBox = document.getElementById('essay-container');
+            essayData.forEach((item, i) => {
+                essayBox.innerHTML += `<div id="essay-card-${i}" class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800">${item.title}</span><span id="essay-badge-${i}" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500">🔒 Pembahasan terbuka setelah kirim nilai</span></div><p class="text-sm text-gray-800 font-medium">${item.prompt}</p><textarea rows="2" placeholder="Tuliskan langkah penyelesaianmu sebelum menyerahkan..." class="essay-input w-full p-3 rounded-xl border border-pastel-200 bg-pastel-50/30 text-xs sm:text-sm"></textarea><div id="essay-sol-${i}" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950"><strong class="text-emerald-800 block mb-1">💡 Pembahasan Kunci:</strong>${item.solution}</div></div>`;
+            });
+        }
+
+        async function gradeAndSubmitQuiz(downloadFile = false) {
+            const st = ensureStudentIdentity();
+            if (!st) return;
+
+            let scorePoints = 0, totalItems = mcqData.length + shortAnswerData.length;
+            mcqData.forEach((item, i) => {
+                const selected = document.querySelector(`input[name="mcq-${i}"]:checked`);
+                const fb = document.getElementById(`mcq-fb-${i}`); fb.classList.remove('hidden');
+                item.options.forEach((_, idx) => document.getElementById(`mcq-lbl-${i}-${idx}`).classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50'));
+                if (selected && parseInt(selected.value) === item.answer) {
+                    scorePoints++; document.getElementById(`mcq-lbl-${i}-${item.answer}`).classList.add('border-emerald-500', 'bg-emerald-50');
+                    fb.className = 'text-xs font-bold text-emerald-700'; fb.textContent = '✅ Jawaban Benar!';
+                } else {
+                    if (selected) document.getElementById(`mcq-lbl-${i}-${selected.value}`).classList.add('border-rose-400', 'bg-rose-50');
+                    document.getElementById(`mcq-lbl-${i}-${item.answer}`).classList.add('border-emerald-500', 'bg-emerald-50');
+                    fb.className = 'text-xs font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${String.fromCharCode(97 + item.answer)}. ${item.options[item.answer]}`;
+                }
+            });
+            shortAnswerData.forEach((item, i) => {
+                const inp = document.getElementById(`short-inp-${i}`), fb = document.getElementById(`short-fb-${i}`);
+                const userAns = inp.value.trim().toLowerCase(); fb.classList.remove('hidden');
+                const isMatch = item.keys.some(k => userAns === k || (userAns.length > 2 && userAns.includes(k)));
+                if (isMatch) {
+                    scorePoints++; inp.classList.add('border-emerald-500', 'bg-emerald-50');
+                    fb.className = 'text-[11px] font-bold text-emerald-700'; fb.textContent = `✅ Tepat! (${item.hint})`;
+                } else {
+                    inp.classList.add('border-rose-400', 'bg-rose-50');
+                    fb.className = 'text-[11px] font-bold text-rose-600'; fb.textContent = `❌ Kunci: ${item.hint}`;
+                }
+            });
+
+            const finalScore = Math.round((scorePoints / totalItems) * 100);
+            document.getElementById('total-score-card').classList.remove('hidden');
+            document.getElementById('total-score-text').textContent = `${finalScore} / 100`;
+
+            essayData.forEach((_, i) => {
+                const sol = document.getElementById(`essay-sol-${i}`);
+                const bdg = document.getElementById(`essay-badge-${i}`);
+                if (sol) sol.classList.remove('hidden');
+                if (bdg) {
+                    bdg.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                    bdg.textContent = '✅ Pembahasan Terbuka';
+                }
+            });
+            if (window.renderMathInElement) {
+                renderMathInElement(document.getElementById('essay-container'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
+            }
+
+            const essays = essayData.map((_, i) => {
+                const ta = document.querySelectorAll('.essay-input')[i];
+                return `Uraian ${i+1}: ${(ta && ta.value.trim()) || '(kosong)'}`;
+            }).join(' | ');
+
+            const rec = await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: 'Asesmen Hukum Newton', skor: finalScore,
+                ringkasan: `Skor Objektif: ${finalScore}/100 (${scorePoints}/${totalItems} benar). ${essays}`
+            });
+            if (downloadFile) exportSubmissionJSON(rec);
+
+            const kkmVal = getKKM();
+            document.querySelectorAll('.kkm-val-lbl').forEach(el => el.textContent = kkmVal);
+            document.getElementById('adaptive-kkm-panel').classList.remove('hidden');
+            if (finalScore < kkmVal) {
+                document.getElementById('remedial-box').classList.remove('hidden');
+                document.getElementById('pengayaan-box').classList.add('hidden');
+                showToast(`Skor ${finalScore} di bawah KKM (${kkmVal}). Modul Remedial dibuka otomatis!`, 'error');
+            } else {
+                document.getElementById('pengayaan-box').classList.remove('hidden');
+                document.getElementById('remedial-box').classList.add('hidden');
+                showToast(`Skor ${finalScore} memenuhi KKM (${kkmVal}). Modul Pengayaan dibuka otomatis!`, 'success');
+            }
+        }
+
+        function resetObjectiveQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            shortAnswerData.forEach((_, i) => { const inp = document.getElementById(`short-inp-${i}`); inp.value = ''; inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50'); document.getElementById(`short-fb-${i}`).classList.add('hidden'); });
+            mcqData.forEach((item, i) => { document.getElementById(`mcq-fb-${i}`).classList.add('hidden'); item.options.forEach((_, idx) => document.getElementById(`mcq-lbl-${i}-${idx}`).classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50')); });
+            document.getElementById('total-score-card').classList.add('hidden');
+            essayData.forEach((_, i) => {
+                const sol = document.getElementById(`essay-sol-${i}`);
+                const bdg = document.getElementById(`essay-badge-${i}`);
+                if (sol) sol.classList.add('hidden');
+                if (bdg) {
+                    bdg.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500';
+                    bdg.textContent = '🔒 Pembahasan terbuka setelah kirim nilai';
+                }
+            });
+        }
+
+        async function submitRemedialWork() {
+            const st = ensureStudentIdentity(); if (!st) return;
+            const q1 = document.getElementById('rem-q1').value.trim();
+            const q2 = document.getElementById('rem-q2').value.trim();
+            const q3 = document.getElementById('rem-q3').value.trim();
+            const fb = document.getElementById('remedial-fb');
+            fb.classList.remove('hidden');
+            fb.innerHTML = `
+                <p class="font-extrabold text-emerald-800">✅ Jawaban Remedial HOTS Tersimpan &amp; Terkirim ke Rekap Guru! Pembahasan Kunci:</p>
+                <p><strong>1.</strong> (a) Gaya dorong $F = 100\text{ N}$ ke dinding dibalas reaksi gaya normal dinding $N = 100\text{ N}$ keluar dari dinding. (b) $f_{s,\text{maks}} = \mu_s N = 0,5 \times 100 = 50\text{ N}$. Karena berat balok $w = 40\text{ N} < 50\text{ N}$, balok <strong>tetap diam menempel</strong> dengan gaya gesek statis $f_s = 40\text{ N}$.</p>
+                <p><strong>2.</strong> (a) $a = \frac{(7 - 3)(10)}{7 + 3} = 4\text{ m/s}^2$. (b) $T = m_1(g + a) = 3(14) = 42\text{ N}$ (berada di antara $w_1 = 30\text{ N}$ dan $w_2 = 70\text{ N}$).</p>
+                <p><strong>3.</strong> Saat lift naik dipercepat: $N_1 = m(g + a) = 50(12) = 600\text{ N}$; saat lift turun dipercepat: $N_2 = m(g - a) = 50(8) = 400\text{ N}$ (perbandingan $3 : 2$).</p>
+            `;
+            await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: 'Tugas Remedial HOTS Hukum Newton', skor: getKKM(),
+                ringkasan: `Remedial HOTS 1: ${q1 || '(kosong)'} | Remedial HOTS 2: ${q2 || '(kosong)'} | Remedial HOTS 3: ${q3 || '(kosong)'}`
+            });
+            showToast('Tugas remedial HOTS Hukum Newton terkirim ke Portal Guru!', 'success');
+        }
+
+        async function submitPengayaanWork() {
+            const st = ensureStudentIdentity(); if (!st) return;
+            const ans = document.getElementById('pengayaan-ans-inp').value.trim();
+            const fb = document.getElementById('pengayaan-fb');
+            fb.classList.remove('hidden');
+            fb.innerHTML = `
+                <p class="font-extrabold text-emerald-800">🌟 Jawaban Pengayaan HOTS Tersimpan &amp; Terkirim ke Rekap Guru! Pembahasan Kunci:</p>
+                <p>Komponen gaya mendatar kedua skenario sama: $F_x = 50\cos 37^\circ = 40\text{ N}$, dan komponen vertikal $F_y = 50\sin 37^\circ = 30\text{ N}$.</p>
+                <p>• <strong>Skenario A (Mendorong ke bawah):</strong> $N_A = w + F_y = 100 + 30 = 130\text{ N} \implies f_{s,\text{maks}} = 0,5(130) = 65\text{ N}$. Karena $F_x = 40\text{ N} < 65\text{ N}$, peti <strong>tetap diam ($a = 0\text{ m/s}^2$)</strong> dengan $f_s = 40\text{ N}$.</p>
+                <p>• <strong>Skenario B (Menarik ke atas):</strong> $N_B = w - F_y = 100 - 30 = 70\text{ N} \implies f_{s,\text{maks}} = 0,5(70) = 35\text{ N}$. Karena $F_x = 40\text{ N} > 35\text{ N}$, peti <strong>bergerak dipercepat</strong> dengan $f_k = 0,25(70) = 17,5\text{ N}$ dan percepatan $a = \frac{40 - 17,5}{10} = \mathbf{2,25\text{ m/s}^2}$.</p>
+                <p>• <strong>Kesimpulan Evaluasi:</strong> Menarik miring ke atas (Skenario B) jauh lebih efektif karena mengurangi gaya normal lantai sehingga memperkecil hambatan gesekan.</p>
+            `;
+            await saveSubmissionRecord({
+                nama: st.nama, kelas: st.kelas, absen: st.absen, kelompok: st.kelompok,
+                bab: CURRENT_BAB_LABEL, jenis: 'Tugas Pengayaan HOTS Hukum Newton', skor: 100,
+                ringkasan: `Jawaban Pengayaan HOTS: ${ans || '(kosong)'}`
+            });
+            showToast('Jawaban pengayaan HOTS Hukum Newton terkirim ke Portal Guru!', 'success');
+        }
+
+        window.onload = function() {
+            syncStudentBadges();
+            document.querySelectorAll('.kkm-val-lbl').forEach(el => el.textContent = getKKM());
+            initQuizUI();
+            initSim();
+            if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
+        };
+    </script>
+</body>
+</html>

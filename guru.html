@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Guru &amp; Rekap Nilai Fisika XI | E-Modul Fisika Kelas XI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        pastel: { 50: '#fff5f7', 100: '#ffe4ea', 200: '#fecdd8', 300: '#fda4b8', 400: '#fb7192', 500: '#f43f6e', 600: '#e11d54', 700: '#be1244', 800: '#9f123e', 900: '#88133a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #fff8fa; color: #33292c; }
+        .glass-card { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); border: 1px solid #fecdd8; box-shadow: 0 10px 25px -5px rgba(244, 63, 110, 0.08); }
+    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Teacher Lock Overlay (Login by Email & Password or Go Back to Register) -->
+    <div id="guru-lock-screen" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-slate-900 text-white rounded-3xl max-w-md w-full p-7 border border-slate-700 shadow-2xl space-y-5">
+            <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
+                    <i data-lucide="lock" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Akses Terbatas Guru</span>
+                    <h2 class="font-heading font-extrabold text-lg">Masuk Akun Guru</h2>
+                </div>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">Masukkan email dan password akun guru Anda (akun bawaan: <span class="text-amber-300 font-semibold">guru@sekolah.sch.id</span> / password: <span class="text-amber-300 font-semibold">123456</span> atau akun yang baru Anda daftarkan). Belum punya akun? Klik <strong>Daftar / Portal</strong>.</p>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Email Guru</label>
+                    <input type="email" id="guru-unlock-email" placeholder="nama.guru@sekolah.sch.id" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-white text-sm focus:outline-none focus:border-emerald-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Password Guru</label>
+                    <input type="password" id="guru-unlock-pass" placeholder="Masukkan password Anda..." onkeydown="if(event.key==='Enter') unlockGuruPage()" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-white text-sm focus:outline-none focus:border-emerald-400">
+                </div>
+                <p id="guru-unlock-err" class="text-xs font-bold text-rose-400 hidden"></p>
+                <div class="flex gap-2 pt-1">
+                    <a href="index.html" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs text-center">← Daftar / Portal</a>
+                    <button onclick="unlockGuruPage()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs cursor-pointer">Buka Dashboard Guru</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-slate-950 flex items-center justify-center shadow shrink-0">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Portal Khusus Guru</span>
+                    <h1 id="guru-header-title" class="font-heading font-extrabold text-lg sm:text-xl text-white">Portal Guru Bab 3: Modul Ajar Pegangan Guru &amp; Rekap Nilai</h1>
+                    <p id="guru-profile-subtitle" class="text-[11px] text-slate-300">Akun Guru • Asal Sekolah</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+                <button onclick="switchGuruTab('modul')" id="gtab-btn-modul" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer shadow transition">
+                    <i data-lucide="book-marked" class="w-4 h-4"></i> Modul Ajar Pegangan Guru
+                </button>
+                <button onclick="switchGuruTab('rekap')" id="gtab-btn-rekap" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Dashboard Rekap Siswa
+                </button>
+                <a href="siswa.html" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-pink-200 font-bold text-xs flex items-center gap-1.5 transition">
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i> Pratinjau Portal Siswa
+                </a>
+                <button onclick="logoutTeacherSession()" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition">
+                    <i data-lucide="log-out" class="w-4 h-4"></i> Keluar
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+        <!-- TAB 1 PORTAL GURU: MODUL AJAR PEGANGAN GURU (BAB 3: HUKUM NEWTON) -->
+        <section id="guru-tab-modul" class="space-y-8">
+            <!-- SAMPUL MODUL AJAR PEGANGAN GURU -->
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-pastel-900 to-rose-800 text-white p-6 sm:p-10 shadow-xl border border-pastel-400/30">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-semibold text-pink-100">
+                            <i data-lucide="book-marked" class="w-4 h-4 text-amber-300"></i>
+                            <span>PORTAL GURU • MODUL AJAR KURIKULUM MERDEKA FASE F (KEP. BSKAP NO. 046/H/KR/2025)</span>
+                        </div>
+                        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold leading-tight">Modul Ajar Pegangan Guru: Dinamika Gerak &amp; Hukum Newton</h2>
+                        <p class="text-pink-100 text-sm sm:text-base leading-relaxed max-w-2xl">
+                            Dokumen perencanaan dan panduan pelaksanaan pembelajaran untuk <strong>Guru Fisika Kelas XI</strong>. Memuat Informasi Umum, Komponen Inti (CP, TP, IPTP, Pemahaman Bermakna), <strong>Skenario Langkah Pembelajaran Guru–Siswa (Pendahuluan → Sintaks 1–5 PBL → Penutup)</strong>, Rubrik Penilaian Proses, serta <strong>Kunci Jawaban &amp; Pembahasan Lengkap Soal HOTS</strong>.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3 no-print">
+                            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 font-extrabold text-xs sm:text-sm shadow hover:bg-slate-100 transition flex items-center gap-2 cursor-pointer">
+                                <i data-lucide="printer" class="w-4 h-4"></i> Cetak Modul Ajar (PDF)
+                            </button>
+                            <a href="siswa.html" target="_blank" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-2">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> Pratinjau E-Modul &amp; Virtual Lab Siswa
+                            </a>
+                            <button onclick="switchGuruTab('rekap')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-2 cursor-pointer">
+                                <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Lihat Rekap Nilai Siswa →
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4">
+                        <div class="bg-white/95 text-gray-800 rounded-2xl p-5 shadow-lg border border-pastel-200 space-y-2 text-xs">
+                            <p class="font-extrabold text-pastel-700 uppercase border-b border-pastel-100 pb-1.5">Identitas Modul Ajar</p>
+                            <p><strong>Mata Pelajaran:</strong> Fisika (Fase F / Kelas XI)</p>
+                            <p><strong>Bab / Materi:</strong> Bab 3 — Hukum I, II, &amp; III Newton</p>
+                            <p><strong>Alokasi Waktu:</strong> 2 × 45 Menit (90 Menit)</p>
+                            <p><strong>Model &amp; Pendekatan:</strong> Problem Based Learning (PBL) &amp; Deep Learning</p>
+                            <p><strong>Media Terintegrasi:</strong> E-Modul Siswa (<code>siswa.html</code>), Virtual Lab (Menu A1–A3), &amp; E-LKPD</p>
+                            <p><strong>Penyusun:</strong> Erna Wahyu Septianna, S.Pd., Dr. Viyanti, M.Pd., Dr. Fatkhur Rohman, M.Pd.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN I: INFORMASI UMUM & KOMPONEN INTI -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 border-2 border-pastel-200">
+                <div class="border-b border-pastel-100 pb-4">
+                    <span class="px-3 py-1 rounded-full bg-pastel-600 text-white text-xs font-extrabold">BAGIAN I • INFORMASI UMUM &amp; KOMPONEN INTI MODUL AJAR</span>
+                    <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-gray-900 mt-2">Kompetensi Awal, Profil Lulusan, Sarana Prasarana, CP, TP &amp; Pemahaman Bermakna</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                        <p class="font-extrabold text-slate-900 uppercase">1. Kompetensi Awal &amp; Target Siswa</p>
+                        <p class="text-gray-700 leading-relaxed">Peserta didik reguler/tipikal Kelas XI Fase F yang telah menguasai penguraian vektor gaya ($F_x, F_y$) dan kinematika gerak lurus (GLB dan GLBB).</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-pastel-50/70 border border-pastel-200 space-y-1.5">
+                        <p class="font-extrabold text-pastel-900 uppercase">2. Dimensi Profil Lulusan (Deep Learning)</p>
+                        <p class="text-gray-700 leading-relaxed"><strong>Bernalar Kritis</strong> (menganalisis hubungan $\Sigma F, m, a$), <strong>Kreativitas</strong> (merumuskan solusi pemecahan masalah), dan <strong>Kolaborasi</strong> (investigasi &amp; presentasi kelompok).</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-1.5">
+                        <p class="font-extrabold text-sky-900 uppercase">3. Sarana, Prasarana &amp; Perangkat Siswa</p>
+                        <p class="text-gray-700 leading-relaxed">Laptop/Smartphone, proyektor LCD, jaringan internet, <strong>Portal Siswa (E-Modul Pembelajaran, Virtual Lab Menu A1–A3, dan E-LKPD)</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div class="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-extrabold">Pemahaman Bermakna (Big Idea)</span>
+                        <p class="text-xs sm:text-sm text-gray-800 leading-relaxed">
+                            Perubahan keadaan gerak setiap benda di alam—mulai dari penumpang yang terdorong saat bus direm mendadak, percepatan kendaraan bermuatan, hingga melajunya perahu dayung—tunduk pada <strong>Hukum I, II, dan III Newton</strong>. Pemahaman interaksi gaya ini mendasari rekayasa keselamatan transportasi modern.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-700 text-white text-[11px] font-extrabold">Pertanyaan Pemantik Guru (Asesmen Diagnostik Awal)</span>
+                        <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-gray-800">
+                            <li><em>"Bayangkan kalian berdiri di dalam bus yang melaju kencang, lalu bus tiba-tiba mengerem mendadak. Mengapa tubuh kalian cenderung terdorong ke depan?"</em></li>
+                            <li><em>"Mengapa untuk menghasilkan percepatan yang sama, mendorong peti bermassa $30\text{ kg}$ terasa jauh lebih berat dibanding peti $10\text{ kg}$?"</em></li>
+                            <li><em>"Ketika nelayan mengayuh dayung mendorong air ke belakang, gaya apa yang sebenarnya membuat perahu melaju ke depan?"</em></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full bg-pastel-700 text-white text-[11px] font-bold">ATP 3.1 • TP 1 (Fondasi Konseptual) • Pemahaman Fisika</span>
+                        <p class="text-xs sm:text-sm font-bold text-gray-900">Menjelaskan konsep dasar Hukum I, II, dan III Newton serta mengidentifikasi berbagai jenis gaya ($w, N, f_s, f_k, T$) dalam diagram benda bebas.</p>
+                        <p class="text-xs text-gray-600"><strong>IPTP 1.1–1.5:</strong> Syarat Hukum I Newton ($\Sigma F = 0$), massa inersia, Hukum II Newton ($\Sigma F = m \cdot a$), pasangan aksi-reaksi ($F_{12} = -F_{21}$), dan diagram benda bebas.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-sky-200 space-y-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-bold">ATP 3.2 • TP 2 (Analisis Hubungan Variabel) • Pemahaman Fisika</span>
+                        <p class="text-xs sm:text-sm font-bold text-gray-900">Menganalisis hubungan antara resultan gaya, massa benda, dan percepatan berdasarkan Hukum II Newton serta penerapannya.</p>
+                        <p class="text-xs text-gray-600"><strong>IPTP 2.1–2.4:</strong> Identifikasi $\Sigma F, m, a$; analisis $a \propto \Sigma F$ ($m$ tetap); analisis $a \propto 1/m$ ($\Sigma F$ tetap); serta evaluasi keselamatan transportasi.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-emerald-200 space-y-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-bold">ATP 3.3 • TP 3 (Pemecahan Masalah Kuantitatif) • Pemahaman Fisika</span>
+                        <p class="text-xs sm:text-sm font-bold text-gray-900">Menghitung besaran gaya, massa, percepatan, gaya normal, gaya gesek, atau tegangan tali pada sistem satu maupun banyak benda.</p>
+                        <p class="text-xs text-gray-600"><strong>IPTP 3.1–3.4:</strong> Menguraikan komponen gaya bidang datar/miring/katrol, menyusun persamaan dinamika, menghitung secara sistematis, dan menuliskan satuan SI.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-amber-200 space-y-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-700 text-white text-[11px] font-bold">ATP 3.4 • TP 4 (Penyelidikan &amp; Rekayasa Ilmiah) • Keterampilan Proses</span>
+                        <p class="text-xs sm:text-sm font-bold text-gray-900">Merancang, melakukan penyelidikan eksperimental/simulasi virtual, menganalisis data, mengevaluasi, dan mengomunikasikan pembuktian Hukum Newton.</p>
+                        <p class="text-xs text-gray-600"><strong>IPTP 4.1–4.4:</strong> Merumuskan hipotesis, mengendalikan variabel di Virtual Lab, mengolah tabel/grafik $F-a$ dan $m-a$, serta mengomunikasikan &amp; mengevaluasi hasil.</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- BAHAN BACAAN / MATERI AJAR PEGANGAN GURU (LANGSUNG TAMPIL) -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 border-2 border-rose-200">
+                <div class="border-b border-pastel-100 pb-4">
+                    <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">BAHAN AJAR PEGANGAN GURU &amp; KONSEP INTI • ATP 3.1–3.3 (TP 1–TP 3)</span>
+                    <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-gray-900 mt-2">Ringkasan Materi Ajar Hukum I, II, &amp; III Newton serta Glosarium Operasional</h3>
+                    <p class="text-xs text-gray-600 mt-0.5">Sebagai rujukan penguatan konsep guru saat memfasilitasi Sintaks 1–5 PBL di kelas.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-[11px] font-extrabold">1. Hukum Newton I</span>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">Hukum Kelembaman (Inersia)</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2">
+                            <p><strong>Bunyi Hukum I Newton:</strong> <em>"Benda yang diam akan tetap diam, dan benda yang bergerak akan tetap bergerak dengan kecepatan konstan dalam garis lurus, kecuali ada gaya eksternal yang bekerja padanya."</em></p>
+                            <p><strong>Persamaan Matematis:</strong> $$\Sigma F = 0 \implies a = 0$$</p>
+                            <p><strong>Contoh Kontekstual:</strong> Perahu nelayan yang mengapung diam di atas air tenang Teluk Palu tanpa angin/arus akan tetap diam. Sebaliknya, saat kamu duduk di dalam angkot/bus yang melaju konstan lalu tiba-tiba mengerem, tubuhmu cenderung terdorong ke depan karena mempertahankan keadaan geraknya (inersia).</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-extrabold">2. Hukum Newton II</span>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">Hukum Percepatan ($F = m 	imes a$)</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2">
+                            <p><strong>Bunyi Hukum II Newton:</strong> <em>"Percepatan suatu benda berbanding lurus dengan resultan gaya yang bekerja padanya dan berbanding terbalik dengan massanya."</em></p>
+                            <p><strong>Persamaan Matematis:</strong> $$F = m 	imes a \iff a = rac{\Sigma F}{m}$$</p>
+                            <p>Dengan $F$ = gaya ($	ext{Newton, N}$), $m$ = massa ($	ext{kg}$), dan $a$ = percepatan ($	ext{m/s}^2$).<br>
+                            <strong>Contoh Kontekstual:</strong> Nelayan yang mendorong perahu dari pantai dengan gaya lebih besar menghasilkan percepatan lebih besar. Jika perahu penuh muatan ikan (massa $m$ bertambah), diperlukan gaya dorong lebih besar untuk mencapai percepatan yang sama.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">3. Hukum Newton III</span>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">Hukum Aksi-Reaksi ($F_{12} = -F_{21}$)</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2">
+                            <p><strong>Bunyi Hukum III Newton:</strong> <em>"Untuk setiap aksi, selalu ada reaksi yang sama besar tetapi berlawanan arah. Kedua gaya ini bekerja pada benda yang berbeda."</em></p>
+                            <p><strong>Persamaan Matematis:</strong> $$F_{12} = -F_{21}$$</p>
+                            <p><strong>Contoh Kontekstual:</strong> Saat nelayan mengayuh dayung ke belakang (aksi), air memberikan gaya dorong ke depan pada perahu (reaksi). Saat berjalan, kaki mendorong tanah ke belakang (aksi) dan tanah mendorong kaki ke depan (reaksi). Pada roket peluncur satelit, semburan gas panas ke bawah (aksi) menghasilkan gaya dorong ke atas pada roket (reaksi).</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border border-pastel-200 space-y-3 shadow-sm">
+                        <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[11px] font-extrabold">4. Jenis Gaya &amp; Diagram Benda Bebas</span>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-pastel-800">Gaya Berat, Normal, Gesek Statis/Kinetis &amp; Tegangan Tali</h3>
+                        <div class="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2">
+                            <p>• <strong>Gaya Berat ($w = m \cdot g$):</strong> Gaya gravitasi bumi pada benda bermassa $m$, berarah vertikal ke bawah menuju pusat bumi.</p>
+                            <p>• <strong>Gaya Normal ($N$):</strong> Gaya kontak permukaan bidang terhadap benda yang arahnya selalu tegak lurus bidang sentuh (pada bidang datar $N = w = mg$).</p>
+                            <p>• <strong>Gaya Gesek Statis ($f_s \le \mu_s N$) &amp; Kinetis ($f_k = \mu_k N$):</strong> Gaya hambatan sentuh dua permukaan dengan $\mu_s > \mu_k$. Jika gaya dorong $F \le f_{s,	ext{maks}}$, benda tetap diam ($a = 0$).</p>
+                            <p>• <strong>Gaya Tegangan Tali ($T$):</strong> Gaya tarik yang diteruskan melalui tali/kabel menegang.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GLOSARIUM LENGKAP SESUAI MODUL -->
+                <div class="p-5 sm:p-6 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+                    <h3 class="font-heading font-extrabold text-base sm:text-lg text-amber-950">📖 Glosarium Operasional Hukum Newton</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-gray-800">
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Dinamika:</strong> Cabang mekanika klasik yang mempelajari gerak benda dengan meninjau penyebab timbulnya gerak, yakni gaya.</div>
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Gaya (Force):</strong> Besaran vektor berupa tarikan atau dorongan yang menyebabkan perubahan kecepatan, arah, atau bentuk benda (satuan SI: Newton, $	ext{N}$).</div>
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Inersia (Kelembaman):</strong> Kecenderungan alami benda mempertahankan keadaan diam atau gerak lurus beraturannya sampai ada gaya luar yang mengubahnya.</div>
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Massa Inersia ($m$):</strong> Besaran skalar yang menyatakan ukuran kuantitatif kelembaman benda terhadap perubahan gerak (satuan SI: $	ext{kg}$).</div>
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Kesetimbangan Translasi:</strong> Kondisi ketika resultan seluruh gaya pada benda sama dengan nol ($\Sigma F = 0$), sehingga benda diam atau GLB.</div>
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Koefisien Gesekan ($\mu$):</strong> Konstanta tak berdimensi tingkat kekasaran relatif dua permukaan ($\mu_s$ statis dan $\mu_k$ kinetis, dengan $\mu_s > \mu_k$).</div>
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Gaya Aksi-Reaksi:</strong> Pasangan gaya sama besar, berlawanan arah, dan bekerja pada dua benda berbeda sesuai Hukum III Newton.</div>
+                        <div class="p-2.5 rounded-xl bg-white border border-amber-200"><strong>Gaya Sentripetal:</strong> Resultan gaya berarah menuju pusat lintasan melingkar yang membuat benda tetap bergerak melingkar beraturan.</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BAGIAN II: SKENARIO LANGKAH PEMBELAJARAN PEGANGAN GURU (90 MENIT) -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 border-2 border-pastel-300">
+                <div class="border-b border-pastel-100 pb-4">
+                    <span class="px-3 py-1 rounded-full bg-pastel-700 text-white text-xs font-extrabold">BAGIAN II • SKENARIO KEGIATAN PEMBELAJARAN (2 × 45 MENIT)</span>
+                    <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-gray-900 mt-2">Matriks Kegiatan Guru &amp; Peserta Didik (Pendahuluan → Sintaks 1–5 PBL → Penutup)</h3>
+                    <p class="text-xs text-gray-600 mt-0.5">Panduan operasional bagi guru dalam memfasilitasi pembelajaran menggunakan perangkat E-Modul Siswa (<code>siswa.html</code>).</p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 text-white">
+                                <th class="p-3 border border-slate-700 w-44">Tahap &amp; Alokasi Waktu</th>
+                                <th class="p-3 border border-slate-700">Kegiatan Guru (Fasilitator &amp; Pembimbing)</th>
+                                <th class="p-3 border border-slate-700">Kegiatan Siswa (Pada Portal E-Modul Siswa)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-pastel-100">
+                            <tr class="bg-slate-50/70">
+                                <td class="p-3 border border-pastel-200 align-top">
+                                    <span class="px-2 py-0.5 rounded bg-slate-800 text-white font-bold block mb-1">A. Pendahuluan</span>
+                                    <span class="font-bold text-slate-700">Alokasi: 15 Menit</span><br>
+                                    <span class="text-[11px] text-gray-500">Berkesadaran &amp; Bermakna</span>
+                                </td>
+                                <td class="p-3 border border-pastel-200 align-top space-y-1">
+                                    <p>1. Membuka kelas dengan salam, doa, dan mengecek kehadiran siswa.</p>
+                                    <p>2. Mengaitkan materi prasyarat (vektor &amp; GLB/GLBB) dan mengajukan <strong>3 Pertanyaan Pemantik</strong> sebagai asesmen diagnostik awal.</p>
+                                    <p>3. Menyampaikan tujuan pembelajaran (TP 1–TP 4) dan menginstruksikan siswa membuka <strong>Portal Siswa (<code>siswa.html</code>)</strong> serta mengisi identitas.</p>
+                                </td>
+                                <td class="p-3 border border-pastel-200 align-top space-y-1">
+                                    <p>1. Menjawab salam, berdoa, dan merespons pertanyaan pemantik guru.</p>
+                                    <p>2. Membuka E-Modul Siswa, mencermati target belajar, dan mengisi identitas diri/kelompok.</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-pastel-200 align-top">
+                                    <span class="px-2 py-0.5 rounded bg-pastel-600 text-white font-bold block mb-1">B. Inti — Sintaks 1 PBL</span>
+                                    <strong class="text-pastel-900">Orientasi Masalah</strong><br>
+                                    <span class="font-bold text-slate-700">Alokasi: 10 Menit</span><br>
+                                    <span class="text-[11px] font-bold text-pastel-700">ATP 3.2 &amp; 3.4 • IPTP 2.1, 2.4, 4.1</span>
+                                </td>
+                                <td class="p-3 border border-pastel-200 align-top space-y-1">
+                                    <p>1. Menayangkan video &amp; menyajikan <strong>3 Kasus Fenomena</strong> (bus direm mendadak, peti $30\text{ kg}$ vs $10\text{ kg}$, dan mendayung perahu).</p>
+                                    <p>2. Membimbing siswa mengidentifikasi masalah fisika, merumuskan pertanyaan ilmiah, dan menyusun hipotesis sementara.</p>
+                                </td>
+                                <td class="p-3 border border-pastel-200 align-top space-y-1">
+                                    <p>1. Mengamati 3 fenomena/video pada <strong>Tahap 1 E-Modul Siswa</strong>.</p>
+                                    <p>2. Menuliskan 2 identifikasi masalah, rumusan pertanyaan ilmiah, dan hipotesis hubungan $F, m, a$.</p>
+                                </td>
+                            </tr>
+                            <tr class="bg-indigo-50/30">
+                                <td class="p-3 border border-pastel-200 align-top">
+                                    <span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-bold block mb-1">B. Inti — Sintaks 2 PBL</span>
+                                    <strong class="text-indigo-950">Mengorganisasikan Belajar</strong><br>
+                                    <span class="font-bold text-slate-700">Alokasi: 10 Menit</span><br>
+                                    <span class="text-[11px] font-bold text-indigo-700">ATP 3.2 &amp; 3.4 • IPTP 2.2, 2.3, 4.2</span>
+                                </td>
+                                <td class="p-3 border border-pastel-200 align-top space-y-1">
+                                    <p>1. Membagi siswa dalam kelompok heterogen (4–5 orang) dengan pembagian peran jelas (Operator Lab, Pencatat, Analis, Penyaji).</p>
+                                    <p>2. Membimbing kelompok menetapkan <strong>Variabel Bebas, Terikat, dan Kontrol</strong> untuk Kegiatan 2A &amp; 2B.</p>
+                                </td>
+                                <td class="p-3 border border-pastel-200 align-top space-y-1">
+                                    <p>1. Bergabung dengan kelompok dan menyepakati pembagian peran tim.</p>
+                                    <p>2. Melengkapi tabel rancangan variabel penyelidikan pada <strong>Tahap 2 E-Modul Siswa</strong>.</p>
+                                </td>
+                            </tr>
+                            <tr class="bg-sky-50/30">
+                                <td class="p-3 border border-pastel-200 align-top">
+                                    <span class="px-2 py-0.5 rounded bg-sky-600 text-white font-bold block mb-1">B. Inti — Sintaks 3 PBL</span>
+                                    <strong class="text-sky-950">Membimbing Penyelidikan</strong><br>
+                                    <span class="font-bold text-slate-700">Alokasi: 20 Menit</span><br>
+                                    <span class="text-[11px] font-bold text-sky-700">ATP 3.1–3.4 • IPTP 1.1–1.5, 2.2–2.3, 3.1–3.4, 4.3</span>
+                                </td>
+                                <td class="p-3 border border-pastel-200 align-top space-y-1">
+                                    <p>1. Membimbing kelompok menjalankan praktikum <strong>Virtual Lab Menu A1, A2, dan A3</strong> serta perekaman otomatis ke <strong>Tabel 3.1–3.3 E-LKPD</strong>.</p>
+                                    <p>2. Memberikan scaffolding saat siswa menganalisis grafik $a-F$ &amp; $a-m$, menggambar diagram benda bebas, dan menghitung soal kuantitatif peti $20\text{ kg}$.</p>
+                                </td>
+                                <td class="p-3 border border-pastel-200 align-top space-y-1">
+                                    <p>1. Melakukan eksperimen Virtual Lab Menu A1.1, A1.2, A2, dan A3 pada <strong>Tahap 3 E-Modul Siswa</strong>.</p>
+                                    <p>2. Mengisi Tabel 3.1–3.3, membaca kartu konsep inti, menganalisis hubungan variabel, dan memecahkan soal kuantitatif.</p>
+                                </td>
+                            </tr>
+                            <tr class="bg-amber-50/30">
+                                <td class="p-3 border border-pastel-200 align-top">
+                                    <span class="px-2 py-0.5 rounded bg-amber-600 text-white font-bold block mb-1">B. Inti — Sintaks 4 PBL</span>
+                                    <strong class="text-amber-950">Mengembangkan &amp; Menyajikan Hasil</strong><br>
+                                    <span class="font-bold text-slate-700">Alokasi: 10 Menit</span><br>
+                                    <span class="text-[11px] font-bold text-amber-700">ATP 3.4 • IPTP 4.4</span>
+                                </td>
+                                <td class="p-3 border border-pastel-200 align-top space-y-1">
+                                    <p>1. Memfasilitasi presentasi perwakilan kelompok untuk mengomunikasikan pembuktian Hukum I, II, dan III Newton berbasis bukti data.</p>
+                                    <p>2. Memoderatori diskusi tanya jawab kritis antarkelompok.</p>
+                                </td>
+                                <td class="p-3 border border-pastel-200 align-top space-y-1">
+                                    <p>1. Menyusun kesimpulan ilmiah, mengunggah foto diagram benda bebas/grafik pada <strong>Tahap 4</strong>, dan mempresentasikannya.</p>
+                                    <p>2. Mencatat pertanyaan serta tanggapan diskusi kelas.</p>
+                                </td>
+                            </tr>
+                            <tr class="bg-purple-50/30">
+                                <td class="p-3 border border-pastel-200 align-top">
+                                    <span class="px-2 py-0.5 rounded bg-purple-600 text-white font-bold block mb-1">B. Inti — Sintaks 5 PBL</span>
+                                    <strong class="text-purple-950">Analisis &amp; Evaluasi</strong><br>
+                                    <span class="font-bold text-slate-700">Alokasi: 10 Menit</span><br>
+                                    <span class="text-[11px] font-bold text-purple-700">ATP 3.2 &amp; 3.4 • IPTP 2.4, 4.4</span>
+                                </td>
+                                <td class="p-3 border border-pastel-200 align-top space-y-1">
+                                    <p>1. Memberikan penguatan konsep dan meluruskan miskonsepsi (misal: gaya aksi-reaksi bekerja pada dua benda berbeda).</p>
+                                    <p>2. Membimbing evaluasi data simulasi vs teori ($a = \Sigma F/m$) dan refleksi <em>seatbelt</em> serta <em>headrest</em>.</p>
+                                </td>
+                                <td class="p-3 border border-pastel-200 align-top space-y-1">
+                                    <p>1. Memvalidasi hasil eksperimen terhadap teori dan menulis refleksi Deep Learning pada <strong>Tahap 5</strong>.</p>
+                                    <p>2. Mengirimkan seluruh rekaman E-LKPD (Tahap 1–5) ke Dashboard Guru.</p>
+                                </td>
+                            </tr>
+                            <tr class="bg-teal-50/40">
+                                <td class="p-3 border border-pastel-200 align-top">
+                                    <span class="px-2 py-0.5 rounded bg-teal-700 text-white font-bold block mb-1">C. Penutup</span>
+                                    <span class="font-bold text-slate-700">Alokasi: 15 Menit</span><br>
+                                    <span class="text-[11px] text-gray-500">Asesmen Sumatif &amp; Tindak Lanjut</span>
+                                </td>
+                                <td class="p-3 border border-pastel-200 align-top space-y-1">
+                                    <p>1. Memfasilitasi rangkuman pembelajaran dan mengarahkan siswa mengerjakan <strong>Asesmen HOTS (C4–C6)</strong>.</p>
+                                    <p>2. Memantau ketercapaian KKM melalui sistem adaptif <strong>Remedial HOTS (&lt; KKM)</strong> dan <strong>Pengayaan HOTS (&ge; KKM)</strong>, lalu menutup dengan doa.</p>
+                                </td>
+                                <td class="p-3 border border-pastel-200 align-top space-y-1">
+                                    <p>1. Mengerjakan 15 PG HOTS, 10 Isian HOTS, dan 3 Uraian HOTS.</p>
+                                    <p>2. Menyelesaikan modul tindak lanjut Remedial HOTS atau Pengayaan HOTS sesuai hasil skor.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BAGIAN III: RUBRIK PENILAIAN & KUNCI JAWABAN HOTS PEGANGAN GURU -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 border-2 border-emerald-200">
+                <div class="border-b border-emerald-100 pb-4">
+                    <span class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-extrabold">BAGIAN III • RUBRIK PENILAIAN PROSES &amp; KUNCI JAWABAN ASESMEN HOTS (PEGANGAN GURU)</span>
+                    <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-gray-900 mt-2">Pedoman Penskoran Keterampilan PBL &amp; Kunci Jawaban Soal HOTS (C4–C6)</h3>
+                </div>
+
+                <!-- Rubrik Penilaian Proses -->
+                <div class="space-y-2 overflow-x-auto">
+                    <p class="text-xs font-extrabold text-pastel-900 uppercase">1. Rubrik Penilaian Proses Pembelajaran &amp; Keterampilan Ilmiah (Skala 1–4)</p>
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead><tr class="bg-pastel-100 text-pastel-950"><th class="p-2.5 border border-pastel-200">Aspek yang Dinilai</th><th class="p-2.5 border border-pastel-200">Skor 4 (Sangat Baik)</th><th class="p-2.5 border border-pastel-200">Skor 3 (Baik)</th><th class="p-2.5 border border-pastel-200">Skor 2 (Cukup)</th><th class="p-2.5 border border-pastel-200">Skor 1 (Perlu Bimbingan)</th></tr></thead>
+                        <tbody class="bg-white divide-y divide-pastel-100">
+                            <tr><td class="p-2.5 border border-pastel-200 font-bold">Perumusan Masalah &amp; Variabel (Sintaks 1–2)</td><td class="p-2.5 border border-pastel-200">Rumusan masalah tajam, hipotesis logis, serta variabel bebas, terikat, dan kontrol tepat 100%.</td><td class="p-2.5 border border-pastel-200">Rumusan masalah jelas dan sebagian besar variabel ditetapkan tepat.</td><td class="p-2.5 border border-pastel-200">Rumusan masalah kurang spesifik dan hipotesis belum terarah.</td><td class="p-2.5 border border-pastel-200">Belum mampu merumuskan masalah &amp; variabel.</td></tr>
+                            <tr><td class="p-2.5 border border-pastel-200 font-bold">Penyelidikan Virtual Lab &amp; Analisis (Sintaks 3)</td><td class="p-2.5 border border-pastel-200">Seluruh Tabel 3.1–3.3 terisi akurat, grafik dianalisis tepat, diagram benda bebas &amp; satuan SI lengkap.</td><td class="p-2.5 border border-pastel-200">Data tabel lengkap, analisis kuantitatif benar dengan sedikit kekeliruan satuan.</td><td class="p-2.5 border border-pastel-200">Data tabel terisi sebagian dan analisis grafik masih dangkal.</td><td class="p-2.5 border border-pastel-200">Data pengamatan tidak lengkap &amp; belum dianalisis.</td></tr>
+                            <tr><td class="p-2.5 border border-pastel-200 font-bold">Presentasi &amp; Evaluasi Reflektif (Sintaks 4–5)</td><td class="p-2.5 border border-pastel-200">Presentasi sistematis berbasis bukti data, mampu menjawab sanggahan &amp; refleksi Deep Learning mendalam.</td><td class="p-2.5 border border-pastel-200">Presentasi jelas dan kesimpulan sesuai data eksperimen.</td><td class="p-2.5 border border-pastel-200">Presentasi membaca teks tanpa mengelaborasi hubungan variabel.</td><td class="p-2.5 border border-pastel-200">Pasif dalam presentasi dan evaluasi.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Kunci Jawaban Pilihan Ganda HOTS -->
+                <details class="p-4 rounded-2xl bg-pastel-50/60 border border-pastel-200" open>
+                    <summary class="font-heading font-extrabold text-sm text-pastel-900 cursor-pointer">2. Kunci Jawaban Pilihan Ganda HOTS (15 Soal • C4, C5, C6)</summary>
+                    <div class="overflow-x-auto pt-3">
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead><tr class="bg-pastel-100 text-pastel-950"><th class="p-2 border border-pastel-200 w-12 text-center">No</th><th class="p-2 border border-pastel-200">Butir Soal HOTS</th><th class="p-2 border border-pastel-200 w-72">Kunci Jawaban</th></tr></thead>
+                            <tbody class="bg-white divide-y divide-pastel-100"><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">1</td><td class="p-2.5 border border-pastel-200 text-gray-800">1. [C4 - Menganalisis] Sebuah balok bermassa $10\text{ kg}$ diam di atas lantai datar kasar dengan koefisien gesek statis $\mu_s = 0,4$ dan kinetis $\mu_k = 0,25$ ($g = 10\text{ m/s}^2$). Balok ditarik gaya $F = 50\text{ N}$ membentuk sudut $37^\circ$ ke atas terhadap horizontal ($\cos 37^\circ = 0,8; \sin 37^\circ = 0,6$). Besar gaya gesek yang bekerja dan percepatan balok berturut-turut adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-emerald-800 bg-emerald-50/60">A. $17,5\text{ N}$ dan $2,25\text{ m/s}^2$</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">2</td><td class="p-2.5 border border-pastel-200 text-gray-800">2. [C4 - Menganalisis] Dua balok $m_1 = 4\text{ kg}$ dan $m_2 = 6\text{ kg}$ dihubungkan tali ringan melalui katrol licin (pesawat Atwood) dengan $g = 10\text{ m/s}^2$. Besar percepatan sistem dan tegangan tali penghubung berturut-turut adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-emerald-800 bg-emerald-50/60">A. $2\text{ m/s}^2$ dan $48\text{ N}$</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">3</td><td class="p-2.5 border border-pastel-200 text-gray-800">3. [C5 - Mengevaluasi] Seorang penumpang bermassa $60\text{ kg}$ berdiri di atas timbangan badan di dalam lift ($g = 10\text{ m/s}^2$). Ketika lift bergerak ke bawah dengan perlambatan $2\text{ m/s}^2$, evaluasi pembacaan skala timbangan dan keadaan gaya normal penumpang adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-emerald-800 bg-emerald-50/60">A. $720\text{ N}$ (gaya normal lebih besar dari berat karena arah percepatan ke atas)</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">4</td><td class="p-2.5 border border-pastel-200 text-gray-800">4. [C4 - Menganalisis] Tiga balok masing-masing bermassa $m_A = 2\text{ kg}$, $m_B = 3\text{ kg}$, dan $m_C = 5\text{ kg}$ bersentuhan berurutan di atas lantai datar licin. Jika balok A didorong ke kanan dengan gaya mendatar $F = 40\text{ N}$, maka besar gaya kontak antara balok B dan balok C adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-emerald-800 bg-emerald-50/60">A. $20\text{ N}$</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">5</td><td class="p-2.5 border border-pastel-200 text-gray-800">5. [C5 - Mengevaluasi] Sebuah truk bermuatan penuh (over dimension over loading / ODOL) memiliki massa total $3\times$ massa truk kosong dan melaju dengan kelajuan yang sama di jalan menurun. Evaluasi yang paling tepat mengenai gaya pengereman yang dibutuhkan untuk menghentikan truk ODOL pada jarak henti yang sama adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-emerald-800 bg-emerald-50/60">A. Gaya pengereman harus $3\times$ lebih besar karena inersia massa dan energi kinetik meningkat $3\times$ lipat</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">6</td><td class="p-2.5 border border-pastel-200 text-gray-800">6. [C4 - Menganalisis] Balok bermassa $5\text{ kg}$ meluncur turun pada bidang miring kasar dengan sudut kemiringan $37^\circ$ ($\sin 37^\circ = 0,6; \cos 37^\circ = 0,8; g = 10\text{ m/s}^2$). Jika koefisien gesek kinetis bidang $\mu_k = 0,25$, percepatan balok menuruni bidang miring adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-emerald-800 bg-emerald-50/60">A. $4\text{ m/s}^2$</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">7</td><td class="p-2.5 border border-pastel-200 text-gray-800">7. [C5 - Mengevaluasi] Sebuah buku terletak diam di atas meja. Pasangan gaya aksi-reaksi menurut Hukum III Newton yang benar untuk gaya berat bumi pada buku ($\vec{w}$) adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-emerald-800 bg-emerald-50/60">A. Gaya tarik gravitasi buku terhadap pusat bumi yang arahnya ke atas</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">8</td><td class="p-2.5 border border-pastel-200 text-gray-800">8. [C4 - Menganalisis] Sebuah mobil bermassa $1.200\text{ kg}$ menikung pada tikungan datar berjari-jari $40\text{ m}$ dengan koefisien gesek statis maksimum antara ban dan aspal $\mu_s = 0,4$ ($g = 10\text{ m/s}^2$). Kelajuan maksimum aman agar mobil tidak tergelincir keluar tikungan adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-emerald-800 bg-emerald-50/60">A. $4\sqrt{10}\text{ m/s}$ ($\approx 12,65\text{ m/s}$)</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">9</td><td class="p-2.5 border border-pastel-200 text-gray-800">9. [C4 - Menganalisis] Benda bermassa $8\text{ kg}$ diam di atas lantai kasar ($\mu_s = 0,5; \mu_k = 0,3; g = 10\text{ m/s}^2$). Jika benda ditarik gaya mendatar $F = 35\text{ N}$, keadaan gerak dan besar gaya gesek yang bekerja pada benda adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-emerald-800 bg-emerald-50/60">A. Benda tetap diam dengan gaya gesek statis $35\text{ N}$</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">10</td><td class="p-2.5 border border-pastel-200 text-gray-800">10. [C4 - Menganalisis] Balok A ($4\text{ kg}$) terletak di atas meja datar licin dihubungkan tali melalui katrol licin ke beban B ($1\text{ kg}$) yang menggantung vertikal ($g = 10\text{ m/s}^2$). Besar percepatan sistem dan tegangan tali adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-emerald-800 bg-emerald-50/60">A. $2\text{ m/s}^2$ dan $8\text{ N}$</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">11</td><td class="p-2.5 border border-pastel-200 text-gray-800">11. [C5 - Mengevaluasi] Pada eksperimen kelembaman gelas di atas selembar kertas, kertas yang disentak cepat ($22\text{ m/s}$) membuat gelas tetap diam, sedangkan tarikan pelan ($4\text{ m/s}$) membuat gelas ikut bergeser. Analisis impuls-dinamika yang paling tepat menjelaskan fenomena ini adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-emerald-800 bg-emerald-50/60">A. Sentakan cepat membuat selang waktu kerja gaya gesek kinetis ($\Delta t$) sangat singkat sehingga perubahan momentum $\Delta p = f_k \Delta t$ hampir nol</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">12</td><td class="p-2.5 border border-pastel-200 text-gray-800">12. [C4 - Menganalisis] Sebuah benda bermassa $2\text{ kg}$ digantung menggunakan dua utas tali simetris yang masing-masing membentuk sudut $30^\circ$ terhadap langit-langit horizontal ($g = 10\text{ m/s}^2$). Besar tegangan pada masing-masing tali adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-emerald-800 bg-emerald-50/60">A. $20\text{ N}$</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">13</td><td class="p-2.5 border border-pastel-200 text-gray-800">13. [C4 - Menganalisis] Grafik gaya terhadap percepatan ($F-a$) dari dua benda P dan Q menunjukkan garis lurus melalui titik asal dengan kemiringan garis P lebih curam daripada Q. Kesimpulan yang benar mengenai kedua benda tersebut adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-emerald-800 bg-emerald-50/60">A. Massa inersia benda P lebih besar daripada massa inersia benda Q</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">14</td><td class="p-2.5 border border-pastel-200 text-gray-800">14. [C6 - Mencipta] Seorang insinyur keselamatan kendaraan merancang sistem sandaran kepala (headrest) dan sabuk pengaman (seatbelt). Kombinasi analisis Hukum Newton yang menjadi dasar perancangan kedua komponen tersebut secara berurutan adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-emerald-800 bg-emerald-50/60">A. Headrest mencegah cedera leher akibat inersia kepala saat ditabrak dari belakang; seatbelt memberi gaya hambat luar saat tabrakan depan</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">15</td><td class="p-2.5 border border-pastel-200 text-gray-800">15. [C4 - Menganalisis] Sebuah peti bermassa $20\text{ kg}$ ditarik mendatar di atas lantai kasar ($\mu_s = 0,4; \mu_k = 0,25; g = 10\text{ m/s}^2$) dengan gaya $F = 110\text{ N}$. Jika di tengah jalan diletakkan beban tambahan $10\text{ kg}$ di atas peti tanpa mengubah gaya tarik $110\text{ N}$, perubahan percepatan peti adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-emerald-800 bg-emerald-50/60">A. Berkurang dari $3,0\text{ m/s}^2$ menjadi $1,17\text{ m/s}^2$</td></tr></tbody>
+                        </table>
+                    </div>
+                </details>
+
+                <!-- Kunci Jawaban Isian Singkat HOTS -->
+                <details class="p-4 rounded-2xl bg-sky-50/60 border border-sky-200">
+                    <summary class="font-heading font-extrabold text-sm text-sky-950 cursor-pointer">3. Kunci Jawaban Isian Singkat HOTS (10 Soal • C4 &amp; C5)</summary>
+                    <div class="overflow-x-auto pt-3">
+                        <table class="w-full text-xs text-left border-collapse">
+                            <thead><tr class="bg-sky-100 text-sky-950"><th class="p-2 border border-sky-200 w-12 text-center">No</th><th class="p-2 border border-sky-200">Butir Soal Isian HOTS</th><th class="p-2 border border-sky-200 w-56">Kunci Jawaban</th></tr></thead>
+                            <tbody class="bg-white divide-y divide-sky-100"><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">1</td><td class="p-2.5 border border-pastel-200 text-gray-800">1. [C4] Balok $10\text{ kg}$ di lantai datar ($\mu_s = 0,5; g = 10\text{ m/s}^2$) ditarik gaya mendatar $42\text{ N}$. Besar gaya gesek yang bekerja adalah .... N.</td><td class="p-2.5 border border-pastel-200 font-extrabold text-sky-900 bg-sky-50/60">42</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">2</td><td class="p-2.5 border border-pastel-200 text-gray-800">2. [C4] Pada grafik $F-a$, jika gaya $30\text{ N}$ menghasilkan percepatan $2,5\text{ m/s}^2$ pada bidang licin, maka massa inersia benda adalah .... kg.</td><td class="p-2.5 border border-pastel-200 font-extrabold text-sky-900 bg-sky-50/60">12</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">3</td><td class="p-2.5 border border-pastel-200 text-gray-800">3. [C5] Penumpang $50\text{ kg}$ berada dalam lift yang turun dipercepat $2\text{ m/s}^2$ ($g = 10\text{ m/s}^2$). Gaya normal lantai lift pada penumpang adalah .... N.</td><td class="p-2.5 border border-pastel-200 font-extrabold text-sky-900 bg-sky-50/60">400</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">4</td><td class="p-2.5 border border-pastel-200 text-gray-800">4. [C4] Dua benda $m_1 = 40\text{ kg}$ dan $m_2 = 80\text{ kg}$ saling bertolak dengan gaya aksi-reaksi $160\text{ N}$. Perbandingan percepatan $a_1 : a_2$ adalah ....</td><td class="p-2.5 border border-pastel-200 font-extrabold text-sky-900 bg-sky-50/60">2 : 1</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">5</td><td class="p-2.5 border border-pastel-200 text-gray-800">5. [C4] Balok $4\text{ kg}$ ditarik gaya $25\text{ N}$ membentuk sudut $37^\circ$ ke atas ($\sin 37^\circ = 0,6; g = 10\text{ m/s}^2$). Besar gaya normal lantai adalah .... N.</td><td class="p-2.5 border border-pastel-200 font-extrabold text-sky-900 bg-sky-50/60">25</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">6</td><td class="p-2.5 border border-pastel-200 text-gray-800">6. [C4] Pesawat Atwood memiliki beban $3\text{ kg}$ dan $7\text{ kg}$ ($g = 10\text{ m/s}^2$). Percepatan sistemnya adalah .... m/s².</td><td class="p-2.5 border border-pastel-200 font-extrabold text-sky-900 bg-sky-50/60">4</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">7</td><td class="p-2.5 border border-pastel-200 text-gray-800">7. [C5] Jika koefisien gesek statis $\mu_s = 0,4$ dan kinetis $\mu_k = 0,25$ pada benda $10\text{ kg}$ ($g = 10\text{ m/s}^2$), gaya gesek saat benda bergerak adalah .... N.</td><td class="p-2.5 border border-pastel-200 font-extrabold text-sky-900 bg-sky-50/60">25</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">8</td><td class="p-2.5 border border-pastel-200 text-gray-800">8. [C4] Tiga balok $1\text{ kg}, 2\text{ kg}, 3\text{ kg}$ ditarik tali mendatar $24\text{ N}$ di lantai licin. Percepatan sistem adalah .... m/s².</td><td class="p-2.5 border border-pastel-200 font-extrabold text-sky-900 bg-sky-50/60">4</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">9</td><td class="p-2.5 border border-pastel-200 text-gray-800">9. [C5] Syarat pasangan gaya aksi-reaksi Hukum III Newton bekerja pada .... benda yang berbeda (jumlah).</td><td class="p-2.5 border border-pastel-200 font-extrabold text-sky-900 bg-sky-50/60">2</td></tr><tr class="hover:bg-pastel-50/60"><td class="p-2.5 border border-pastel-200 font-bold text-center">10</td><td class="p-2.5 border border-pastel-200 text-gray-800">10. [C4] Mobil $1000\text{ kg}$ melambat dari $20\text{ m/s}$ menjadi diam dalam $5\text{ s}$. Besar resultan gaya pengeremannya adalah .... N.</td><td class="p-2.5 border border-pastel-200 font-extrabold text-sky-900 bg-sky-50/60">4000</td></tr></tbody>
+                        </table>
+                    </div>
+                </details>
+
+                <!-- Kunci Jawaban Uraian HOTS + Remedial & Pengayaan -->
+                <details class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+                    <summary class="font-heading font-extrabold text-sm text-emerald-950 cursor-pointer">4. Pedoman Penskoran Uraian HOTS (3 Soal), Remedial HOTS &amp; Pengayaan HOTS</summary>
+                    <div class="space-y-3 pt-3">
+    <div class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-2">
+        <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-xs font-extrabold">Soal Uraian HOTS 1 [C4 - Menganalisis Diagram Benda Bebas Gaya Miring]</span>
+        <p class="text-xs sm:text-sm font-semibold text-gray-900">Sebuah peti bermassa $10\text{ kg}$ ditarik di atas lantai datar kasar ($\mu_s = 0,4; \mu_k = 0,25; g = 10\text{ m/s}^2$) dengan gaya $F = 50\text{ N}$ yang membentuk sudut $37^\circ$ ke atas terhadap bidang mendatar ($\cos 37^\circ = 0,8; \sin 37^\circ = 0,6$). Uraikan seluruh gaya pada diagram benda bebas, lalu hitung: (a) gaya normal $N$, (b) gaya gesek statis maksimum $f_{s,\text{maks}}$ dan gaya gesek kinetis $f_k$, serta (c) percepatan gerak peti $a$!</p>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950">
+            <strong class="text-emerald-800 block mb-1">💡 Pedoman Penskoran &amp; Kunci Penyelesaian:</strong>
+            (a) $\Sigma F_y = 0 \implies N + F\sin 37^\circ - w = 0 \implies N = 100 - 50(0,6) = \mathbf{70\text{ N}}$.<br>(b) $f_{s,\text{maks}} = 0,4 \times 70 = \mathbf{28\text{ N}}$; karena $F_x = 50(0,8) = 40\text{ N} > 28\text{ N}$, peti bergerak dengan $f_k = 0,25 \times 70 = \mathbf{17,5\text{ N}}$.<br>(c) $a = \frac{F_x - f_k}{m} = \frac{40 - 17,5}{10} = \mathbf{2,25\text{ m/s}^2}$.
+        </div>
+    </div>
+    <div class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-2">
+        <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-xs font-extrabold">Soal Uraian HOTS 2 [C5 - Mengevaluasi Sistem Katrol & Bidang Miring]</span>
+        <p class="text-xs sm:text-sm font-semibold text-gray-900">Balok A bermassa $6\text{ kg}$ berada di atas bidang miring kasar ($\theta = 37^\circ, \mu_k = 0,25$) dihubungkan tali ringan melalui katrol licin ke beban B bermassa $4\text{ kg}$ yang menggantung vertikal ($\sin 37^\circ = 0,6; \cos 37^\circ = 0,8; g = 10\text{ m/s}^2$). Tentukan arah gerak sistem, hitung percepatan sistem, dan tentukan besar tegangan tali penghubung!</p>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950">
+            <strong class="text-emerald-800 block mb-1">💡 Pedoman Penskoran &amp; Kunci Penyelesaian:</strong>
+            Komponen berat A sejajar bidang miring: $w_A\sin 37^\circ = 60(0,6) = 36\text{ N}$; berat B: $w_B = 40\text{ N}$.<br>Gaya normal $N_A = 60(0,8) = 48\text{ N} \implies f_k = 0,25(48) = 12\text{ N}$.<br>Karena $w_B = 40\text{ N} < (36 + 12) = 48\text{ N}$ dan $w_A\sin 37^\circ = 36\text{ N} < (40 + 12) = 52\text{ N}$, maka sistem <strong>diam setimbang ($a = 0\text{ m/s}^2$)</strong> dan tegangan tali $T = w_B = \mathbf{40\text{ N}}$.
+        </div>
+    </div>
+    <div class="p-4 rounded-2xl bg-white border border-pastel-200 space-y-2">
+        <span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-xs font-extrabold">Soal Uraian HOTS 3 [C6 - Merancang & Mengevaluasi Keselamatan Dinamika]</span>
+        <p class="text-xs sm:text-sm font-semibold text-gray-900">Sebuah mobil bermassa $1.500\text{ kg}$ melaju dengan kelajuan $20\text{ m/s}$ pada jalan basah dengan koefisien gesek kinetis pengereman $\mu_k = 0,4$ ($g = 10\text{ m/s}^2$). Jika di depan terdapat rintangan berjarak $55\text{ m}$ dan waktu reaksi pengemudi $0,5\text{ s}$, evaluasilah apakah mobil dapat berhenti sebelum menabrak, dan hitung gaya pengereman minimum yang diperlukan jika waktu reaksi meningkat menjadi $1,0\text{ s}$!</p>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950">
+            <strong class="text-emerald-800 block mb-1">💡 Pedoman Penskoran &amp; Kunci Penyelesaian:</strong>
+            Jarak reaksi ($0,5\text{ s}$): $s_1 = 20 \times 0,5 = 10\text{ m}$.<br>Perlambatan rem: $a = \mu_k g = 0,4 \times 10 = 4\text{ m/s}^2 \implies s_2 = \frac{20^2}{2(4)} = 50\text{ m}$.<br>Total jarak henti $= 10 + 50 = 60\text{ m} > 55\text{ m}$ (mobil menabrak jika reaksi $0,5\text{ s}$).<br>Jika reaksi $1,0\text{ s}$ ($s_1 = 20\text{ m}$), sisa jarak rem $s_2 = 35\text{ m} \implies a = \frac{400}{70} \approx 5,71\text{ m/s}^2 \implies F_{\text{rem}} = 1500 \times 5,71 = \mathbf{8.571,4\text{ N}}$.
+        </div>
+    </div>
+                        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs space-y-1">
+                            <p class="font-extrabold text-rose-900">🔁 Kunci Modul Remedial HOTS (&lt; KKM):</p>
+                            <p><strong>1.</strong> $N = F = 100\text{ N}$ keluar dinding; $f_{s,\text{maks}} = 0,5(100) = 50\text{ N} > w = 40\text{ N} \implies$ balok tetap diam ($f_s = 40\text{ N}$).</p>
+                            <p><strong>2.</strong> $a = \frac{(7-3)(10)}{10} = 4\text{ m/s}^2$; $T = 3(10+4) = 42\text{ N}$ ($w_1 < T < w_2$).</p>
+                            <p><strong>3.</strong> Naik dipercepat: $N_1 = 50(12) = 600\text{ N}$; turun dipercepat: $N_2 = 50(8) = 400\text{ N}$ (perbandingan $3:2$).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-100/70 border border-emerald-300 text-xs space-y-1">
+                            <p class="font-extrabold text-emerald-950">🚀 Kunci Modul Pengayaan HOTS (&ge; KKM):</p>
+                            <p><strong>Skenario A (Mendorong miring ke bawah $37^\circ$):</strong> $N_A = 100 + 30 = 130\text{ N} \implies f_{s,\text{maks}} = 65\text{ N} > F_x = 40\text{ N} \implies$ peti tetap diam ($a = 0\text{ m/s}^2$).</p>
+                            <p><strong>Skenario B (Menarik miring ke atas $37^\circ$):</strong> $N_B = 100 - 30 = 70\text{ N} \implies f_{s,\text{maks}} = 35\text{ N} < F_x = 40\text{ N} \implies$ peti bergerak dipercepat dengan $f_k = 17,5\text{ N}$ dan $a = \frac{40 - 17,5}{10} = \mathbf{2,25\text{ m/s}^2}$.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <div id="guru-tab-rekap" class="hidden space-y-6">
+        <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-pastel-100 pb-5">
+                <div>
+                    <h2 class="font-heading font-extrabold text-2xl text-gray-900">Rekapitulasi Hasil Belajar, Analisis Keterampilan &amp; Nilai HOTS Siswa (Bab 3: Hukum Newton)</h2>
+                    <p class="text-xs sm:text-sm text-gray-600">Atur nilai KKM untuk menentukan status Tuntas/Pengayaan (&ge; KKM) atau Remedial (&lt; KKM), impor file JSON siswa, atau unduh rekap CSV.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-pastel-50 border border-pastel-200 text-xs font-bold">
+                        <label for="kkm-setting-input">KKM:</label>
+                        <input type="number" id="kkm-setting-input" min="0" max="100" value="75" onchange="updateKKMSetting(this.value)" class="w-14 px-2 py-0.5 rounded border border-pastel-300 bg-white text-center font-extrabold text-pastel-700">
+                    </div>
+                    <label class="px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow flex items-center gap-1.5 cursor-pointer transition">
+                        <i data-lucide="upload" class="w-4 h-4"></i> Impor File Siswa (.JSON)
+                        <input type="file" id="import-json-input" accept=".json" multiple onchange="importStudentFiles(event)" class="hidden">
+                    </label>
+                    <button onclick="exportTeacherCSV()" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow flex items-center gap-1.5 cursor-pointer transition">
+                        <i data-lucide="download" class="w-4 h-4"></i> Unduh Excel (.CSV)
+                    </button>
+                    <button onclick="changeTeacherPasswordPrompt()" class="px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs border border-amber-300 flex items-center gap-1.5 cursor-pointer transition">
+                        <i data-lucide="key-round" class="w-4 h-4"></i> Ganti Password
+                    </button>
+                    <button onclick="toggleWebhookSetup()" class="px-3.5 py-2.5 rounded-xl bg-pastel-100 hover:bg-pastel-200 text-pastel-800 font-bold text-xs border border-pastel-300 flex items-center gap-1.5 cursor-pointer transition">
+                        <i data-lucide="cloud" class="w-4 h-4"></i> Sync Sheets
+                    </button>
+                    <button onclick="clearAllSubmissions()" class="px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs border border-rose-200 cursor-pointer transition" title="Bersihkan data lokal">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="webhook-setup-box" class="hidden p-5 rounded-2xl bg-sky-50/80 border border-sky-200 space-y-3 text-xs">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-heading font-bold text-sm text-sky-950">Integrasi Online Real-Time ke Google Sheets (Opsional)</h3>
+                    <button onclick="toggleWebhookSetup()" class="text-sky-700 font-bold cursor-pointer">Tutup ✕</button>
+                </div>
+                <pre class="p-3 rounded-xl bg-slate-900 text-emerald-300 overflow-x-auto text-[11px] leading-relaxed">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Waktu Kirim", "Bab", "Nama Siswa", "Kelas", "Absen", "Kelompok", "Jenis", "Skor Kuis", "Status KKM", "Ringkasan LKPD &amp; Jawaban"]);
+  }
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.timestamp || new Date().toLocaleString("id-ID"),
+    data.bab || "-", data.nama || "-", data.kelas || "-", data.absen || "-",
+    data.kelompok || "-", data.jenis || "-", data.skor !== undefined ? data.skor : "-",
+    data.status_kkm || "-", data.ringkasan || "-"
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({status: "success"})).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="url" id="webhook-url-input" placeholder="https://script.google.com/macros/s/..../exec" class="flex-1 px-3.5 py-2 rounded-xl border border-sky-300 bg-white text-xs">
+                    <button onclick="saveWebhookUrl()" class="px-4 py-2 rounded-xl bg-sky-600 text-white font-bold text-xs cursor-pointer">Simpan URL</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <div class="p-4 rounded-2xl bg-pastel-50 border border-pastel-200">
+                    <span class="text-[10px] font-bold text-gray-500 uppercase">Total Kiriman</span>
+                    <p id="stat-total" class="font-heading font-extrabold text-2xl text-pastel-700 mt-0.5">0</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                    <span class="text-[10px] font-bold text-gray-500 uppercase">Tuntas / Pengayaan</span>
+                    <p id="stat-pass" class="font-heading font-extrabold text-2xl text-emerald-700 mt-0.5">0</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                    <span class="text-[10px] font-bold text-gray-500 uppercase">Perlu Remedial</span>
+                    <p id="stat-remedial" class="font-heading font-extrabold text-2xl text-rose-700 mt-0.5">0</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+                    <span class="text-[10px] font-bold text-gray-500 uppercase">Rata-Rata Kuis</span>
+                    <p id="stat-avg" class="font-heading font-extrabold text-2xl text-sky-700 mt-0.5">0</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 col-span-2 sm:col-span-1">
+                    <label class="text-[10px] font-bold text-gray-500 uppercase block mb-1">Filter Siswa / Bab</label>
+                    <input type="text" id="filter-rekap" oninput="renderTeacherTable()" placeholder="Cari nama / bab..." class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs">
+                </div>
+            </div>
+
+            
+            <details class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs space-y-3">
+                <summary class="font-heading font-bold text-sm text-amber-950 cursor-pointer flex items-center justify-between">
+                    <span>📚 Rujukan Indikator Keterampilan Berdasarkan Literatur &amp; Jurnal Pendidikan (Klik untuk Lihat/Tutup)</span>
+                    <span class="text-[11px] font-semibold text-amber-800">Ennis (1996) • Torrance (1974) • Polya (1973) • OECD PISA</span>
+                </summary>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-amber-200">
+                    <div class="p-3 rounded-xl bg-white border border-amber-200 space-y-1">
+                        <p class="font-extrabold text-amber-950">1. Berpikir Kritis — Robert H. Ennis (1985; 1996; 2011)</p>
+                        <ul class="list-disc pl-4 text-[11px] text-gray-700 space-y-0.5">
+                            <li><strong>Elementary Clarification (Penjelasan Sederhana):</strong> Memfokuskan pertanyaan/rumusan masalah &amp; menganalisis argumen.</li>
+                            <li><strong>Basic Support (Membangun Keterampilan Dasar):</strong> Mempertimbangkan kredibilitas sumber &amp; hasil observasi/data percobaan.</li>
+                            <li><strong>Inference (Menyimpulkan):</strong> Membuat deduksi, induksi, serta menarik kesimpulan.</li>
+                            <li><strong>Advanced Clarification (Penjelasan Lebih Lanjut):</strong> Mendefinisikan istilah &amp; mengidentifikasi asumsi fisis.</li>
+                            <li><strong>Strategies and Tactics (Mengatur Strategi &amp; Taktik):</strong> Menentukan suatu tindakan/solusi pemecahan masalah.</li>
+                        </ul>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white border border-pink-200 space-y-1">
+                        <p class="font-extrabold text-pink-950">2. Berpikir Kreatif — E. Paul Torrance (1974) / TTCT</p>
+                        <ul class="list-disc pl-4 text-[11px] text-gray-700 space-y-0.5">
+                            <li><strong>Fluency (Kelancaran):</strong> Kemampuan menghasilkan banyak gagasan, alternatif cara, atau variasi solusi.</li>
+                            <li><strong>Flexibility (Keluwesan):</strong> Kemampuan menghasilkan gagasan dari sudut pandang atau pendekatan yang beragam.</li>
+                            <li><strong>Originality (Kebaruan):</strong> Kemampuan menghasilkan ide, desain prototipe, atau rancangan yang relatif baru/khas.</li>
+                            <li><strong>Elaboration (Keterperincian):</strong> Kemampuan mengembangkan dan memerinci gagasan, komponen, atau alasan secara detail.</li>
+                        </ul>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white border border-emerald-200 space-y-1">
+                        <p class="font-extrabold text-emerald-950">3. Pemecahan Masalah — George Polya (1973)</p>
+                        <ul class="list-disc pl-4 text-[11px] text-gray-700 space-y-0.5">
+                            <li><strong>Understanding the Problem (Memahami Masalah):</strong> Mengidentifikasi besaran yang diketahui, ditanyakan, dan syarat masalah.</li>
+                            <li><strong>Devising a Plan (Merencanakan Penyelesaian):</strong> Menghubungkan besaran dan memilih persamaan/prosedur penyelesaian.</li>
+                            <li><strong>Carrying Out the Plan (Melaksanakan Rencana):</strong> Melaksanakan perhitungan kuantitatif atau pengujian langkah demi langkah.</li>
+                            <li><strong>Looking Back (Memeriksa Kembali):</strong> Mengecek kembali ketepatan hasil terhadap teori dan menarik kesimpulan.</li>
+                        </ul>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white border border-sky-200 space-y-1">
+                        <p class="font-extrabold text-sky-950">4. Literasi Sains — OECD PISA Science Framework (2018/2025)</p>
+                        <ul class="list-disc pl-4 text-[11px] text-gray-700 space-y-0.5">
+                            <li><strong>Explain Phenomena Scientifically:</strong> Menjelaskan fenomena alam dan teknologi menggunakan pengetahuan ilmiah.</li>
+                            <li><strong>Evaluate and Design Scientific Enquiry:</strong> Merumuskan hipotesis, mengidentifikasi variabel, dan merancang penyelidikan ilmiah.</li>
+                            <li><strong>Interpret Data and Evidence Scientifically:</strong> Menafsirkan data kuantitatif/grafik dan menarik kesimpulan berbasis bukti.</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                    <thead>
+                        <tr class="bg-pastel-100 text-pastel-950">
+                            <th class="p-3 border border-pastel-200 rounded-tl-xl">Waktu</th>
+                            <th class="p-3 border border-pastel-200">Nama Siswa</th>
+                            <th class="p-3 border border-pastel-200">Kelas / Absen</th>
+                            <th class="p-3 border border-pastel-200">Bab Materi</th>
+                            <th class="p-3 border border-pastel-200">Jenis</th>
+                            <th class="p-3 border border-pastel-200">Keterampilan Terdeteksi</th>
+                            <th class="p-3 border border-pastel-200">Skor</th>
+                            <th class="p-3 border border-pastel-200">Status KKM</th>
+                            <th class="p-3 border border-pastel-200 rounded-tr-xl">Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacher-rekap-tbody" class="bg-white divide-y divide-pastel-100 text-xs"></tbody>
+                </table>
+            </div>
+        </section>
+        </div>
+    </main>
+
+    <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 border-2 border-pastel-200 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-pastel-100 pb-3">
+                <h3 id="detail-modal-title" class="font-heading font-bold text-lg text-gray-900">Detail Hasil Pekerjaan Siswa</h3>
+                <button onclick="document.getElementById('detail-modal').classList.add('hidden')" class="text-gray-400 hover:text-gray-700 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="detail-modal-body" class="space-y-3 text-xs sm:text-sm text-gray-700 whitespace-pre-wrap"></div>
+        </div>
+    </div>
+
+    <footer class="bg-white border-t border-pastel-200 py-5 mt-12">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500">
+            <div>
+                <p class="font-semibold text-gray-700">Portal Khusus Guru — E-Modul Fisika Kelas XI SMA (Kurikulum Merdeka)</p>
+                <p class="font-bold text-gray-800 mt-1">Dikembangkan oleh: Erna Wahyu Septianna • © 2026</p>
+            </div>
+            <p>Program Studi Pendidikan Fisika • Universitas Lampung</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        const STORAGE_KEY_SUBMISSIONS = 'emodul_fisika_xi_submissions';
+        const STORAGE_KEY_WEBHOOK = 'emodul_fisika_xi_webhook_url';
+        const STORAGE_KEY_KKM = 'emodul_fisika_xi_kkm';
+        const STORAGE_KEY_TEACHER_ACCOUNTS = 'emodul_fisika_xi_teacher_accounts';
+        const STORAGE_KEY_ACTIVE_TEACHER = 'emodul_fisika_xi_active_teacher';
+        const STORAGE_KEY_ROLE_SESSION = 'emodul_fisika_xi_role_session';
+
+        function showToast(msg, type='info') {
+            const c = document.getElementById('toast-container'), t = document.createElement('div');
+            let bg = 'bg-slate-800';
+            if (type === 'success') bg = 'bg-emerald-600';
+            else if (type === 'error') bg = 'bg-rose-600';
+            t.className = `px-4 py-3 rounded-2xl shadow-lg text-xs font-semibold text-white ${bg}`;
+            t.textContent = msg; c.appendChild(t); setTimeout(() => t.remove(), 3000);
+        }
+
+        function getTeacherAccounts() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(STORAGE_KEY_TEACHER_ACCOUNTS));
+                if (Array.isArray(raw) && raw.length > 0) return raw;
+            } catch (e) {}
+            return [{ nama: 'Guru Fisika (Demo)', sekolah: 'SMA Negeri Contoh', email: 'guru@sekolah.sch.id', password: '123456' }];
+        }
+
+        function getActiveTeacher() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY_ACTIVE_TEACHER)) || null; }
+            catch (e) { return null; }
+        }
+
+        function renderTeacherProfileBanner() {
+            const t = getActiveTeacher();
+            const sub = document.getElementById('guru-profile-subtitle');
+            if (sub) {
+                if (t && t.nama) {
+                    sub.textContent = `${t.nama} • Asal Sekolah: ${t.sekolah || '-'} • Email: ${t.email || '-'}`;
+                } else {
+                    sub.textContent = 'Akun Guru Terverifikasi';
+                }
+            }
+        }
+
+        function unlockGuruPage() {
+            const email = document.getElementById('guru-unlock-email').value.trim().toLowerCase();
+            const pass = document.getElementById('guru-unlock-pass').value;
+            const errEl = document.getElementById('guru-unlock-err');
+            const accounts = getTeacherAccounts();
+            const found = accounts.find(a => a.email.toLowerCase() === email && a.password === pass);
+            if (found) {
+                localStorage.setItem(STORAGE_KEY_ACTIVE_TEACHER, JSON.stringify(found));
+                sessionStorage.setItem(STORAGE_KEY_ROLE_SESSION, 'guru_verified');
+                document.getElementById('guru-lock-screen').classList.add('hidden');
+                renderTeacherProfileBanner();
+                renderTeacherTable();
+                showToast(`Selamat datang, ${found.nama}!`, 'success');
+            } else {
+                errEl.classList.remove('hidden');
+                errEl.textContent = '❌ Email atau password salah!';
+            }
+        }
+
+        function changeTeacherPasswordPrompt() {
+            const active = getActiveTeacher();
+            const newPass = prompt('Masukkan password baru yang Anda inginkan (minimal 6 karakter):');
+            if (!newPass) return;
+            const clean = newPass.trim();
+            if (clean.length < 6) { showToast('Password minimal 6 karakter!', 'error'); return; }
+            const accounts = getTeacherAccounts();
+            if (active && active.email) {
+                const updated = accounts.map(a => a.email.toLowerCase() === active.email.toLowerCase() ? { ...a, password: clean } : a);
+                localStorage.setItem(STORAGE_KEY_TEACHER_ACCOUNTS, JSON.stringify(updated));
+                localStorage.setItem(STORAGE_KEY_ACTIVE_TEACHER, JSON.stringify({ ...active, password: clean }));
+            }
+            showToast('Password akun guru berhasil diperbarui!', 'success');
+        }
+
+        function logoutTeacherSession() {
+            sessionStorage.removeItem(STORAGE_KEY_ROLE_SESSION);
+            window.location.href = 'index.html';
+        }
+
+        function getKKM() {
+            const v = parseInt(localStorage.getItem(STORAGE_KEY_KKM), 10);
+            return (!isNaN(v) && v >= 0 && v <= 100) ? v : 75;
+        }
+        function updateKKMSetting(val) {
+            const v = Math.max(0, Math.min(100, parseInt(val, 10) || 75));
+            localStorage.setItem(STORAGE_KEY_KKM, String(v));
+            document.getElementById('kkm-setting-input').value = v;
+            renderTeacherTable();
+            showToast(`KKM diperbarui menjadi ${v}.`, 'info');
+        }
+        function getAllSubmissions() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY_SUBMISSIONS)) || []; }
+            catch (e) { return []; }
+        }
+        function toggleWebhookSetup() {
+            document.getElementById('webhook-setup-box').classList.toggle('hidden');
+            document.getElementById('webhook-url-input').value = localStorage.getItem(STORAGE_KEY_WEBHOOK) || '';
+        }
+        function saveWebhookUrl() {
+            localStorage.setItem(STORAGE_KEY_WEBHOOK, document.getElementById('webhook-url-input').value.trim());
+            showToast('URL Google Sheets tersimpan!', 'success');
+        }
+        function importStudentFiles(event) {
+            const files = event.target.files;
+            if (!files || !files.length) return;
+            const current = getAllSubmissions();
+            let count = 0;
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const parsed = JSON.parse(e.target.result);
+                        const arr = Array.isArray(parsed) ? parsed : [parsed];
+                        arr.forEach(item => { if (item && item.nama && item.bab) { current.unshift(item); count++; } });
+                        localStorage.setItem(STORAGE_KEY_SUBMISSIONS, JSON.stringify(current));
+                        renderTeacherTable();
+                        showToast(`Diimpor ${count} data siswa!`, 'success');
+                    } catch (err) { showToast(`File ${file.name} tidak valid.`, 'error'); }
+                };
+                reader.readAsText(file);
+            });
+            event.target.value = '';
+        }
+        
+
+
+        function extractPureStudentAnswers(rawText) {
+            if (!rawText) return '';
+            let cleaned = rawText
+                .replace(/\[Data Virtual Lab\]:[^\n]*/gi, ' ')
+                .replace(/\[Lembar Kerja Sintaks\]:/gi, ' ')
+                .replace(/\[Lampiran Gambar\/File\]:[^\n]*/gi, ' ')
+                .replace(/Sintak \d+ (PBL|PjBL):[^:\n]+:/gi, ' ')
+                .replace(/\(kosong\)/gi, ' ');
+            return cleaned.trim();
+        }
+
+        function detectMeasuredSkills(record) {
+            const pureAnswer = extractPureStudentAnswers(record.ringkasan || '');
+            const lower = pureAnswer.toLowerCase();
+            const words = lower.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+            const uniqueWords = new Set(words);
+
+            const detected = [];
+
+            // =========================================================================
+            // 1. BERPIKIR KRITIS — Robert H. Ennis (1985, 1996, 2011)
+            //    5 Kelompok Indikator Baku Ennis
+            // =========================================================================
+            // (1) Elementary Clarification (Memberikan Penjelasan Sederhana)
+            if (/(rumusan masalah|masalah|pertanyaan|fokus|mengapa|bagaimana|artinya|dimaksud|maksudnya|kriteria)/.test(lower)) {
+                detected.push({
+                    domain: 'Berpikir Kritis (Ennis)',
+                    indicator: 'Elementary Clarification (Memberikan Penjelasan Sederhana)',
+                    badgeClass: 'bg-amber-100 text-amber-900 border border-amber-300',
+                    reason: 'Memfokuskan pertanyaan/rumusan masalah dan mengklarifikasi konsep dasar (Ennis, 1996).'
+                });
+            }
+            // (2) Basic Support (Membangun Keterampilan Dasar)
+            if (/(data|pengamatan|percobaan|simulasi|virtual lab|bukti|hasil ukur|tercatat|sumber|tabel|grafik)/.test(lower)) {
+                detected.push({
+                    domain: 'Berpikir Kritis (Ennis)',
+                    indicator: 'Basic Support (Membangun Keterampilan Dasar)',
+                    badgeClass: 'bg-orange-100 text-orange-900 border border-orange-300',
+                    reason: 'Menggunakan hasil observasi/data percobaan sebagai dasar dukungan argumen (Ennis, 1996).'
+                });
+            }
+            // (3) Inference (Menyimpulkan)
+            if (/(kesimpulan|simpulan|disimpulkan|induksi|deduksi|hipotesis|jika.*maka|apabila.*maka|sehingga|jadi|dengan demikian)/.test(lower)) {
+                detected.push({
+                    domain: 'Berpikir Kritis (Ennis)',
+                    indicator: 'Inference (Menyimpulkan)',
+                    badgeClass: 'bg-yellow-100 text-yellow-900 border border-yellow-300',
+                    reason: 'Melakukan deduksi, induksi, dan menarik kesimpulan berdasarkan hubungan variabel (Ennis, 1996).'
+                });
+            }
+            // (4) Advanced Clarification (Memberikan Penjelasan Lebih Lanjut)
+            if (/(asumsi|syarat|berlaku jika|dengan anggapan|diabaikan|mendefinisikan|faktor|karena|sebab|berbanding lurus|berbanding terbalik)/.test(lower) && words.length >= 14) {
+                detected.push({
+                    domain: 'Berpikir Kritis (Ennis)',
+                    indicator: 'Advanced Clarification (Memberikan Penjelasan Lebih Lanjut)',
+                    badgeClass: 'bg-amber-200/80 text-amber-950 border border-amber-400',
+                    reason: 'Mengidentifikasi asumsi fisis dan menguraikan penjelasan kausalitas lebih lanjut (Ennis, 1996).'
+                });
+            }
+            // (5) Strategies and Tactics (Mengatur Strategi dan Taktik)
+            if (/(solusi|tindakan|rekomendasi|strategi|keputusan|mencegah|mengatasi|langkah|cara mengatasi|alternatif tindakan)/.test(lower)) {
+                detected.push({
+                    domain: 'Berpikir Kritis (Ennis)',
+                    indicator: 'Strategies and Tactics (Mengatur Strategi dan Taktik)',
+                    badgeClass: 'bg-orange-200/70 text-orange-950 border border-orange-400',
+                    reason: 'Menentukan tindakan/strategi pemecahan persoalan berbasis konsep fisika (Ennis, 1996).'
+                });
+            }
+
+            // =========================================================================
+            // 2. BERPIKIR KREATIF — E. Paul Torrance (1974) / Guilford (1967)
+            //    4 Indikator Baku TTCT
+            // =========================================================================
+            // (1) Fluency (Kelancaran)
+            if (/(beberapa|berbagai|macam|alternatif|pilihan|variasi|ide|gagasan|pertama|kedua|ketiga|selain itu|juga dapat|bisa juga)/.test(lower) || (words.length >= 26 && uniqueWords.size >= 17)) {
+                detected.push({
+                    domain: 'Berpikir Kreatif (Torrance)',
+                    indicator: 'Fluency (Kelancaran)',
+                    badgeClass: 'bg-pink-100 text-pink-900 border border-pink-300',
+                    reason: 'Menghasilkan beragam gagasan, alternatif cara, atau variasi ide secara lancar (Torrance, 1974).'
+                });
+            }
+            // (2) Flexibility (Keluwesan)
+            if (/(sebaliknya|jika diubah|di sisi lain|sudut pandang|pendekatan lain|dari arah lain|mengubah|menyesuaikan|berbeda|fleksibel|kedua sisi|namun apabila)/.test(lower)) {
+                detected.push({
+                    domain: 'Berpikir Kreatif (Torrance)',
+                    indicator: 'Flexibility (Keluwesan)',
+                    badgeClass: 'bg-fuchsia-100 text-fuchsia-900 border border-fuchsia-300',
+                    reason: 'Menghasilkan gagasan dari sudut pandang atau variasi kondisi yang berbeda (Torrance, 1974).'
+                });
+            }
+            // (3) Originality (Kebaruan)
+            if (/(rancang|merancang|desain|prototipe|inovasi|modifikasi|kreas|baru|unik|rekayasa|alat pelontar|kapal selam|crane|cold box|spuit|ballast|peredam)/.test(lower)) {
+                detected.push({
+                    domain: 'Berpikir Kreatif (Torrance)',
+                    indicator: 'Originality (Kebaruan)',
+                    badgeClass: 'bg-purple-100 text-purple-900 border border-purple-300',
+                    reason: 'Merumuskan desain prototipe, modifikasi alat, atau kombinasi ide yang orisinal (Torrance, 1974).'
+                });
+            }
+            // (4) Elaboration (Keterperincian)
+            if (/(karena|sebab|artinya|yaitu|tahap|rinci|detail|secara bertahap|sehingga|berdampak|lapisan|komponen|menghambat|memperbesar|memperkecil)/.test(lower) && words.length >= 14) {
+                detected.push({
+                    domain: 'Berpikir Kreatif (Torrance)',
+                    indicator: 'Elaboration (Keterperincian)',
+                    badgeClass: 'bg-violet-100 text-violet-900 border border-violet-300',
+                    reason: 'Memerinci langkah, bagian komponen, dan mekanisme kerja secara detail (Torrance, 1974).'
+                });
+            }
+
+            // =========================================================================
+            // 3. PEMECAHAN MASALAH — George Polya (1973)
+            //    4 Tahap / Indikator Baku Polya
+            // =========================================================================
+            if (/(diketahui|ditanya|rumusan masalah|identifikasi|masalah utama|variabel bebas|variabel terikat)/.test(lower)) {
+                detected.push({
+                    domain: 'Pemecahan Masalah (Polya)',
+                    indicator: 'Understanding the Problem (Memahami Masalah)',
+                    badgeClass: 'bg-emerald-100 text-emerald-900 border border-emerald-300',
+                    reason: 'Mengidentifikasi besaran yang diketahui, ditanyakan, dan kondisi masalah (Polya, 1973).'
+                });
+            }
+            if (/(rencana|strategi|menggunakan rumus|persamaan|metode|alat dan bahan|jadwal|sketsa)/.test(lower)) {
+                detected.push({
+                    domain: 'Pemecahan Masalah (Polya)',
+                    indicator: 'Devising a Plan (Merencanakan Penyelesaian)',
+                    badgeClass: 'bg-teal-100 text-teal-900 border border-teal-300',
+                    reason: 'Menyusun rencana penyelesaian dan memilih persamaan/prosedur yang sesuai (Polya, 1973).'
+                });
+            }
+            if (/(\d+[\.,]?\d*\s*(n|m|s|kg|pa|hz|j|kj|k|°c|%|nm|n·m|m\/s)|dihitung|diperoleh|hasilnya|substitusi|akar|sin|cos|tan)/.test(lower)) {
+                detected.push({
+                    domain: 'Pemecahan Masalah (Polya)',
+                    indicator: 'Carrying Out the Plan (Melaksanakan Rencana)',
+                    badgeClass: 'bg-green-100 text-green-900 border border-green-300',
+                    reason: 'Melaksanakan langkah perhitungan kuantitatif atau pengujian sesuai rencana (Polya, 1973).'
+                });
+            }
+            if (/(bandingkan|terbukti|sesuai teori|periksa kembali|evaluasi hasil|kendala|selisih|kesimpulan akhir)/.test(lower)) {
+                detected.push({
+                    domain: 'Pemecahan Masalah (Polya)',
+                    indicator: 'Looking Back (Memeriksa Kembali)',
+                    badgeClass: 'bg-lime-100 text-lime-900 border border-lime-300',
+                    reason: 'Mengecek kembali kesesuaian hasil dengan teori dan mengevaluasi proses (Polya, 1973).'
+                });
+            }
+
+            // =========================================================================
+            // 4. LITERASI SAINS — OECD PISA Science Framework (2018 / 2025)
+            //    3 Kompetensi / Indikator Baku PISA
+            // =========================================================================
+            if (/(fenomena|peristiwa|hukum newton|archimedes|bernoulli|pascal|termodinamika|konsep|prinsip|mekanisme|jembatan|kapal|vaksin|resonansi)/.test(lower)) {
+                detected.push({
+                    domain: 'Literasi Sains (OECD PISA)',
+                    indicator: 'Explain Phenomena Scientifically (Menjelaskan Fenomena Secara Ilmiah)',
+                    badgeClass: 'bg-sky-100 text-sky-900 border border-sky-300',
+                    reason: 'Menerapkan pengetahuan fisika untuk menjelaskan fenomena alam dan teknologi (OECD PISA).'
+                });
+            }
+            if (/(hipotesis|variabel|percobaan|rancangan uji|prosedur uji|kontrol|menguji)/.test(lower)) {
+                detected.push({
+                    domain: 'Literasi Sains (OECD PISA)',
+                    indicator: 'Evaluate and Design Scientific Enquiry (Merancang & Mengevaluasi Penyelidikan)',
+                    badgeClass: 'bg-cyan-100 text-cyan-900 border border-cyan-300',
+                    reason: 'Merumuskan hipotesis dan merancang/mengevaluasi penyelidikan ilmiah (OECD PISA).'
+                });
+            }
+            if (/(\d+[\.,]?\d*\s*(n|m|s|kg|pa|hz|j|kj|k|°c|%|nm|n·m|m\/s)|grafik|tabel|pola|hubungan antara|semakin besar|semakin kecil)/.test(lower)) {
+                detected.push({
+                    domain: 'Literasi Sains (OECD PISA)',
+                    indicator: 'Interpret Data and Evidence Scientifically (Menafsirkan Data & Bukti Ilmiah)',
+                    badgeClass: 'bg-blue-100 text-blue-900 border border-blue-300',
+                    reason: 'Menganalisis pola data/grafik dan menarik kesimpulan berbasis bukti kuantitatif (OECD PISA).'
+                });
+            }
+
+            // Fallback if objective quiz score only or very brief answer
+            if (!detected.length) {
+                if (record.skor !== undefined && record.skor !== null && record.skor !== '' && !isNaN(parseFloat(record.skor))) {
+                    detected.push({
+                        domain: 'Literasi Sains (OECD PISA)',
+                        indicator: 'Explain Phenomena Scientifically (Pemahaman Konsep Objektif)',
+                        badgeClass: 'bg-slate-100 text-slate-800 border border-slate-300',
+                        reason: 'Terukur melalui ketepatan menjawab soal objektif konsep fisika.'
+                    });
+                } else {
+                    detected.push({
+                        domain: 'Belum Terdeteksi Maksimal',
+                        indicator: 'Jawaban Terlalu Singkat (Perlu Uraian Konsep/Data)',
+                        badgeClass: 'bg-slate-100 text-slate-700 border border-slate-300',
+                        reason: 'Dorong siswa menuliskan alasan fisis, hipotesis, perhitungan satuan SI, atau alternatif solusi.'
+                    });
+                }
+            }
+            return detected;
+        }
+
+        function renderTeacherTable() {
+            const kkm = getKKM();
+            const all = getAllSubmissions();
+            const q = (document.getElementById('filter-rekap').value || '').toLowerCase();
+            const filtered = all.filter(item =>
+                (item.nama || '').toLowerCase().includes(q) ||
+                (item.kelas || '').toLowerCase().includes(q) ||
+                (item.bab || '').toLowerCase().includes(q) ||
+                (item.jenis || '').toLowerCase().includes(q)
+            );
+
+            let passCount = 0, remCount = 0;
+            const scores = [];
+            all.forEach(r => {
+                if (r.skor !== undefined && r.skor !== null && r.skor !== '') {
+                    const num = parseFloat(r.skor);
+                    if (!isNaN(num)) {
+                        scores.push(num);
+                        if (num >= kkm) passCount++; else remCount++;
+                    }
+                }
+            });
+
+            document.getElementById('stat-total').textContent = all.length;
+            document.getElementById('stat-pass').textContent = passCount;
+            document.getElementById('stat-remedial').textContent = remCount;
+            document.getElementById('stat-avg').textContent = scores.length ? (scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1) : '0';
+
+            const tbody = document.getElementById('teacher-rekap-tbody');
+            if (!filtered.length) {
+                tbody.innerHTML = '<tr><td colspan="9" class="p-6 text-center text-gray-400">Belum ada kiriman siswa.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = filtered.map((r, idx) => {
+                const hasScore = r.skor !== undefined && r.skor !== null && r.skor !== '' && !isNaN(parseFloat(r.skor));
+                const numScore = hasScore ? parseFloat(r.skor) : null;
+                let statusBadge = '<span class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 text-[11px] font-bold">Tugas/Proses</span>';
+                if (hasScore) {
+                    statusBadge = numScore >= kkm
+                        ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Tuntas / Pengayaan</span>'
+                        : '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">Remedial (&lt;KKM)</span>';
+                }
+                const skills = detectMeasuredSkills(r);
+                const skillBadges = skills.map(s => `<span class="inline-block px-2 py-0.5 rounded-lg text-[10px] font-bold mr-1 mb-1 ${s.badgeClass}" title="${s.reason}"><strong>${s.domain}:</strong> ${s.indicator}</span>`).join('');
+                return `
+                    <tr class="hover:bg-pastel-50/60">
+                        <td class="p-3 border border-pastel-200 whitespace-nowrap text-gray-500">${r.timestamp || '-'}</td>
+                        <td class="p-3 border border-pastel-200 font-bold text-gray-900">${r.nama || '-'}</td>
+                        <td class="p-3 border border-pastel-200">${r.kelas || '-'} ${r.absen ? `(No. ${r.absen})` : ''}</td>
+                        <td class="p-3 border border-pastel-200 font-semibold text-pastel-700">${r.bab || '-'}</td>
+                        <td class="p-3 border border-pastel-200">${r.jenis || '-'}</td>
+                        <td class="p-3 border border-pastel-200 min-w-[210px]">${skillBadges}</td>
+                        <td class="p-3 border border-pastel-200 font-extrabold text-gray-900">${hasScore ? numScore + ' / 100' : '-'}</td>
+                        <td class="p-3 border border-pastel-200">${statusBadge}</td>
+                        <td class="p-3 border border-pastel-200"><button onclick="inspectSubmission(${idx})" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-bold text-[11px] cursor-pointer">Detail</button></td>
+                    </tr>
+                `;
+            }).join('');
+            window._filteredSubmissions = filtered;
+        }
+        function inspectSubmission(idx) {
+            const item = (window._filteredSubmissions || [])[idx];
+            if (!item) return;
+            document.getElementById('detail-modal-title').textContent = `${item.nama} (${item.kelas}) — ${item.bab}`;
+            const itemSkills = detectMeasuredSkills(item);
+            const skillListHtml = itemSkills.map(s => `<li class="text-xs"><span class="inline-block px-2 py-0.5 rounded-md font-bold ${s.badgeClass}">${s.domain} → ${s.indicator}</span> — <span class="text-gray-700">${s.reason}</span></li>`).join('');
+            document.getElementById('detail-modal-body').innerHTML = `
+                <div class="p-3.5 rounded-xl bg-pastel-50 border border-pastel-200 space-y-1">
+                    <p><strong>Nama:</strong> ${item.nama}</p>
+                    <p><strong>Kelas / Absen:</strong> ${item.kelas} ${item.absen ? '/ ' + item.absen : ''}</p>
+                    <p><strong>Kelompok:</strong> ${item.kelompok || '-'}</p>
+                    <p><strong>Jenis:</strong> ${item.jenis}</p>
+                    <p><strong>Skor:</strong> ${item.skor !== '' ? item.skor + ' / 100' : '-'}</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+                    <p class="text-xs font-extrabold text-amber-950">🎯 Analisis Otomatis Keterampilan Terukur dari Jawaban Siswa:</p>
+                    <ul class="space-y-1.5 list-disc pl-4">${skillListHtml}</ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white border border-gray-200 text-xs">${item.ringkasan || '-'}</div>
+                ${item.lampiran && item.lampiran.dataUrl ? `<div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 space-y-2"><p class="text-xs font-bold text-sky-900">🖼️ Lampiran Gambar Siswa (${item.lampiran.name}):</p><img src="${item.lampiran.dataUrl}" class="max-h-72 rounded-xl border border-sky-200 shadow-sm"></div>` : ''}
+            `;
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+        function exportTeacherCSV() {
+            const all = getAllSubmissions();
+            if (!all.length) { showToast('Belum ada data untuk diekspor.', 'error'); return; }
+            const kkm = getKKM();
+            const headers = ['Waktu Kirim', 'Nama Siswa', 'Kelas', 'Absen', 'Kelompok', 'Bab', 'Jenis', 'Keterampilan & Indikator Terdeteksi', 'Skor', 'Status KKM', 'Ringkasan'];
+            const rows = all.map(r => {
+                const hasScore = r.skor !== undefined && r.skor !== null && r.skor !== '' && !isNaN(parseFloat(r.skor));
+                const st = hasScore ? (parseFloat(r.skor) >= kkm ? 'Tuntas/Pengayaan' : 'Remedial') : 'Tugas';
+                const skillSummary = detectMeasuredSkills(r).map(s => `${s.domain} (${s.indicator})`).join('; ');
+                return [r.timestamp||'', r.nama||'', r.kelas||'', r.absen||'', r.kelompok||'', r.bab||'', r.jenis||'', skillSummary, r.skor!==undefined?r.skor:'', st, (r.ringkasan||'').replace(/\n/g,' | ').replace(/"/g,'""')];
+            });
+            const csv = '﻿' + [headers, ...rows].map(e => e.map(v => `"${v}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `Rekap_Fisika_XI_${new Date().toISOString().slice(0,10)}.csv`; a.click(); URL.revokeObjectURL(url);
+        }
+        function clearAllSubmissions() {
+            if (confirm('Hapus seluruh rekapan lokal?')) { localStorage.removeItem(STORAGE_KEY_SUBMISSIONS); renderTeacherTable(); }
+        }
+        function switchGuruTab(tab) {
+            const isModul = tab === 'modul';
+            document.getElementById('guru-tab-modul').classList.toggle('hidden', !isModul);
+            document.getElementById('guru-tab-rekap').classList.toggle('hidden', isModul);
+            document.getElementById('gtab-btn-modul').className = isModul
+                ? 'px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer shadow transition'
+                : 'px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition';
+            document.getElementById('gtab-btn-rekap').className = !isModul
+                ? 'px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer shadow transition'
+                : 'px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition';
+            if (window.renderMathInElement) {
+                renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
+            }
+        }
+        window.onload = function() {
+            document.getElementById('kkm-setting-input').value = getKKM();
+            if (sessionStorage.getItem(STORAGE_KEY_ROLE_SESSION) === 'guru_verified') {
+                document.getElementById('guru-lock-screen').classList.add('hidden');
+                renderTeacherProfileBanner();
+            } else {
+                document.getElementById('guru-unlock-email')?.focus();
+            }
+            renderTeacherTable();
+        };
+    </script>
+</body>
+</html>
